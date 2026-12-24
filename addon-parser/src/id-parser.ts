@@ -12,12 +12,11 @@ export class idParser extends Parser {
 		outputFileString += "expression:\n";
 		outputFileString += "\treturn type: " + inputFileName + "type\n";
 		outputFileString += "\tpatterns:\n";
-		const vowels = "aeiou";
-
 		for (const line of file.content.split('\n')) {
 			const trimmedLine = line.trim();
-			const prefix = vowels.includes(trimmedLine.substring(0, 1)) ? "[an] " : "[a] ";
-			outputFileString += "\t\t" + prefix + trimmedLine + "\n";
+			if (!trimmedLine) continue;
+			//skript accepts both 'a' and 'an', and the plural form
+			outputFileString += "\t\t[a[n]] " + trimmedLine + "[s]\n";
 		}
 
 		return {

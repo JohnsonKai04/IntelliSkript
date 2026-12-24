@@ -22,6 +22,18 @@ expression block at %location%:
     delete:
 #		(internal code)
 
+#literal time, for example 18:00 or 7:30 pm
+expression <\d+:\d\d(:\d\d)?( ?(am|pm))?>:
+    return type: time
+
+#literal time, for example 7am
+expression <\d+ ?(am|pm)>:
+    return type: time
+
+#items with an amount, for example: give 5 stone to player
+expression %number% [of] %itemtypes%:
+    return type: itemtype
+
 expression %number% times:
     return type: numbers
 
@@ -38,4 +50,187 @@ function floor(n: number) :: number:
 # spawn a ghast 5 meters above the player
 effect:
     patterns:
-        (spawn|summon) [%number% of] %entitytypes% [%directions% %locations%]
+        (spawn|summon) [%number% [of]] %entitytypes% [%directions% %locations%]
+
+#literal weather types
+expression (clear|sun|sunny|rain|rainy|raining|thunder|thundering|thunderstorm):
+    return type: weather type
+
+expression [the] (location|position) of %location%:
+    return type: location
+
+expression [the] (location|position) [at] %numbers% [(in|of) [[the] world] %world%]:
+    return type: location
+
+expression [the] y-level[s] of %locations%:
+    return type: number
+
+expression %locations%'[s] y-level[s]:
+    return type: number
+
+expression [the] inventor(y|ies) of %objects%:
+    return type: inventory
+
+expression %objects%'[s] inventor(y|ies):
+    return type: inventory
+
+# PATTERNS FROM OLDER SKRIPT VERSIONS, WHICH ARE STILL IN USE
+
+expression [the] all [[of] the] [active] potion effects of %livingentities/itemtypes%:
+    return type: potion effect
+
+expression [the] data value[s] of %objects%:
+    return type: number
+
+expression [the] (boots|shoes|leggings|legs|chestplate|helmet) [(item|slot)] of %livingentities%:
+    return type: slot
+
+expression %livingentities%'[s] (boots|shoes|leggings|legs|chestplate|helmet) [(item|slot)]:
+    return type: slot
+
+effect unload %string%:
+    trigger:
+#       (internal code)
+
+# PATTERNS WHICH CONTAIN A REGULAR EXPRESSION IN SKRIPT, WRITTEN IN A WAY WE CAN USE
+
+expression %string% parsed as [a[n]] %*object%:
+    return type: object
+
+expression %string% parsed as %string%:
+    return type: object
+
+expression [the] (attacked|damaged|victim) [(player|entity)]:
+    return type: player
+
+#event values, for example event-player
+expression <(the )?event-[a-z]+>:
+    return type: object
+
+expression whether %boolean%:
+    return type: boolean
+
+#literal percentage, for example 50%
+expression <-?\d+(\.\d+)?\%>:
+    return type: number
+
+#literal levels, for example speed 2 or sharpness 5
+expression %*potioneffecttype% %number%:
+    return type: potioneffect
+
+expression %*enchantment% %number%:
+    return type: enchantmenttype
+
+expression [(all [[of] the]|the)] players [(in|of) (world[s] %worlds%|%worlds/chunks%)]:
+    return type: player
+
+expression [the] click (type|action):
+    return type: clicktype
+
+#gamerule names since minecraft 1.21.11
+expression:
+    return type: gamerule
+    patterns:
+        [minecraft:]advance_time
+        [minecraft:]advance_weather
+        [minecraft:]allow_entering_nether_using_portals
+        [minecraft:]block_drops
+        [minecraft:]block_explosion_drop_decay
+        [minecraft:]command_block_output
+        [minecraft:]command_blocks_work
+        [minecraft:]drowning_damage
+        [minecraft:]elytra_movement_check
+        [minecraft:]ender_pearls_vanish_on_death
+        [minecraft:]entity_drops
+        [minecraft:]fall_damage
+        [minecraft:]fire_damage
+        [minecraft:]fire_spread_radius_around_player
+        [minecraft:]forgive_dead_players
+        [minecraft:]freeze_damage
+        [minecraft:]global_sound_events
+        [minecraft:]immediate_respawn
+        [minecraft:]keep_inventory
+        [minecraft:]lava_source_conversion
+        [minecraft:]limited_crafting
+        [minecraft:]locator_bar
+        [minecraft:]log_admin_commands
+        [minecraft:]max_block_modifications
+        [minecraft:]max_command_forks
+        [minecraft:]max_command_sequence_length
+        [minecraft:]max_entity_cramming
+        [minecraft:]max_minecart_speed
+        [minecraft:]max_snow_accumulation_height
+        [minecraft:]mob_drops
+        [minecraft:]mob_explosion_drop_decay
+        [minecraft:]mob_griefing
+        [minecraft:]natural_health_regeneration
+        [minecraft:]player_movement_check
+        [minecraft:]players_nether_portal_creative_delay
+        [minecraft:]players_nether_portal_default_delay
+        [minecraft:]players_sleeping_percentage
+        [minecraft:]projectiles_can_break_blocks
+        [minecraft:]pvp
+        [minecraft:]raids
+        [minecraft:]random_tick_speed
+        [minecraft:]reduced_debug_info
+        [minecraft:]respawn_radius
+        [minecraft:]send_command_feedback
+        [minecraft:]show_advancement_messages
+        [minecraft:]show_death_messages
+        [minecraft:]spawn_mobs
+        [minecraft:]spawn_monsters
+        [minecraft:]spawn_patrols
+        [minecraft:]spawn_phantoms
+        [minecraft:]spawn_wandering_traders
+        [minecraft:]spawn_wardens
+        [minecraft:]spawner_blocks_work
+        [minecraft:]spectators_generate_chunks
+        [minecraft:]spread_vines
+        [minecraft:]tnt_explodes
+        [minecraft:]tnt_explosion_drop_decay
+        [minecraft:]universal_anger
+        [minecraft:]water_source_conversion
+
+# BOSS BARS, SINCE SKRIPT 2.16
+
+expression:
+    return type: bossbar
+    patterns:
+        [a] [new] [%color%] boss[ ]bar [(with title|titled) %textcomponent%]
+        [a] [new] keyed [%color%] boss[ ]bar with (id|key) %string% [(with title|titled) %textcomponent%]
+        [the] boss[ ]bar[s] (from|with) [the] (id|key)[s] %strings%
+        [the] boss[ ]bar[s] of %entities%
+
+expression [the] (progress|style|title|viewer[s]) of %bossbars%:
+    return type: object
+
+expression %bossbars%'[s] (progress|style|title|viewer[s]):
+    return type: object
+
+effect set [the] style of %bossbars% to (solid|segmented (6|10|12|20)):
+    trigger:
+#       (internal code)
+
+condition:
+    patterns:
+        %bossbars% [do[es]] (darken[s] the sky|create[s] fog|play[s] boss music)
+        %bossbars% (doesn't|does not|do not|don't) (darken the sky|create fog|play boss music)
+
+effect:
+    patterns:
+        make %bossbars% [(not|no longer)] (darken the sky|create fog|play boss music)
+        stop %bossbars% from (darkening the sky|creating fog|playing [the] boss music)
+
+# SKBEE 3.22
+
+expression:
+    return type: worldcreator
+    patterns:
+        [a] [new] world creator with key %namespacedkey/string% [to (copy|clone) %world% [without saving]]
+
+effect:
+    patterns:
+        load world %namespacedkey%
+        delete world file for world with key %namespacedkey%
+        [async] load chunk with [chunk ]key %number% (in|of) [world] %world% [with ticket]
+        [async] load [all] chunks within %location% and %location% [with ticket[s]]

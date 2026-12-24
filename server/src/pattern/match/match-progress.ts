@@ -26,14 +26,12 @@ export interface MatchProgress {
 	index: number;
 	/**the amount of arguments (%'s without slashes in front of them) passed in the full pattern string */
 	argumentIndex: number;
+	/**wether a list, like '1, 2 and 3', can be used where a single expression is expected */
+	allowLists?: boolean;
 }
-export function cloneMatches(matches: PatternMatch[]): PatternMatch[] {
-	return matches.map((match: PatternMatch, index: number, array: PatternMatch[]): PatternMatch => {
-		return new PatternMatch(match.start, match.end, match.matchedPattern, cloneMatches(match.children));
-	})
-}
+/**the parents and submatches are shared with the original, they should never be modified */
 export function cloneProgress(progress: MatchProgress): MatchProgress {
-	return { ...progress, subMatches: cloneMatches(progress.subMatches), parent: progress.parent ? cloneProgress(progress.parent) : undefined }
+	return { ...progress };
 }
 
 //export function cloneProgress(toClone: MatchProgress): MatchProgress {

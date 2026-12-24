@@ -42,8 +42,8 @@ baked potato
 bamboo
 bamboo block
 bamboo button
-bamboo door
 bamboo chest raft
+bamboo door
 bamboo fence
 bamboo fence gate
 bamboo hanging sign
@@ -448,10 +448,10 @@ flower banner pattern
 flower pot
 flowering azalea
 flowering azalea leaves
-friend pottery sherd
 fox spawn egg
-frogspawn
+friend pottery sherd
 frog spawn egg
+frogspawn
 furnace
 furnace minecart
 ghast spawn egg
@@ -491,7 +491,6 @@ granite
 granite slab
 granite stairs
 granite wall
-short grass
 grass block
 gravel
 gray banner
@@ -558,6 +557,7 @@ iron block
 iron boots
 iron chestplate
 iron door
+iron golem spawn egg
 iron helmet
 iron hoe
 iron horse armor
@@ -718,9 +718,9 @@ muddy mangrove roots
 mule spawn egg
 mushroom stem
 mushroom stew
-music disc 5
 music disc 11
 music disc 13
+music disc 5
 music disc blocks
 music disc cat
 music disc chirp
@@ -977,21 +977,22 @@ sandstone wall
 scaffolding
 sculk
 sculk catalyst
-sculk vein
 sculk sensor
 sculk shrieker
+sculk vein
 scute
 sea lantern
 sea pickle
 seagrass
 sentry armor trim smithing template
 shaper armor trim smithing template
+sheaf pottery sherd
 shears
 sheep spawn egg
-shield
-shroomlight
-sheaf pottery sherd
 shelter pottery sherd
+shield
+short grass
+shroomlight
 shulker box
 shulker shell
 shulker spawn egg
@@ -1027,6 +1028,7 @@ snort pottery sherd
 snout armor trim smithing template
 snow
 snow block
+snow golem spawn egg
 snowball
 soul campfire
 soul lantern
@@ -1205,6 +1207,7 @@ white terracotta
 white tulip
 white wool
 wild armor trim smithing template
+wind charge
 witch spawn egg
 wither rose
 wither skeleton skull

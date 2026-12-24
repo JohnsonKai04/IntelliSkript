@@ -63,6 +63,44 @@ export class AddonParser extends Parser {
 	static normalizeName(name: string): string {
 		return name.toLowerCase().replace(' ', '');
 	}
+	/**
+	 * the exported skript data uses some internal type names which aren't defined anywhere.
+	 * a pattern with an undefined type would never match, so we convert them to the types which are defined.
+	 */
+	static fixTypeNames(str: string): string {
+		return str
+			.replace(/skriptpotioneffect/g, "potioneffect")
+			.replace(/%potion(action|cause)s%/g, "%potioneffect$1s%")
+			//these types are only used internally by skript
+			.replace(/itementities/g, "entities")
+			.replace(/%(\*?)classinfo(s?) of %valued(s?)%/g, "%$1classinfo$2 of %object$3%")
+			.replace(/%valued(s?)%/g, "%object$1%")
+			//every number literal is a 'number', and skript converts it when an integer is needed
+			.replace(/(%[-*~]*)integer(s?%)/g, "$1number$2");
+	}
+	/**the types of which the usage is a list of literals */
+	static readonly literalTypes = ["Click Type", "Color", "Damage Cause", "Enchantment", "Entity Effect", "Inventory Close Reasons", "Particle", "Potion Effect Type", "BossBar Style"];
+
+	/**@returns the literals in the usage of a type, or an empty list when the usage isn't a list of literals */
+	static getLiterals(type: TypeJson): string[] {
+		const usage = type.usage?.toLowerCase();
+		if (!usage) return [];
+		if (!this.literalTypes.includes(type.name)) {
+			const literals = usage.split(",");
+			return literals.some(literal => /[^a-z \._]/.test(literal)) ? [] : literals.map(literal => literal.trim());
+		}
+		const literals = new Set<string>();
+		//remove extra information, for example: block [blockdata/itemtype]
+		for (const part of usage.replace(/\[.*?\]|\(.*?\)/g, "").split(/[,\/\n]/)) {
+			const literal = part.trim();
+			if (/^[a-z][a-z0-9 '._+-]*$/.test(literal)) {
+				literals.add(literal);
+				//happy_villager can also be written as happy villager
+				literals.add(literal.replace(/_/g, " "));
+			}
+		}
+		return [...literals];
+	}
 	static PatternToCall(pattern: string): string {
 		while (true) {
 			//replace innermost braces
@@ -118,6 +156,7 @@ export class AddonParser extends Parser {
 			str += "\tpatterns:\n";
 			elem.patterns.forEach(line => {
 				if (line != "") {
+					line = AddonParser.fixTypeNames(line);
 					if (noSpaces) {
 						line = line.replace(/(?<!\[) | (?!\])/g, '[ ]');
 					}
@@ -134,22 +173,13 @@ export class AddonParser extends Parser {
 			str += patterns(elem, true);
 			if (parents)
 				str += `\tinherits: ${parents}\n`;
-			if (elem.usage) {
-				const patterns = elem.usage.toLowerCase().split(",");
-				if (patterns) {
-					let expressionString = "\n";
-					expressionString += 'expression:\n';
-					expressionString += "\treturn type: " + AddonParser.PatternToCall(elem.patterns[0]) + "\n";
-					expressionString += "\tpatterns:\n";
-					for (const pattern of patterns) {
-						const invalidPatternRegex = /([^a-z \._])/g;
-						if (invalidPatternRegex.test(pattern))
-							//this was not meant as pattern list
-							return str;
-						expressionString += "\t\t" + pattern.trim() + "\n";
-					}
-					str += expressionString;
-				}
+			const literals = AddonParser.getLiterals(elem);
+			if (literals.length) {
+				str += "\nexpression:\n";
+				str += "\treturn type: " + AddonParser.PatternToCall(elem.patterns[0]) + "\n";
+				str += "\tpatterns:\n";
+				for (const literal of literals)
+					str += "\t\t" + literal + "\n";
 			}
 			return str;
 		}
@@ -234,10 +264,12 @@ export class AddonParser extends Parser {
 						str += "#\t\t(internal code)\n";
 					});
 				}
-				const type = this.allTypes.get(expression["return type"]);
+				//skript converts text components to text when needed. text inherits text component, so text fits in both places.
+				const returnType = expression["return type"] == "Text Component" ? "Text" : expression["return type"];
+				const type = this.allTypes.get(returnType);
 				str += "\treturn type: ";
 				if (type) str += this.PatternToCall(type.patterns[0]);
-				else str += this.normalizeName(expression["return type"]);
+				else str += this.fixTypeNames(this.normalizeName(returnType));
 			}
 		});
 		file.functions?.forEach(f => {

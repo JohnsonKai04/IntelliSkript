@@ -33,6 +33,10 @@ export class SkriptFolder extends SkriptFolderContainer {
 		const foundFile = this.files[index]
 		return (foundFile && foundFile.document.uri == uri.toString()) ? foundFile : undefined;
 	}
+	/**all files in this folder and child folders */
+	getAllFiles(): SkriptFile[] {
+		return [...this.children.flatMap(folder => folder.getAllFiles()), ...this.files];
+	}
 	/**invalidate all files in this folder and child folders */
 	invalidate() {
 		for (const file of this.files)
@@ -43,11 +47,21 @@ export class SkriptFolder extends SkriptFolderContainer {
 
 	}
 
+	/**the scopes which were merged to create the current scope of the addon folder */
+	private mergedAddonScopes: Scope[] | undefined;
+
 	/**validate files recursively, until we find the file
 	 * @param endFile validate until this file is encountered */
 	async validateRecursively(endFile?: SkriptFile): Promise<boolean> {
 		//when a file invalidates, all files after it invalidate too.
 		const isAddonFolder = this.parent instanceof SkriptWorkSpace && this.parent.addonFolder === this;
+		if (isAddonFolder) {
+			//the scope of the addon folder is really big, and every file keeps a reference to it. only recreate it when an addon file changed.
+			if (!this.children.length && this.mergedAddonScopes?.length === this.files.length &&
+				this.files.every((file, index) => file.validated && file.scope === this.mergedAddonScopes?.[index]))
+				return endFile !== undefined && this.files.includes(endFile);
+			this.mergedAddonScopes = undefined;
+		}
 		this.scope = isAddonFolder ? new Scope(undefined) : this.parent instanceof SkriptFolder ? this.parent.scope : new Scope(this.parent.getScope());
 
 		//first, validate all folders
@@ -68,6 +82,8 @@ export class SkriptFolder extends SkriptFolderContainer {
 				return true;
 		}
 
+		if (isAddonFolder)
+			this.mergedAddonScopes = this.files.map(file => file.scope);
 
 		return false;
 	}

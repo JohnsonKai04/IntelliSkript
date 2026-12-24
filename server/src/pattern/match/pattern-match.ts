@@ -13,5 +13,9 @@ export class PatternMatch extends NestHierarchy<PatternMatch> {
 		this.matchedPattern = matchedPattern;
 		this.start = start;
 		this.end = end;
+		this.children = childMatches;
+	}
+	cloneWithOffset(offset: number): PatternMatch {
+		return new PatternMatch(this.start + offset, this.end + offset, this.matchedPattern, this.children.map(child => child.cloneWithOffset(offset)));
 	}
 }

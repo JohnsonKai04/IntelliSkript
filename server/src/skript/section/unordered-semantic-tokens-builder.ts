@@ -130,6 +130,9 @@ export class UnOrderedSemanticTokensBuilder {
 		return this._builder.buildEdits();
 	}
 	build(): SemanticTokens {
+		//start clean. otherwise, the tokens of the previous request (for example, before the file was reopened) would be sent again.
+		//an empty id never matches, so this only resets the builder.
+		this._builder.previousResult('');
 		this.pushSorted();
 		return this._builder.build();
 	}

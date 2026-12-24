@@ -9,13 +9,22 @@
       "cancellable": false
     }
   ],
+  "sections": [
+    {
+      "id": "SecTransaction",
+      "name": "SecTransaction",
+      "patterns": [
+        "[(sql|database)] transaction (on|in) %datasource%"
+      ]
+    }
+  ],
   "effects": [
     {
       "id": "EffExecuteStatement",
       "name": "EffExecuteStatement",
       "patterns": [
-        "execute %string% (in|on) %datasource% [and store [[the] (output|result)[s]] (to|in) [the] [var[iable]] %objects%]",
-        "quickly execute %string% (in|on) %datasource% [and store [[the] (output|result)[s]] (to|in) [the] [var[iable]] %objects%]"
+        "execute %string% (in|on) %datasource% [with [batch] arg[ument][s] %objects%] [and store [the] [generated keys] [(output|result)[s]] (to|in) [the] [var[iable]] %objects%]",
+        "quickly execute %string% (in|on) %datasource% [with [batch] arg[ument][s] %objects%] [and store [the] [generated keys] [(output|result)[s]] (to|in) [the] [var[iable]] %objects%]"
       ]
     }
   ],

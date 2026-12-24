@@ -1,7 +1,7 @@
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { DiagnosticSeverity, Range, TextEdit } from 'vscode-languageserver/browser';
 import { URI } from 'vscode-uri';
-import { consumingLineTerminatorRegexp, LineTerminatorRegExp } from '../../intelliskript-constants';
+import { consumingLineTerminatorRegexp, IsDebugMode, LineTerminatorRegExp } from '../../intelliskript-constants';
 import { PatternData } from '../../pattern/data/pattern-data';
 import { PatternType } from "../../pattern/pattern-type";
 import { Scope } from '../../pattern/scope';
@@ -33,6 +33,12 @@ import { SkriptSection } from "./skript-section/skript-section";
 import { SkriptVariablesSection } from './skript-variables-section';
 import { SemanticTokenLine, UnOrderedSemanticTokensBuilder } from './unordered-semantic-tokens-builder';
 
+
+export interface FunctionDefinition {
+	uri: string;
+	lineRange: Range;
+	nameRange: Range;
+}
 
 export class SkriptFile extends SkriptSection {
 	uri: URI;
@@ -85,6 +91,28 @@ export class SkriptFile extends SkriptSection {
 		return false;
 	}
 
+	/**
+	 * finds the places where this function is defined in this file. this doesn't depend on the file being validated.
+	 * @param includeLocal local functions can only be used in the file they're defined in
+	 */
+	getFunctionDefinitions(name: string, includeLocal: boolean): FunctionDefinition[] {
+		const definitions: FunctionDefinition[] = [];
+		let isInMultiLineComment = false;
+		this.text.split(/\r?\n/).forEach((text, line) => {
+			if (text.trim() == '###') isInMultiLineComment = !isInMultiLineComment;
+			if (isInMultiLineComment) return;
+			const match = /^((local )?function )([\p{L}\p{N}_]+)\(/u.exec(text);
+			if (match?.[3] != name || (match[2] && !includeLocal)) return;
+			const nameStart = match[1].length;
+			definitions.push({
+				uri: this.document.uri,
+				lineRange: { start: { line, character: 0 }, end: { line, character: text.length } },
+				nameRange: { start: { line, character: nameStart }, end: { line, character: nameStart + name.length } }
+			});
+		});
+		return definitions;
+	}
+
 	addPattern(pattern: PatternData): void {
 		this.scope.addPattern(pattern);
 	}
@@ -95,7 +123,7 @@ export class SkriptFile extends SkriptSection {
 		const sectionKeyword = spaceIndex == -1 ? context.currentString : context.currentString.substring(0, spaceIndex);
 		let addKeywordToken = true;
 		let s: SkriptSection | undefined;
-		if (sectionKeyword == "function") {
+		if (sectionKeyword == "function" || context.currentString.startsWith("local function ")) {
 			s = new SkriptFunction(this, context);
 		}
 		else if (sectionKeyword == "command") {
@@ -162,7 +190,7 @@ export class SkriptFile extends SkriptSection {
 				}
 				else {
 					addKeywordToken = false;
-					const result = this.detectPatternsRecursively(context, [PatternType.event]);
+					const result = this.detectEvent(context);
 					//const pattern = this.getPatternData(new SkriptPatternCall(context.currentString, PatternType.event), stopAtFirstResultProcessor);
 					if (result.detectedPattern) {
 						//event
@@ -181,8 +209,28 @@ export class SkriptFile extends SkriptSection {
 			//this.addPattern(context.push(patternStartIndex), s, currentPatternType);
 		}
 		if (addKeywordToken)
-			context.addToken(TokenTypes.keyword, 0, sectionKeyword.length);
+			context.addToken(TokenTypes.keyword, 0, sectionKeyword == "local" ? "local function".length : sectionKeyword.length);
 		return s;
+	}
+
+	/**
+	 * detects the event in an event header. skript allows modifiers around every event:
+	 * [on] [uncancelled|cancelled|any|all] <event> [with priority <priority>]
+	 */
+	private detectEvent(context: SkriptContext): { detectedPattern: PatternData | undefined } {
+		const prefixLength = /^(?:on )?(?:uncancelled|cancelled|any|all) (?=\S)/i.exec(context.currentString)?.[0].length ?? 0;
+		const suffixLength = / with priority (?:lowest|low|normal|high|highest|monitor)$/i.exec(context.currentString)?.[0].length ?? 0;
+		if (!prefixLength && !suffixLength)
+			return this.detectPatternsRecursively(context, [PatternType.event]);
+
+		const suffixStart = context.currentString.length - suffixLength;
+		const result = this.detectPatternsRecursively(context.push(prefixLength, suffixStart - prefixLength), [PatternType.event]);
+		if (result.detectedPattern) {
+			//color the modifiers like the rest of the event. tokens without length are ignored
+			context.addToken(TokenTypes.event, 0, prefixLength);
+			context.addToken(TokenTypes.event, suffixStart, suffixLength);
+		}
+		return result;
 	}
 
 	processLine(context: SkriptContext): void {
@@ -195,7 +243,8 @@ export class SkriptFile extends SkriptSection {
 		let commentIndex = -1;
 		for (let i = 0; i < line.length; i++) {
 			const char = line[i];
-			if ('"%'.includes(char)) {
+			//a % outside of a string is a percentage or a placeholder in a variable name. neither can contain a comment
+			if (char == '"' || (char == '%' && currentDelimiters.length > 0)) {
 				if (currentDelimiters.length > 0 && currentDelimiters[currentDelimiters.length - 1] == char) {
 					currentDelimiters = currentDelimiters.substring(0, currentDelimiters.length - 1);
 				} else
@@ -336,7 +385,11 @@ export class SkriptFile extends SkriptSection {
 							else {
 								errorMessage = `Unknown Error:\n${String(exception)}`;
 							}
-							throw new Error(`\nwhile validating line ${currentLineIndex} of ${this.document.uri}:\n` + errorMessage);
+							errorMessage = `\nwhile validating line ${currentLineIndex} of ${this.document.uri}:\n` + errorMessage;
+							if (IsDebugMode) throw new Error(errorMessage);
+							//skip this line, but keep highlighting the rest of the file
+							console.error(errorMessage);
+							return false;
 						}
 						const parsedCorrectly = validatedContext.parseResult.diagnostics.length == 0;
 						//first we check the expected section, so the most validcontext will be undefined at this point

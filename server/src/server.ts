@@ -1,4 +1,4 @@
-import { ChangeAnnotation, CodeAction, CodeActionKind, CompletionItem, CompletionItemKind, CompletionParams, Connection, DefinitionLink, Diagnostic, DidChangeConfigurationNotification, DocumentFormattingParams, DocumentSelector, Hover, InitializeParams, InitializeResult, InsertTextFormat, MarkupContent, MarkupKind, RequestType, SemanticTokensClientCapabilities, SemanticTokensLegend, SemanticTokensRegistrationOptions, SemanticTokensRegistrationType, SignatureHelp, SymbolInformation, SymbolKind, TextDocumentPositionParams, TextDocuments, TextDocumentSyncKind, WorkspaceChange } from 'vscode-languageserver';
+import { ChangeAnnotation, CodeAction, CodeActionKind, CompletionItem, CompletionItemKind, CompletionParams, Connection, DefinitionLink, Diagnostic, DidChangeConfigurationNotification, DocumentFormattingParams, DocumentSelector, Hover, InitializeParams, InitializeResult, InsertTextFormat, MarkupContent, MarkupKind, Position, Range, RequestType, SemanticTokensClientCapabilities, SemanticTokensLegend, SemanticTokensRegistrationOptions, SemanticTokensRegistrationType, SignatureHelp, SymbolInformation, SymbolKind, TextDocumentPositionParams, TextDocuments, TextDocumentSyncKind, WorkspaceChange } from 'vscode-languageserver';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { URI } from 'vscode-uri';
 import { IsDebugMode } from './intelliskript-constants';
@@ -211,9 +211,7 @@ export class Server {
 						}
 					};
 				}
-				setTimeout(() => {
-					resolve(result);
-				}, 5000);
+				resolve(result);
 			});
 		});
 
@@ -253,18 +251,22 @@ export class Server {
 				void connection.client.register(SemanticTokensRegistrationType.type, registrationOptions);
 			}
 
-			//add addon folder URI to addon folder
-			const startData = await connection.sendRequest(getStartDataRequest, {});
-			this.currentWorkSpace.addonFolder.uri = URI.parse(startData.addonPath);
-			console.log('reading folders: ' + this.currentWorkSpace.children);
+			try {
+				//add addon folder URI to addon folder
+				const startData = await connection.sendRequest(getStartDataRequest, {});
+				this.currentWorkSpace.addonFolder.uri = URI.parse(startData.addonPath);
+				console.log('reading folders: ' + this.currentWorkSpace.children);
 
-			//loop over folders and read them
-			for (const f of this.currentWorkSpace.children) {
-				console.log('reading folder: ' + f.uri.toString());
-				await processWorkspaceFolder(f);
+				//loop over folders and read them
+				for (const f of this.currentWorkSpace.children) {
+					console.log('reading folder: ' + f.uri.toString());
+					await processWorkspaceFolder(f);
+				}
 			}
-
-			unlockWorkSpace();
+			finally {
+				//always unlock, otherwise nothing would ever get highlighted
+				unlockWorkSpace();
+			}
 		});
 
 		connection.onDocumentFormatting(async (params: DocumentFormattingParams) => {
@@ -336,10 +338,17 @@ export class Server {
 			//retrieve settings while validating
 			const settingsRequest = this.globalSettings;// this.getDocumentSettings(textDocument.uri);
 			const unlock = await this.currentWorkSpace.mutex.lock();
-			await this.currentWorkSpace.validateTextDocument(textDocument, couldBeChanged);
-
-			const validatedDocument = this.currentWorkSpace.getSkriptFileByUri(URI.parse(textDocument.uri));
-			unlock();
+			let validatedDocument: SkriptFile | undefined;
+			try {
+				await this.currentWorkSpace.validateTextDocument(textDocument, couldBeChanged);
+				validatedDocument = this.currentWorkSpace.getSkriptFileByUri(URI.parse(textDocument.uri));
+			}
+			catch (error) {
+				connection.console.error(`could not validate ${textDocument.uri}: ${error instanceof Error ? error.stack : String(error)}`);
+			}
+			finally {
+				unlock();
+			}
 			if (validatedDocument) {
 				const diagnostics: Diagnostic[] = validatedDocument.parseResult.diagnostics;
 
@@ -409,8 +418,23 @@ export class Server {
 		//https://github.com/microsoft/vscode-languageserver-node/blob/main/testbed/server/src/server.ts
 
 		connection.onDefinition(async (params): Promise<DefinitionLink[]> => {
+			//wait until the workspace is loaded and the last changes are processed
+			const unlock = await this.currentWorkSpace.mutex.lock();
+			unlock();
 			const f = this.currentWorkSpace.getSkriptFileByUri(URI.parse(params.textDocument.uri));
 			if (f) {
+				const functionCall = this.getFunctionNameAt(f, params.position);
+				if (functionCall) {
+					const definitions = this.currentWorkSpace.getFunctionDefinitions(functionCall.name, f);
+					if (definitions.length) {
+						return definitions.map(definition => ({
+							targetUri: definition.uri,
+							targetRange: definition.lineRange,
+							targetSelectionRange: definition.nameRange,
+							originSelectionRange: functionCall.range
+						}));
+					}
+				}
 				const info = this.getWordInfo(params);
 				if (info.variable) {
 
@@ -466,40 +490,36 @@ export class Server {
 		//this file will build its tokens for the first time
 		connection.languages.semanticTokens.on(async (params) => {
 			//const settings = getDocumentSettings(params.textDocument.uri);
-			const file = this.currentWorkSpace.getSkriptFileByUri(URI.parse(params.textDocument.uri));
 			const unlock = await this.currentWorkSpace.mutex.lock();
-			if (file == undefined) {
-				unlock();
-				//this happens in a changes preview. todo: add support for changes preview
-				return { data: [] };
+			try {
+				//search the file after locking: while the workspace is still loading, the file isn't known yet
+				const file = this.currentWorkSpace.getSkriptFileByUri(URI.parse(params.textDocument.uri));
+				if (file == undefined) {
+					//this happens in a changes preview. todo: add support for changes preview
+					return { data: [] };
+				}
+				return file.builder.build();
 			}
-			else {
-				const result = file.builder.build();
-				//if (result.resultId != undefined) {
-				//	//already tell the builder that next builds will be deltas
-				//	file.builder.previousResult(result.resultId);
-				//}
+			finally {
 				unlock();
-				return result;
 			}
 
 		});
 
 		//this file was modified while the tokens were already built
-		connection.languages.semanticTokens.onDelta((params) => {
-			const file = this.currentWorkSpace.getSkriptFileByUri(URI.parse(params.textDocument.uri));
-			if (file == undefined) {
-				return { edits: [] };
-			}
-			else {
-				//const result = file.builder.build();
+		connection.languages.semanticTokens.onDelta(async (params) => {
+			//wait until validation is done, so we don't send the tokens of a half validated file
+			const unlock = await this.currentWorkSpace.mutex.lock();
+			try {
+				const file = this.currentWorkSpace.getSkriptFileByUri(URI.parse(params.textDocument.uri));
+				if (file == undefined) {
+					return { edits: [] };
+				}
 				file.builder.previousResult(params.previousResultId);
-				const result = file.builder.buildEdits();
-				//if (result.resultId != undefined) {
-				//	//already tell the builder that next builds will be deltas
-				//	file.builder.previousResult(result.resultId);
-				//}
-				return result;
+				return file.builder.buildEdits();
+			}
+			finally {
+				unlock();
 			}
 			// const document = documents.get(params.textDocument.uri);
 			// //return { edits: [] };
@@ -591,110 +611,114 @@ export class Server {
 				// which code complete got requested. For the example we ignore this
 				// info and always provide the same completion items.
 				const unlock = await this.currentWorkSpace.mutex.lock();
-				const file = this.currentWorkSpace.getSkriptFileByUri(URI.parse(completionParams.textDocument.uri));
-				if (file) {
-					let result: CompletionItem = { kind: CompletionItemKind.Snippet, insertTextFormat: InsertTextFormat.Snippet, label: 'no label' };
-					const startPos = file.document.offsetAt(completionParams.position);
+				try {
+					const file = this.currentWorkSpace.getSkriptFileByUri(URI.parse(completionParams.textDocument.uri));
+					if (file) {
+						let result: CompletionItem = { kind: CompletionItemKind.Snippet, insertTextFormat: InsertTextFormat.Snippet, label: 'no label' };
+						const startPos = file.document.offsetAt(completionParams.position);
 
-					if (completionParams.position.character == 1) {
-						const startSnippets = [
-							{
-								label: 'function',
-								insertText: [
-									"function ${1:name}(${2:arguments}) :: ${3:return type}:"
-								].join("\n")
-							},
-							{
-								label: 'command',
-								insertText: [
-									"command /${1:name} ${2:arguments}:",
-									"\tdescription: ${3:description}",
-									"\tpermission: ${4:permission}",
-									"\ttrigger:"
-								].join("\n")
-							},
-							{
-								label: 'condition',
-								insertText: [
-									"condition:",
-									"\tpatterns: ${1:pattern}",
-									"\ttrigger:"
-								].join("\n")
-							},
-							{
-								label: 'expression',
-								insertText: [
-									"expression:",
-									"\treturn type: ${1:return type}",
-									"\tpatterns: ${2:pattern}"
-								].join("\n")
-							},
-							{
-								label: 'effect',
-								insertText: [
-									"effect:",
-									"\tpatterns: ${1:pattern}",
-									"\ttrigger:"
-								].join("\n")
-							},
-							{
-								label: 'import',
-								insertText: [
-									"import:",
-									"\t"
-								].join("\n")
-							},
-							{
-								label: 'looparray',
-								insertText: [
-									"loop {${1:loop variable}::*}:"
-								].join("\n")
-							},
-							{
-								label: 'multi line comment',
-								insertText: [
-									"###",
-									"${1:your comment here}",
-									"###"
-								].join("\n")
-							}
-						];
-						//start of line
-						for (const startSnippet of startSnippets) {
-							if (file.text.substring(startPos - 1, startPos) == startSnippet.label[0]) {
-								results.push({
-									...result,
-									...startSnippet
-								},)
+						if (completionParams.position.character == 1) {
+							const startSnippets = [
+								{
+									label: 'function',
+									insertText: [
+										"function ${1:name}(${2:arguments}) :: ${3:return type}:"
+									].join("\n")
+								},
+								{
+									label: 'command',
+									insertText: [
+										"command /${1:name} ${2:arguments}:",
+										"\tdescription: ${3:description}",
+										"\tpermission: ${4:permission}",
+										"\ttrigger:"
+									].join("\n")
+								},
+								{
+									label: 'condition',
+									insertText: [
+										"condition:",
+										"\tpatterns: ${1:pattern}",
+										"\ttrigger:"
+									].join("\n")
+								},
+								{
+									label: 'expression',
+									insertText: [
+										"expression:",
+										"\treturn type: ${1:return type}",
+										"\tpatterns: ${2:pattern}"
+									].join("\n")
+								},
+								{
+									label: 'effect',
+									insertText: [
+										"effect:",
+										"\tpatterns: ${1:pattern}",
+										"\ttrigger:"
+									].join("\n")
+								},
+								{
+									label: 'import',
+									insertText: [
+										"import:",
+										"\t"
+									].join("\n")
+								},
+								{
+									label: 'looparray',
+									insertText: [
+										"loop {${1:loop variable}::*}:"
+									].join("\n")
+								},
+								{
+									label: 'multi line comment',
+									insertText: [
+										"###",
+										"${1:your comment here}",
+										"###"
+									].join("\n")
+								}
+							];
+							//start of line
+							for (const startSnippet of startSnippets) {
+								if (file.text.substring(startPos - 1, startPos) == startSnippet.label[0]) {
+									results.push({
+										...result,
+										...startSnippet
+									},)
+								}
 							}
 						}
-					}
-					const editPos = file.document.offsetAt(completionParams.position);
+						const editPos = file.document.offsetAt(completionParams.position);
 
-					//todo: check if we're not typing behind comments
+						//todo: check if we're not typing behind comments
 
-					const lineContext = file.getLineContext(completionParams.position.line);
-					const indentData = IndentData.getIndentData(lineContext.currentString);
-					const trimInfo = SkriptFile.trimLineWithoutComments(lineContext.currentString);
-					const trimmedContext = lineContext.push(indentData.endIndex, trimInfo.trimmedLine.length);
-					//get previous section
-					const section = file.getExactSectionAtLine(completionParams.position.line ? completionParams.position.line - 1 : 0);
-					const parsedContext = SkriptFile.validateCodeLine(trimmedContext, section, indentData);
-					for (const [patternCall, node] of parsedContext.parseResult.patternsParsed) {
-						if (node.end == editPos) {
-							const wordToComplete = trimmedContext.currentString.substring(trimmedContext.currentString.lastIndexOf(' ') + 1, editPos - trimmedContext.currentPosition);
-							const completions = removeDuplicates(await this.getPossibleCompletions(parsedContext, patternCall));
-							let sortNumber = 0;
-							for (const completion of completions) {
-								results.push({ textEdit: { range: { start: completionParams.position, end: completionParams.position }, newText: completion }, label: wordToComplete + completion, filterText: '#', sortText: sortNumber.toString() })
-								sortNumber++;
+						const lineContext = file.getLineContext(completionParams.position.line);
+						const indentData = IndentData.getIndentData(lineContext.currentString);
+						const trimInfo = SkriptFile.trimLineWithoutComments(lineContext.currentString);
+						const trimmedContext = lineContext.push(indentData.endIndex, trimInfo.trimmedLine.length);
+						//get previous section
+						const section = file.getExactSectionAtLine(completionParams.position.line ? completionParams.position.line - 1 : 0);
+						const parsedContext = SkriptFile.validateCodeLine(trimmedContext, section, indentData);
+						for (const [patternCall, node] of parsedContext.parseResult.patternsParsed) {
+							if (node.end == editPos) {
+								const wordToComplete = trimmedContext.currentString.substring(trimmedContext.currentString.lastIndexOf(' ') + 1, editPos - trimmedContext.currentPosition);
+								const completions = removeDuplicates(await this.getPossibleCompletions(parsedContext, patternCall));
+								let sortNumber = 0;
+								for (const completion of completions) {
+									results.push({ textEdit: { range: { start: completionParams.position, end: completionParams.position }, newText: completion }, label: wordToComplete + completion, filterText: '#', sortText: sortNumber.toString() })
+									sortNumber++;
+								}
+								break;
 							}
-							break;
 						}
-					}
 
+					}
 				}
-				unlock();
+				finally {
+					unlock();
+				}
 				return results;
 			}
 		);
@@ -746,6 +770,21 @@ export class Server {
 			this.documentSettings.set(resource, result);
 		}
 		return result;
+	}
+	/**returns the name of the function when the position is on the name of a function call or definition, like name(argument) */
+	getFunctionNameAt(file: SkriptFile, position: Position): { name: string, range: Range } | undefined {
+		const line = file.text.split(/\r?\n/)[position.line] ?? '';
+		//the name of a java method (object.name()) isn't a skript function
+		for (const match of line.matchAll(/(?<![\p{L}\p{N}_.])[\p{L}\p{N}_]+(?=\()/gu)) {
+			const end = match.index + match[0].length;
+			if (position.character >= match.index && position.character <= end) {
+				return {
+					name: match[0],
+					range: { start: { line: position.line, character: match.index }, end: { line: position.line, character: end } }
+				};
+			}
+		}
+		return undefined;
 	}
 	getWordInfo(params: TextDocumentPositionParams): WordInfo {
 

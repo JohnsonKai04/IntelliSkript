@@ -2,7 +2,7 @@ import { TextDocument } from 'vscode-languageserver-textdocument';
 import { URI } from 'vscode-uri';
 import { Scope } from '../../pattern/scope';
 import Mutex from '../../thread';
-import { SkriptFile } from '../section/skript-file';
+import { FunctionDefinition, SkriptFile } from '../section/skript-file';
 import { SkriptFolder } from './skript-folder';
 import { SkriptFolderContainer } from './skript-foldercontainer';
 
@@ -34,6 +34,24 @@ export class SkriptWorkSpace extends SkriptFolderContainer {
 		else {
 			return this.looseFiles.find(val => val.uri.toString() == uri.toString()) ?? this.addonFolder.getSkriptFileByUri(uri);
 		}
+	}
+
+	/**
+	 * finds the places where a function is defined, no matter in which order the files are validated.
+	 * the closest definitions win: first this file, then the workspace folder of this file, then everything else.
+	 */
+	getFunctionDefinitions(name: string, usedIn: SkriptFile): FunctionDefinition[] {
+		const ownDefinitions = usedIn.getFunctionDefinitions(name, true);
+		if (ownDefinitions.length) return ownDefinitions;
+
+		const ownFolder = this.getSubFolderByUri(usedIn.uri);
+		const otherFolders = this.children.filter(folder => folder != ownFolder && folder != this.addonFolder);
+		const otherFiles = [...otherFolders.flatMap(folder => folder.getAllFiles()), ...this.looseFiles];
+		for (const files of [ownFolder?.getAllFiles() ?? [], otherFiles]) {
+			const definitions = files.flatMap(file => file.getFunctionDefinitions(name, false));
+			if (definitions.length) return definitions;
+		}
+		return [];
 	}
 
 	invalidateDependents(file: SkriptFile) {

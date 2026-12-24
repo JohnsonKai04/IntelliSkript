@@ -141,7 +141,9 @@ export class SkriptSection extends SkriptSectionGroup {
 	 * @param matchPatternEnd the end of the match, relative to the pattern
 	 */
 	private tokenizeMatch(context: SkriptContext, pattern: TransformedPattern, match: PatternData, matchPatternStart: integer = 0, matchPatternEnd: integer = pattern.pattern.length) {
-		const tokenType: TokenTypes = TokenTypes[PatternType[match.patternType] as keyof typeof TokenTypes];//match.section instanceof SkriptPropertySection ?
+		//a comparison, like 'a is b', can be used as expression too, but it should look the same everywhere
+		const patternType = match.skriptPatternString == '%object% (is|=) %object%' ? PatternType.condition : match.patternType;
+		const tokenType: TokenTypes = TokenTypes[PatternType[patternType] as keyof typeof TokenTypes];//match.section instanceof SkriptPropertySection ?
 
 		/**the point in the pattern to start tokenizing from. will move to the end of submatches if there are any*/
 		let tokenizeFrom = matchPatternStart;
@@ -180,15 +182,16 @@ export class SkriptSection extends SkriptSectionGroup {
 	/**visualizes matches recursively */
 	private visualizeMatch(context: SkriptContext, pattern: TransformedPattern, currentMatch: PatternMatch) {
 		let currentPatternPos = currentMatch.start;
-		const separatorWidth = 1;
+		//don't include the space next to a submatch in the token
+		const getSeparatorWidth = (position: number) => pattern.pattern[position] == ' ' ? 1 : 0;
 		for (const subMatch of currentMatch.children) {
-			const segmentEnd = subMatch.start - separatorWidth;
+			const segmentEnd = subMatch.start - getSeparatorWidth(subMatch.start - 1);
 			const distance = segmentEnd - currentPatternPos;
 			if (distance > 0) {
 				this.tokenizeMatch(context, pattern, currentMatch.matchedPattern, currentPatternPos, segmentEnd);
 			}
 			this.visualizeMatch(context, pattern, subMatch);
-			currentPatternPos = subMatch.end + separatorWidth;
+			currentPatternPos = subMatch.end + getSeparatorWidth(subMatch.end);
 		}
 		const distance = currentMatch.end - currentPatternPos;
 		if (distance > 0) {
@@ -197,9 +200,23 @@ export class SkriptSection extends SkriptSectionGroup {
 		context.addPatternMatch(currentMatch.matchedPattern, pattern.getLinePos(currentMatch.start), pattern.getLinePos(currentMatch.end));
 	}
 
+	/**
+	 * every argument of a function call is an expression by itself.
+	 * the first argument is a part of the '(' node, the other arguments have their own ',' node.
+	 */
+	private detectFunctionArgument(context: SkriptContext, pattern: TransformedPattern, patternArguments: SkriptTypeState[]) {
+		const argument = pattern.pattern.split(',')[0];
+		const text = argument.trim();
+		//strings, variables and other functions are tokenized already
+		if (!text || text == '%') return;
+		const matchResult = this.getScope()?.getPatternMatch(new SkriptPatternCall(text, [PatternType.expression], patternArguments));
+		if (matchResult)
+			this.visualizeMatch(context, pattern, matchResult.fullMatch.cloneWithOffset(argument.indexOf(text)));
+	}
+
 	//detect patterns like a [b | c]
 	//return value: a type. basically, it will convert each subpattern into a result type (a %)
-	detectPatternsRecursively(context: SkriptContext, mainPatternTypes: PatternType[] = [PatternType.effect, PatternType.condition], isTopNode = true, currentNode: SkriptNestHierarchy = context.getHierarchy(true)): { detectedPattern: PatternData | undefined } {
+	detectPatternsRecursively(context: SkriptContext, mainPatternTypes: PatternType[] = [PatternType.effect, PatternType.condition], isTopNode = true, currentNode: SkriptNestHierarchy = context.getHierarchy(true), isFunctionCall = false): { detectedPattern: PatternData | undefined } {
 		let foundPattern: PatternData | undefined;
 		const mergedPatternArguments: Map<number, SkriptTypeState> = new Map<number, SkriptTypeState>();
 		//const currentNode = isTopNode ? context.createHierarchy(isTopNode) : context.hierarchy;
@@ -253,14 +270,17 @@ export class SkriptSection extends SkriptSectionGroup {
 			//make the hierarchy relative to the node
 			const offsetNode = nodeToClone.cloneWithOffset(-nodeToClone.start);
 
-			const childResults = this.detectPatternsRecursively(context.push(nodeToClone.start, nodeToClone.end - nodeToClone.start), [PatternType.expression], false, offsetNode);
+			const childResults = this.detectPatternsRecursively(context.push(nodeToClone.start, nodeToClone.end - nodeToClone.start), [PatternType.expression], false, offsetNode,
+				//name(argument, argument)
+				nodeToClone.delimiter == ',' ? isFunctionCall :
+					nodeToClone.delimiter == '(' && /[a-zA-Z0-9_]/.test(context.currentString[nodeToClone.start - 2] ?? ''));
 			if (childResults.detectedPattern)
 				childResultList[i] = childResults.detectedPattern;
 
 		}
 		//then process main node
 		//will also return true if currentNode.character is ''
-		if ('%('.includes(currentNode.delimiter)) {
+		if ('%(,'.includes(currentNode.delimiter)) {
 			//let mergedPattern = '';
 			//the position in the pattern
 			//let currentPosition = currentNode.start;
@@ -272,44 +292,45 @@ export class SkriptSection extends SkriptSectionGroup {
 				if ('"{('.includes(child.delimiter)) {//string or variable
 					let typeToReplace: SkriptTypeState | undefined;
 					if (child.delimiter == '(') {
-						if (childResultList[i])
-							typeToReplace = childResultList[i].returnType;
-						else {
-							//check if this is a function
-							//search to the left (to where the name would end)
-							const functionNameRegex = /(?:([a-zA-Z_]{1,})\.)?([a-zA-Z_][a-zA-Z0-9_]{1,})$/g;
-							const functionNameEnd = child.start - 1;
-							let match;
-							if (match = functionNameRegex.exec(context.currentString.substring(0, functionNameEnd))) {
-								const javaClass = match[1];
-								const functionName = match[2];
-								let functionPatternData = undefined;
-								let returnTypeData = new SkriptTypeState();
-								const functionCallStart = functionNameEnd - functionName.length;
-								//TODO: search for functions
-								if (javaClass) {
-									context.addToken(TokenTypes.namespace, match.index, javaClass.length);
+						//check if this is a function first: the argument of 'round(5)' is a valid expression by itself too
+						//search to the left (to where the name would end)
+						const functionNameRegex = /(?:([a-zA-Z_]{1,})\.)?([a-zA-Z_][a-zA-Z0-9_]{1,})$/g;
+						const functionNameEnd = child.start - 1;
+						let match;
+						if (match = functionNameRegex.exec(context.currentString.substring(0, functionNameEnd))) {
+							const javaClass = match[1];
+							const functionName = match[2];
+							let functionPatternData = undefined;
+							let returnTypeData = new SkriptTypeState();
+							const functionCallStart = functionNameEnd - functionName.length;
+							//TODO: search for functions
+							if (javaClass) {
+								context.addToken(TokenTypes.namespace, match.index, javaClass.length);
 
-									let unKnownData = this.getTypeData("javaobject");
-									if (unKnownData) returnTypeData.possibleTypes.push(unKnownData);
+								let unKnownData = this.getTypeData("javaobject");
+								if (unKnownData) returnTypeData.possibleTypes.push(unKnownData);
+							}
+							else {
+								let matchingFunction = this.getScope()?.getMatchingFunction(functionName);
+								functionPatternData = matchingFunction?.pattern;
+								if (functionPatternData) {
+									returnTypeData = functionPatternData.returnType;
+									context.addPatternMatch(functionPatternData, functionCallStart, child.end + 1);
 								}
 								else {
-									let matchingFunction = this.getScope()?.getMatchingFunction(functionName);
-									if (!matchingFunction)
-										//couldn't find a function with this name. let's just pass it 'raw'.
-										continue;
-									functionPatternData = matchingFunction.pattern;
-									if (functionPatternData) {
-										returnTypeData = functionPatternData?.returnType;
-										context.addPatternMatch(functionPatternData, functionCallStart, child.end + 1);
-									}
+									//the function is probably defined later on, or in a file which gets validated after this one.
+									//it could return anything.
+									const unknownData = this.getTypeData("unknown");
+									if (unknownData) returnTypeData = new SkriptTypeState(unknownData);
 								}
-								context.addToken(TokenTypes.function, functionCallStart, functionName.length);
-								pattern.replace(match.index, child.end + 1);
-								mergedPatternArguments.set(child.start, returnTypeData);
-								continue;
 							}
+							context.addToken(TokenTypes.function, functionCallStart, functionName.length);
+							pattern.replace(match.index, child.end + 1);
+							mergedPatternArguments.set(child.start, returnTypeData);
+							continue;
 						}
+						if (childResultList[i])
+							typeToReplace = childResultList[i].returnType;
 					}
 					else if (child.delimiter == '{') {
 						//variable
@@ -350,8 +371,14 @@ export class SkriptSection extends SkriptSectionGroup {
 				sort(([keyA], [keyB]) => keyA - keyB).//sort
 				map(([, value]) => value);//erase keys
 
-			if (
-				(currentPatternArguments.length == 1 && pattern.pattern.length == 1) &&
+			if (currentNode.delimiter == ',' || (isFunctionCall && pattern.pattern.includes(','))) {
+				if (isFunctionCall)
+					this.detectFunctionArgument(context, pattern, currentPatternArguments);
+			}
+			else if (
+				((currentPatternArguments.length == 1 && pattern.pattern.length == 1) ||
+					//a list of values, like in: loop "a", "b" and "c":
+					(isTopNode && mainPatternTypes[0] == PatternType.expression && /^%(?:(?:,? (?:and|or|nor) |, ?)%)+$/.test(pattern.pattern))) &&
 				//this pattern is just '%'
 				(!isTopNode //we should pass it to the pattern detector above
 					|| mainPatternTypes.includes(PatternType.effect) || mainPatternTypes.includes(PatternType.expression))//we don't have to evaluate anything
@@ -497,7 +524,7 @@ export class SkriptSection extends SkriptSectionGroup {
 			return new SkriptLoopSection(this, context.push("loop ".length));
 		}
 		let section = new SkriptConditionSection(this, context);
-		const ifStatementStartPatterns: string[] = ['if ', 'else if '];
+		const ifStatementStartPatterns: string[] = ['if ', 'else if ', 'parse if ', 'else parse if ', 'while ', 'do while '];
 		for (const pattern of ifStatementStartPatterns) {
 			if (context.currentString.startsWith(pattern)) {
 				context.addToken(TokenTypes.keyword, 0, pattern.length);
@@ -509,7 +536,7 @@ export class SkriptSection extends SkriptSectionGroup {
 			context.addToken(TokenTypes.keyword, 0, 'else'.length);
 		}
 		else {
-			const result = section.detectPatternsRecursively(context, [PatternType.condition]);
+			const result = section.detectPatternsRecursively(context, [PatternType.effect, PatternType.condition]);
 			if (!result.detectedPattern) return undefined;
 		}
 		//try to find a (condition) pattern

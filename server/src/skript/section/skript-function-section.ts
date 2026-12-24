@@ -16,7 +16,8 @@ export class SkriptFunction extends SkriptSection {
 	//context.currentString should be 'function example(a: string, b: number) :: string' for example
 	constructor(parent: SkriptSection, context: SkriptContext) {
 		super(parent, context);
-		const regex = /^function ([a-zA-Z0-9_]{1,})\((.*)\)(?:(?: *:: *| {1,}returns {1,})(.*?))?$/; // /function ([a-zA-Z0-9]{1,})\(.*)\) :: (.*)/;
+		const keywordLength = context.currentString.startsWith("local ") ? "local function ".length : "function ".length;
+		const regex = /^(?:local )?function ([a-zA-Z0-9_]{1,})\((.*)\)(?:(?: *:: *| {1,}returns {1,})(.*?))?$/; // /function ([a-zA-Z0-9]{1,})\(.*)\) :: (.*)/;
 		//(,|and|)){1,}\)
 		const result = regex.exec(context.currentString);
 		if (result == null) {
@@ -27,10 +28,10 @@ export class SkriptFunction extends SkriptSection {
 			const argumentTypes: SkriptTypeState[] = [];
 			const argumentPositions: Location[] = [];
 			this.name = result[1];
-			context.addToken(TokenTypes.function, "function ".length, this.name.length, TokenModifiers.definition);
+			context.addToken(TokenTypes.function, keywordLength, this.name.length, TokenModifiers.definition);
 			let regexPattern = this.name + '\\(';
 			if (result[2].trim().length > 0) {
-				const argumentIndex = "function ".length + result[1].length + "(".length;
+				const argumentIndex = keywordLength + result[1].length + "(".length;
 				const specializedContext = context.push(argumentIndex, result[2].length);
 				specializedContext.getHierarchy();
 				const argumentStrings = specializedContext.splitHierarchically(/( )?,( )?/g); //result[2].split(/,|and/);
@@ -45,7 +46,7 @@ export class SkriptFunction extends SkriptSection {
 							const typeStartPosition = currentArgumentString.index + variableDefinitionParts[0].length + ":".length + noSpaceResult.index;
 							/**where the arguments are located */
 							const loc = specializedContext.getLocation(currentArgumentString.index, variableDefinitionParts[0].trim().length);
-							const initialType = this.parseTypes(specializedContext, typeStartPosition, variableDefinitionParts[1].length);
+							const initialType = this.parseTypes(specializedContext, typeStartPosition, variableDefinitionParts[1].trim().length);
 							if (argumentTypes.length) regexPattern += ','
 							argumentTypes.push(initialType);
 							argumentPositions.push(loc);

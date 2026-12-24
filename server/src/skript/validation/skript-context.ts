@@ -134,7 +134,8 @@ export class SkriptContext {
 					node.end = i;//pop
 				}
 				else if (node.delimiter == "") {
-					if ((i == 0) || (this.currentString[i - 1].match(/[0-9]/) == null)) {//don't push for percentages
+					//don't push for percentages, like 50%, {_chance}% or (5 * 2)%
+					if ((i == 0) || (this.currentString[i - 1].match(/[0-9)}]/) == null)) {
 						node.children.push(new SkriptNestHierarchy(i + 1, '%'));//push
 					}
 				}

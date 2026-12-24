@@ -134,6 +134,8 @@ export class PatternTree {
 	root: PatternTreeNode | undefined;
 	incompatiblePatterns: PatternData[] = [];
 	compatiblePatterns: PatternData[] = [];
+	/**the nodes from which the pattern that's being added has to continue later on. when one of these nodes gets separated, the pattern has to continue from both nodes */
+	private pendingNodes: PatternTreeNode[][] = [];
 
 	merge(other: PatternTree): void {
 		this.incompatiblePatterns.push(...other.incompatiblePatterns);
@@ -169,11 +171,12 @@ export class PatternTree {
 		const pattern = data.regexPatternString;//.replace(/\\(.)/g, "$1");
 		if (Hierarchy.children.length && Hierarchy.children[0].delimiter == '|') {
 			//divide in [ | ]
-			let allOptionEnds: PatternTreeNode[] = [];
+			const allOptionEnds: PatternTreeNode[] = [];
+			this.pendingNodes.push(allOptionEnds);
 			for (const child of Hierarchy.children) {
-				const optionEnds = this.addPatternPart(data, currentNodes, child);
-				allOptionEnds = allOptionEnds.concat(optionEnds);
+				allOptionEnds.push(...this.addPatternPart(data, currentNodes, child));
 			}
+			this.pendingNodes.pop();
 			return allOptionEnds;
 		}
 		//loop over all charachters in this member of the hierarchy
@@ -185,7 +188,11 @@ export class PatternTree {
 				//required segment, needed for pipes. for example, a(b|c) != ab|c
 				const node = Hierarchy.getChildNodeStartAt(i + 1);
 				if (node != undefined) {
-					const optionEnds = this.addPatternPart(data, currentNodes, node);
+					//copy the nodes, because nodes can be added while adding this segment
+					currentNodes = [...currentNodes];
+					this.pendingNodes.push(currentNodes);
+					const optionEnds = this.addPatternPart(data, [...currentNodes], node);
+					this.pendingNodes.pop();
 					if (pattern[node.end + 1] == '?') {
 						//optional segment
 						newNodes = currentNodes.concat(optionEnds);
@@ -281,9 +288,8 @@ export class PatternTree {
 								//for debugger
 								if (possibleType.section) {
 
-									//literal
-									if (!typeState.staticOnly)
-										addNode(currentSplitNode.instanceTypeChildren, possibleType.skriptPatternString, () => new TypeNode(possibleType.section as SkriptTypeSection));
+									//'%*type%' only accepts literals, but literals like 'stone' are defined as expressions, so we need to accept expressions there too
+									addNode(currentSplitNode.instanceTypeChildren, possibleType.skriptPatternString, () => new TypeNode(possibleType.section as SkriptTypeSection));
 									addNode(currentSplitNode.staticTypeChildren, possibleType.skriptPatternString, () => new TypeNode(possibleType.section as SkriptTypeSection));
 								}
 							}
@@ -309,20 +315,23 @@ export class PatternTree {
 					let separatedNode = undefined;
 					// the non-overlapping nodes get merged into one group. the new non overlapping nodes got taken care of already.
 					// the overlapping nodes will not be edited except that some of their parent groups will get removed.
-					for (let oldParentGroup of oldParentGroups) {
+					//copy the array, because it's modified while looping over it
+					for (const oldParentGroup of [...oldParentGroups]) {
 						//old parent might not be in the new parents
 						//all new parents are in the old parents, because that's how they got these child nodes, from their old parents.
 						if (!newParentGroups.includes(oldParentGroup)) {
 							if (!separatedNode) {
 								separatedNode = mergedNodeData.newNode;
-								newNodes.push(separatedNode);
+								//the separated node only belongs to the other patterns, so this pattern shouldn't continue from there
 								//clone the node and keep all children
 								this.separateNode(mergedNode, separatedNode);
+								for (const nodes of this.pendingNodes)
+									if (nodes.includes(mergedNode)) nodes.push(separatedNode);
 							}
 							//replace the shared node with the new node
 							oldParentGroup.set(mergedNodeData.patternKey, separatedNode);
 							separatedNode.parentGroups.push(oldParentGroup);
-							oldParentGroups.splice(oldParentGroups.indexOf(oldParentGroup));
+							oldParentGroups.splice(oldParentGroups.indexOf(oldParentGroup), 1);
 						}
 					}
 				}
@@ -438,22 +447,51 @@ export class PatternTree {
 		return hierarchy;
 	}
 
-	static fixRegExpHierarchically(currentString: string, hierarchy: SkriptNestHierarchy): string {
+	/**
+	 * wether the space on the left of an optional group can be moved into that group.
+	 * when text follows directly after the group, like in ' (score|fast)?board', the space is always needed.
+	 */
+	private static canLendSpaceLeft(currentString: string, groupEnd: number): boolean {
+		let index = groupEnd + ')?'.length;
+		if (currentString[index] == ' ') return true;
+		//skip other optional groups which directly follow this group
+		while (currentString[index] == '(') {
+			let depth = 0;
+			for (; index < currentString.length; index++) {
+				if (currentString[index] == '\\') index++;
+				else if (currentString[index] == '(') depth++;
+				else if (currentString[index] == ')' && --depth == 0) break;
+			}
+			if (currentString[index + 1] != '?') return false;
+			index += ')?'.length;
+		}
+		return index >= currentString.length || ')|'.includes(currentString[index]);
+	}
+
+	/**@param canLendAtStart wether there is a space, or nothing at all, on the left of this hierarchy */
+	static fixRegExpHierarchically(currentString: string, hierarchy: SkriptNestHierarchy, canLendAtStart = true): string {
 		//wether the current expression NEEDS a space to the right or it can 'lend' it to a child
-		let canLendSpaceRight = true;
+		let canLendSpaceRight = canLendAtStart;
 		let lastLendCheck = hierarchy.start - 1;
 		let lastFixIndex = hierarchy.start;
 		let fixedString = '';
 		for (let i = 0; i < hierarchy.children.length; i++) {
 			const node = hierarchy.children[i];
 			let fixedNode = false;
+			const canChildLendAtStart = node.delimiter == '|' ? canLendAtStart :
+				node.start - 1 == hierarchy.start ? canLendAtStart : currentString[node.start - 2] == ' ';
 			if (node.delimiter == '(') {
 				if (currentString[node.end + ')'.length] == '?') {
 					const spaceCheckPosition = node.start - 2;
 					const hasSpaceLeft = currentString[spaceCheckPosition] == ' ';
-					const childResult = this.fixRegExpHierarchically(currentString, node);
+					let childResult = this.fixRegExpHierarchically(currentString, node, canChildLendAtStart);
+					//a|b -> (a|b), else the space would only belong to the first or the last option
+					if (node.children[0]?.delimiter == '|') childResult = '(' + childResult + ')';
 
-					if (hasSpaceLeft) {
+					if (hasSpaceLeft && !this.canLendSpaceLeft(currentString, node.end)) {
+						//the space is mandatory, keep the group as is
+					}
+					else if (hasSpaceLeft) {
 						fixedString += currentString.substring(lastFixIndex, node.start - ' ('.length) + '( ';
 						fixedNode = true;
 						fixedString += childResult;
@@ -480,7 +518,7 @@ export class PatternTree {
 			}
 			if (!fixedNode) {
 				fixedString += currentString.substring(lastFixIndex, node.start);
-				const childResult = this.fixRegExpHierarchically(currentString, node);
+				const childResult = this.fixRegExpHierarchically(currentString, node, canChildLendAtStart);
 				fixedString += childResult;
 				lastFixIndex = node.end;
 			}
@@ -558,13 +596,14 @@ export class PatternTree {
 		return undefined;
 	}
 
-	addPattern(pattern: PatternData) {
+	/**@param isTrusted wether this pattern is safe to use, even when it contains a regular expression */
+	addPattern(pattern: PatternData, isTrusted = false) {
 		//these patterns are not compatible with the tree
 		//these patterns are roughly always patterns which we don't need anyways, because they don't provide intelligent support.
 		//for example: expr-1 shouldn't be available in each context
 		//the loop-value shouldn't be available in each context either
 		//etc.
-		if (!PatternTree.isRegexPattern(pattern)
+		if (isTrusted || !PatternTree.isRegexPattern(pattern)
 			//when defined by intelliskript, the pattern should be safe to use
 			|| pattern.definitionLocation.uri.includes('IntelliSkript.sk')) {
 			this.compatiblePatterns.push(pattern);

@@ -1,4 +1,5 @@
 allay
+animal
 area effect cloud
 armadillo
 armor stand
@@ -10,6 +11,7 @@ blaze
 block display
 bogged
 breeze
+camel
 cat
 cave spider
 chest boat
@@ -18,20 +20,34 @@ chicken
 cod
 command block minecart
 cow
+creaking
+creature
 creeper
 dolphin
 donkey
+dragon fireball
+dropped item
 drowned
 egg
 elder guardian
+end crystal
+ender crystal
 ender dragon
+ender pearl
 enderman
 endermite
+enemy
+entity
 evoker
 evoker fangs
 experience bottle
 experience orb
 eye of ender
+falling block
+fireball
+firework
+firework rocket
+fish hook
 fox
 frog
 furnace minecart
@@ -40,20 +56,30 @@ giant
 glow squid
 goat
 guardian
+happy ghast
 hoglin
 hopper minecart
 horse
+human
 husk
 illusioner
 interaction
 iron golem
+item
 item display
 item frame
+large fireball
 leash knot
+lightning bolt
+living entity
 llama
 llama spit
 magma cube
+mannequin
 marker
+minecart
+mob
+monster
 mooshroom
 mule
 ocelot
@@ -68,6 +94,8 @@ pillager
 player
 polar bear
 potion
+primed tnt
+projectile
 pufferfish
 rabbit
 ravager
@@ -79,6 +107,7 @@ silverfish
 skeleton
 skeleton horse
 slime
+small fireball
 sniffer
 snow golem
 snowball
@@ -89,6 +118,7 @@ stray
 strider
 tadpole
 text display
+thrown potion
 tnt
 tnt minecart
 trident
@@ -99,6 +129,7 @@ villager
 vindicator
 wandering trader
 warden
+wind charge
 witch
 wither
 wither skeleton

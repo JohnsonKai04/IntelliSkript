@@ -7,9 +7,23 @@ import { MatchResult } from './match/match-result';
 import { PatternMatch } from './match/pattern-match';
 import { PatternTree } from './pattern-tree';
 import { PatternTreeNode } from './pattern-tree-node/pattern-tree-node';
+import type { TypeNode } from './pattern-tree-node/type-node';
 import { RegExpNode } from "./pattern-tree-node/regexp-node";
 import { canBeSubPattern, canHaveSubPattern, PatternType, SubstitutablePatterns } from './pattern-type';
 import { SkriptPatternCall } from './skript-pattern';
+
+/**the text between two elements of a list */
+const listSeparatorRegExp = /,? (?:and|or|nor) |, ?/y;
+/**the start of an expression which has to be matched using a regular expression: numbers, times, loop values and event values*/
+const regExpExpressionStart = /[0-9-]|(?:(?:the|current|next|previous) )*(?:loop|event)-/y;
+/**stop looking for a match after this many steps, to keep the editor responsive when a line can't be understood. even complicated lines need less than 5000 steps */
+const maxMatchSteps = 30000;
+
+/**@returns the index of the next list element, or undefined when there is no list separator at this index */
+function getNextListElementIndex(pattern: string, index: number): number | undefined {
+	listSeparatorRegExp.lastIndex = index;
+	return listSeparatorRegExp.test(pattern) ? listSeparatorRegExp.lastIndex : undefined;
+}
 
 /**a scope contains important things like pattern trees.
  * it can save local and global things, depending on the scope.
@@ -45,6 +59,15 @@ export class Scope {
 			}
 			else if (type.section) {
 				if ((type.section as SkriptTypeSection).testBaseClasses(testClass, testedTypes)) return;
+				//an entity could be a player, a display etc. skript converts entities automatically when needed.
+				if (type.skriptPatternString.startsWith("entit")) {
+					for (const [key, node] of typeNodes) {
+						if (!testedTypes.has(key) && (node as TypeNode).type?.instanceOf(type)) {
+							testedTypes.add(key);
+							testChild(node);
+						}
+					}
+				}
 			}
 		}
 		//return testAllTypes;
@@ -105,17 +128,28 @@ export class Scope {
 				//let fullMatch: MatchResult | undefined;
 
 				const testParentNode = (parentProgress: MatchProgress) => {
+					let isAccepted = false;
 					const childMatch = new PatternMatch(progress.start, checkIndex, endNodeData, progress.subMatches);
 					const testTypeChild = (testChild: PatternTreeNode) => {
+						isAccepted = true;
 						//clone
 						//add child match to parentprogress.submatches
-						nodesToCheck.push({ ...cloneProgress(parentProgress), subMatches: parentProgress.subMatches.concat([childMatch]), currentNode: testChild, rootNode: testChild, index: checkIndex, argumentIndex: progress.argumentIndex });
+						//when the parent pattern starts with this child, it can't substitute until it progresses further. else patterns like '%object%' would substitute themselves infinitely
+						const rootNode = parentProgress.currentNode === parentProgress.rootNode ? testChild : parentProgress.rootNode;
+						nodesToCheck.push({ ...cloneProgress(parentProgress), subMatches: parentProgress.subMatches.concat([childMatch]), currentNode: testChild, rootNode: rootNode, index: checkIndex, argumentIndex: progress.argumentIndex });
 					}
 					if (progress.patternType == PatternType.expression) {
 						this.testTypeNodes(testTypeChild, parentProgress.currentNode.instanceTypeChildren, endNodeData.returnType);
 					}
 					else {//we don't have to check for both, as all statictypechildren also exist on instancetypechildren
 						this.testTypeNodes(testTypeChild, parentProgress.currentNode.staticTypeChildren, new SkriptTypeState(endNodeData as TypeData));
+					}
+
+					if (isAccepted && progress.allowLists) {
+						const nextElementIndex = getNextListElementIndex(pattern, checkIndex);
+						if (nextElementIndex !== undefined)
+							//stay at the same node and match the next element of the list
+							nodesToCheck.push({ ...cloneProgress(parentProgress), subMatches: parentProgress.subMatches.concat([childMatch]), index: nextElementIndex, argumentIndex: progress.argumentIndex });
 					}
 
 					//if (fullMatch) {
@@ -157,20 +191,6 @@ export class Scope {
 			return undefined;
 		}
 
-		//check if this pattern matches a regex pattern
-		if (progress.currentNode == progress.rootNode && progress.patternType == PatternType.expression && /[0-9-]/.test(pattern[progress.index])) {
-			for (let [key, child] of progress.currentNode.regExpOrderedChildren) {
-				let childRegexp = (child as RegExpNode).regExp;
-				//this is a number
-				//const numberNode = progress.currentNode.regExpOrderedChildren[0] as RegExpNode;
-				let matchArray = childRegexp.exec(pattern.substring(progress.index));
-				//reset
-				childRegexp.lastIndex = 0;
-				if (matchArray) {
-					nodesToCheck.push({ ...cloneProgress(progress), currentNode: child, index: progress.index + matchArray[0].length });
-				}
-			}
-		}
 		//multiple recursive matches may end at the same time
 		//for example:
 		//set {_var} to 3 + 4
@@ -193,7 +213,7 @@ export class Scope {
 						for (const container of this.containersToTraverse) {
 							//clone
 							const root = container.trees[substitutablePatternType].compileAndGetRoot();
-							nodesToCheck.push({ ...progress, start: progress.index, parent: { ...cloneProgress(progress) }, currentNode: root, rootNode: root, patternType: substitutablePatternType });
+							nodesToCheck.push({ ...progress, start: progress.index, parent: { ...cloneProgress(progress) }, currentNode: root, rootNode: root, patternType: substitutablePatternType, subMatches: [] });
 						}
 					}
 				}
@@ -207,8 +227,10 @@ export class Scope {
 			if (progress.currentNode.instanceTypeChildren.size) {
 				let newIndex = progress.index;
 				let newArgumentIndex = progress.argumentIndex;
+				let isAccepted = false;
 				const testClass = (typeChild: PatternTreeNode): void => {
 					if (typeChild) {
+						isAccepted = true;
 						nodesToCheck.push({ ...cloneProgress(progress), currentNode: typeChild, rootNode: progress.currentNode, index: newIndex, argumentIndex: newArgumentIndex });
 					}
 				}
@@ -221,12 +243,33 @@ export class Scope {
 					newIndex++;
 					newArgumentIndex++;
 					this.testTypeNodes(testClass, progress.currentNode.instanceTypeChildren, currentArgument);
+					if (isAccepted && progress.allowLists) {
+						const nextElementIndex = getNextListElementIndex(pattern, newIndex);
+						if (nextElementIndex !== undefined)
+							nodesToCheck.push({ ...cloneProgress(progress), index: nextElementIndex, argumentIndex: newArgumentIndex });
+					}
 				}
 			}
 			const charChild = progress.currentNode.stringOrderedChildren.get(currentChar);
 			if (charChild) {
 				//check the normal path (just traversing the tree based on charachters we encounter) first.
 				nodesToCheck.push({ ...cloneProgress(progress), currentNode: charChild, index: progress.index + 1 });
+			}
+		}
+		//check if this pattern matches a regex pattern. it's added last, so it will be tried first: 'event-player' isn't 'event' minus 'player'
+		regExpExpressionStart.lastIndex = progress.index;
+		if (progress.currentNode == progress.rootNode && progress.patternType == PatternType.expression && progress.currentNode.regExpOrderedChildren.size && regExpExpressionStart.test(pattern)) {
+			for (let [key, child] of progress.currentNode.regExpOrderedChildren) {
+				let childRegexp = (child as RegExpNode).regExp;
+				//this is a number
+				//const numberNode = progress.currentNode.regExpOrderedChildren[0] as RegExpNode;
+				let matchArray = childRegexp.exec(pattern.substring(progress.index));
+				//reset
+				childRegexp.lastIndex = 0;
+				//only accept matches which start right here
+				if (matchArray?.index === 0) {
+					nodesToCheck.push({ ...cloneProgress(progress), currentNode: child, index: progress.index + matchArray[0].length });
+				}
 			}
 		}
 		//reverse order, because the last elements will be checked first
@@ -263,28 +306,45 @@ export class Scope {
 	 * @param parentMatchNode
 	 * @returns
 	 */
-	getMatchingPatternPart(startNodes: MatchProgress[]): MatchResult | undefined {
+	getMatchingPatternPart(startNodes: MatchProgress[], maxSteps = maxMatchSteps): MatchResult | undefined {
 		interface richProgress {
-			progress: MatchProgress, nodesPassed: PatternTreeNode[]
+			progress: MatchProgress, previous?: richProgress
 		};
-		let nextStepsToTake: (richProgress | undefined)[] = startNodes.map((node) => { return { progress: node, nodesPassed: [node.currentNode] } });
+		const nodeIds = new Map<PatternTreeNode, number>();
+		/**identifies everything that influences the next steps, except for the position in the text */
+		const getStateKey = (progress: MatchProgress): string => {
+			let id = nodeIds.get(progress.currentNode);
+			if (id === undefined) nodeIds.set(progress.currentNode, id = nodeIds.size);
+			const key = id + (progress.currentNode === progress.rootNode ? 'r' : '') + ',' + progress.patternType;
+			return progress.parent ? key + '|' + getStateKey(progress.parent) : key;
+		};
+		/**the steps which have been taken already. the same step can be reached in a lot of ways: (a + b) + c and a + (b + c) for example.
+		 * when it didn't lead to a match the first time, it won't the next time either. */
+		const visitedStates = new Set<string>();
+		let nextStepsToTake: (richProgress | undefined)[] = startNodes.map((node) => { return { progress: node } });
 		let currentProgress: richProgress | undefined;
 		//the last array elements will be processed first
 		while (currentProgress = nextStepsToTake.pop()) {
+			const state = currentProgress.progress.index + ':' + getStateKey(currentProgress.progress);
+			if (visitedStates.has(state)) continue;
+			visitedStates.add(state);
+			if (maxSteps-- <= 0) return undefined;
 			const nextSteps = this.stepTreeNode(currentProgress.progress);
 			if (currentProgress.progress.result) {
-				currentProgress.progress.result.nodesPassed = currentProgress.nodesPassed;
-				//TODO: create matchresult
-				return currentProgress.progress.result;
+				const result = currentProgress.progress.result;
+				for (let step: richProgress | undefined = currentProgress; step; step = step.previous)
+					result.nodesPassed.push(step.progress.currentNode);
+				result.nodesPassed.reverse();
+				return result;
 			}
 
-			nextStepsToTake.push(...nextSteps.map((value) => { return { progress: value, nodesPassed: [...(currentProgress as richProgress).nodesPassed, value.currentNode] } }));
+			nextStepsToTake.push(...nextSteps.map((value) => { return { progress: value, previous: currentProgress } }));
 		}
 		//we tested all possibilities without matching a pattern
 		return undefined;
 	}
 
-	getStartNodes(patternCall: SkriptPatternCall): MatchProgress[] {
+	getStartNodes(patternCall: SkriptPatternCall, allowLists = false): MatchProgress[] {
 		const startNodes = [];
 
 		//loop all trees we can traverse
@@ -300,7 +360,8 @@ export class Scope {
 					currentNode: root,
 					rootNode: root,
 					patternType: patternType,
-					subMatches: []
+					subMatches: [],
+					allowLists: allowLists
 				});
 			}
 		}
@@ -308,7 +369,11 @@ export class Scope {
 	}
 	//the tree should be compiled before this method is called
 	getPatternMatch(testPattern: SkriptPatternCall): MatchResult | undefined {
-		return this.getMatchingPatternPart(this.getStartNodes(testPattern));
+		const match = this.getMatchingPatternPart(this.getStartNodes(testPattern));
+		//'and' and commas can be a part of a pattern too. so only try lists when there's no pattern which matches the text as is.
+		if (!match && /, ?| (?:and|or|nor) /.test(testPattern.pattern))
+			return this.getMatchingPatternPart(this.getStartNodes(testPattern, true));
+		return match;
 	}
 
 	getMatchingFunction(name: string): SkriptFunction | undefined {
@@ -321,8 +386,9 @@ export class Scope {
 		return undefined;
 	}
 
-	addPattern(pattern: PatternData): void {
-		this.trees[pattern.patternType].addPattern(pattern);
+	/**@param isTrusted wether this pattern is safe to use, even when it contains a regular expression */
+	addPattern(pattern: PatternData, isTrusted = false): void {
+		this.trees[pattern.patternType].addPattern(pattern, isTrusted);
 	}
 
 	//add patterns and functions of other container to this container

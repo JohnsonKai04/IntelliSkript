@@ -49,9 +49,6 @@ export async function startClient(creationFunction: (context: ExtensionContext, 
 
 
 export async function activateClient(context: ExtensionContext, client: BaseLanguageClient) {
-	await client.start();
-
-
 	//make the server able to read and list files
 	const readFileListener = client.onRequest('custom/readFile', async (params: { uri: string }) => {
 		const uri = Uri.parse(params.uri);
@@ -102,6 +99,9 @@ export async function activateClient(context: ExtensionContext, client: BaseLang
 		}
 	});
 	context.subscriptions.push(readFileListener, listFilesListener, getDocumentsListener);
+
+	//start after registering the request handlers above, because the server uses them immediately
+	await client.start();
 	//window.showInformationMessage('client finished loading');
 	console.log('intelliskript is ready');
 	// send event any time after activation

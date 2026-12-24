@@ -17,6 +17,10 @@ export class SkriptLoopSection extends SkriptSection {
 		}
 		this.scope = new Scope(parent.getScope());
 		this.scope.addPattern(new PatternData("[the] loop-value", "(the )?loop-value", context.getLocation(), PatternType.expression, undefined, [], [], result));
+
+		//loop-index, loop-player, loop-value-2 etc. these could be anything
+		const unknownType = this.getTypeData('unknown');
+		this.scope.addPattern(new PatternData("[the] [current|next|previous] loop-<.+>", "^(?:(?:the|current|next|previous) )*loop-[a-z]+(?:-\\d+)?", context.getLocation(), PatternType.expression, undefined, [], [], unknownType ? new SkriptTypeState(unknownType) : new SkriptTypeState()), true);
 	}
 
 }
