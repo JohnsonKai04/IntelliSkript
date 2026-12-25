@@ -5,6 +5,7 @@ export enum PatternType {
 	condition,
 	event,
 	type,
+	section,
 	count
 }
 

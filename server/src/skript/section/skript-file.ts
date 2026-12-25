@@ -9,6 +9,7 @@ import { SkriptPatternMatchHierarchy } from '../../pattern/skript-patternmatch-h
 import { currentServer } from '../../server';
 import { TokenTypes } from '../../token-types';
 import { SkriptFolder } from '../folder-container/skript-folder';
+import type { SkriptFolderContainer } from '../folder-container/skript-foldercontainer';
 import { SkriptWorkSpace } from '../folder-container/skript-workspace';
 import { SkriptOption } from '../storage/skript-option';
 import { IndentData } from '../validation/indent-data';
@@ -35,6 +36,7 @@ import { SemanticTokenLine, UnOrderedSemanticTokensBuilder } from './unordered-s
 
 
 export interface FunctionDefinition {
+	isLocal: boolean;
 	uri: string;
 	lineRange: Range;
 	nameRange: Range;
@@ -86,6 +88,7 @@ export class SkriptFile extends SkriptSection {
 		if (newText != this.text) {
 			this.document = newDocument;
 			this.text = newText;
+			this.functionDefinitions = undefined;
 			return true;
 		}
 		return false;
@@ -96,15 +99,33 @@ export class SkriptFile extends SkriptSection {
 	 * @param includeLocal local functions can only be used in the file they're defined in
 	 */
 	getFunctionDefinitions(name: string, includeLocal: boolean): FunctionDefinition[] {
-		const definitions: FunctionDefinition[] = [];
+		this.functionDefinitions ??= this.findFunctionDefinitions();
+		return (this.functionDefinitions.get(name) ?? []).filter(definition => includeLocal || !definition.isLocal);
+	}
+
+	/**wether this function is defined somewhere in the workspace, even when that file isn't validated yet */
+	canUseFunction(name: string): boolean {
+		let container: SkriptFolderContainer = this.parent;
+		while (container instanceof SkriptFolder) container = container.parent;
+		return (container as SkriptWorkSpace).getFunctionDefinitions(name, this).length > 0;
+	}
+
+	/**the function definitions in the current text by name. undefined when the text changed */
+	private functionDefinitions: Map<string, FunctionDefinition[]> | undefined;
+
+	private findFunctionDefinitions(): Map<string, FunctionDefinition[]> {
+		const definitions = new Map<string, FunctionDefinition[]>();
 		let isInMultiLineComment = false;
 		this.text.split(/\r?\n/).forEach((text, line) => {
 			if (text.trim() == '###') isInMultiLineComment = !isInMultiLineComment;
 			if (isInMultiLineComment) return;
 			const match = /^((local )?function )([\p{L}\p{N}_]+)\(/u.exec(text);
-			if (match?.[3] != name || (match[2] && !includeLocal)) return;
+			if (!match) return;
+			const name = match[3];
 			const nameStart = match[1].length;
-			definitions.push({
+			if (!definitions.has(name)) definitions.set(name, []);
+			definitions.get(name)?.push({
+				isLocal: match[2] != undefined,
 				uri: this.document.uri,
 				lineRange: { start: { line, character: 0 }, end: { line, character: text.length } },
 				nameRange: { start: { line, character: nameStart }, end: { line, character: nameStart + name.length } }

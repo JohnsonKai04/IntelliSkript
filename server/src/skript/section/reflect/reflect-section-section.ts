@@ -3,5 +3,5 @@ import { ReflectPatternContainerSection } from "./reflect-pattern-container-sect
 
 export class ReflectSectionSection extends ReflectPatternContainerSection{
 
-	static patternType = PatternType.effect;
+	static patternType = PatternType.section;
 }

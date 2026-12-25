@@ -12,11 +12,14 @@ import {
 export class SkriptFunction extends SkriptSection {
 	//the name of this function
 	name: string;
+	/**local functions can only be used in the file they're defined in */
+	isLocal: boolean;
 	pattern: PatternData | undefined = undefined;
 	//context.currentString should be 'function example(a: string, b: number) :: string' for example
 	constructor(parent: SkriptSection, context: SkriptContext) {
 		super(parent, context);
-		const keywordLength = context.currentString.startsWith("local ") ? "local function ".length : "function ".length;
+		this.isLocal = context.currentString.startsWith("local ");
+		const keywordLength = this.isLocal ? "local function ".length : "function ".length;
 		const regex = /^(?:local )?function ([a-zA-Z0-9_]{1,})\((.*)\)(?:(?: *:: *| {1,}returns {1,})(.*?))?$/; // /function ([a-zA-Z0-9]{1,})\(.*)\) :: (.*)/;
 		//(,|and|)){1,}\)
 		const result = regex.exec(context.currentString);

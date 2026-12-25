@@ -142,7 +142,9 @@ export class SkriptSection extends SkriptSectionGroup {
 	 */
 	private tokenizeMatch(context: SkriptContext, pattern: TransformedPattern, match: PatternData, matchPatternStart: integer = 0, matchPatternEnd: integer = pattern.pattern.length) {
 		//a comparison, like 'a is b', can be used as expression too, but it should look the same everywhere
-		const patternType = match.skriptPatternString == '%object% (is|=) %object%' ? PatternType.condition : match.patternType;
+		const patternType = match.skriptPatternString == '%object% (is|=) %object%' ? PatternType.condition :
+			//sections look like effects
+			match.patternType == PatternType.section ? PatternType.effect : match.patternType;
 		const tokenType: TokenTypes = TokenTypes[PatternType[patternType] as keyof typeof TokenTypes];//match.section instanceof SkriptPropertySection ?
 
 		/**the point in the pattern to start tokenizing from. will move to the end of submatches if there are any*/
@@ -216,7 +218,7 @@ export class SkriptSection extends SkriptSectionGroup {
 
 	//detect patterns like a [b | c]
 	//return value: a type. basically, it will convert each subpattern into a result type (a %)
-	detectPatternsRecursively(context: SkriptContext, mainPatternTypes: PatternType[] = [PatternType.effect, PatternType.condition], isTopNode = true, currentNode: SkriptNestHierarchy = context.getHierarchy(true), isFunctionCall = false): { detectedPattern: PatternData | undefined } {
+	detectPatternsRecursively(context: SkriptContext, mainPatternTypes: PatternType[] = [PatternType.section, PatternType.effect, PatternType.condition], isTopNode = true, currentNode: SkriptNestHierarchy = context.getHierarchy(true), isFunctionCall = false): { detectedPattern: PatternData | undefined } {
 		let foundPattern: PatternData | undefined;
 		const mergedPatternArguments: Map<number, SkriptTypeState> = new Map<number, SkriptTypeState>();
 		//const currentNode = isTopNode ? context.createHierarchy(isTopNode) : context.hierarchy;
@@ -303,6 +305,7 @@ export class SkriptSection extends SkriptSectionGroup {
 							let functionPatternData = undefined;
 							let returnTypeData = new SkriptTypeState();
 							const functionCallStart = functionNameEnd - functionName.length;
+							let isKnownFunction = true;
 							//TODO: search for functions
 							if (javaClass) {
 								context.addToken(TokenTypes.namespace, match.index, javaClass.length);
@@ -322,9 +325,17 @@ export class SkriptSection extends SkriptSectionGroup {
 									//it could return anything.
 									const unknownData = this.getTypeData("unknown");
 									if (unknownData) returnTypeData = new SkriptTypeState(unknownData);
+									//methods, java constructors and names we only matched partially (because of special characters) aren't skript functions
+									if (!/(?:[\p{L}\p{N}_.]|\bnew )$/u.test(context.currentString.substring(0, functionCallStart))
+										&& !context.currentSkriptFile.canUseFunction(functionName)) {
+										isKnownFunction = false;
+										context.addDiagnostic(functionCallStart, functionName.length, `can't find a function named '${functionName}'`, DiagnosticSeverity.Hint, "IntelliSkript->Function->Not Found");
+									}
 								}
 							}
-							context.addToken(TokenTypes.function, functionCallStart, functionName.length);
+							//don't make functions which don't exist look like real functions
+							if (isKnownFunction)
+								context.addToken(TokenTypes.function, functionCallStart, functionName.length);
 							pattern.replace(match.index, child.end + 1);
 							mergedPatternArguments.set(child.start, returnTypeData);
 							continue;
@@ -536,7 +547,8 @@ export class SkriptSection extends SkriptSectionGroup {
 			context.addToken(TokenTypes.keyword, 0, 'else'.length);
 		}
 		else {
-			const result = section.detectPatternsRecursively(context, [PatternType.effect, PatternType.condition]);
+			//effects can't have a colon behind them. effects which can, like 'spawn', are defined as section too
+			const result = section.detectPatternsRecursively(context, [PatternType.section, PatternType.condition]);
 			if (!result.detectedPattern) return undefined;
 		}
 		//try to find a (condition) pattern

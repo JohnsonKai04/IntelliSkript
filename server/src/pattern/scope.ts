@@ -378,7 +378,8 @@ export class Scope {
 
 	getMatchingFunction(name: string): SkriptFunction | undefined {
 		let f: SkriptFunction | undefined = undefined;
-		for (const container of this.containersToTraverse) {
+		//the innermost scope first: a function in this file wins from a function with the same name in another file
+		for (const container of [...this.containersToTraverse].reverse()) {
 			if (f = container.functions.get(name)) {
 				return f;
 			}
@@ -391,11 +392,12 @@ export class Scope {
 		this.trees[pattern.patternType].addPattern(pattern, isTrusted);
 	}
 
-	//add patterns and functions of other container to this container
+	//add patterns and functions of other container to this container, except for local functions
 	merge(other: Scope): void {
 		for (let i = 0; i < PatternType.count; i++) {
 			this.trees[i].merge(other.trees[i]);
 		}
-		this.functions = new Map([...this.functions.entries(), ...other.functions.entries()]);
+		for (const [name, skriptFunction] of other.functions)
+			if (!skriptFunction.isLocal) this.functions.set(name, skriptFunction);
 	}
 }
