@@ -18,6 +18,23 @@
 	//		}
 	//	}
 	//],
+	"tokenColors": [
+		//the skript scopes match the semantic colors below, so the colors don't change when the server is done
+		{
+			"scope": "entity.name.function.member.effect.skript",
+			"settings": {
+				"foreground": "#ad5e1e",
+				"fontStyle": "bold"
+			}
+		},
+		{
+			"scope": "constant.numeric.skript",
+			"settings": {
+				"foreground": "#236660",
+				"fontStyle": "bold"
+			}
+		}
+	],
 	"semanticTokenColors": {
 		//	"keyword": "#f371ff",
 		//	"regexp": {

@@ -1,0 +1,166 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Skript",
+	"scopeName": "source.skript",
+	"comment": "basic colors which are visible immediately. the language server replaces them with more precise colors when it's done. don't color things here which could be invalid, like function calls: the server decides that.",
+	"patterns": [
+		{
+			"include": "#block-comment"
+		},
+		{
+			"include": "#declarations"
+		},
+		{
+			"include": "#sections"
+		},
+		{
+			"include": "#statements"
+		},
+		{
+			"include": "#values"
+		}
+	],
+	"repository": {
+		"block-comment": {
+			"name": "comment.block.skript",
+			"begin": "^###$",
+			"end": "^###$"
+		},
+		"declarations": {
+			"patterns": [
+				{
+					"match": "^((?:local )?function) ([\\p{L}\\p{N}_]+)(?=\\()",
+					"captures": {
+						"1": {
+							"name": "keyword.control.skript"
+						},
+						"2": {
+							"name": "entity.name.function.skript"
+						}
+					}
+				},
+				{
+					"match": "^(?:command(?= )|(?:local )?(?:(?:plural|non-single) )?expression(?=[ :])|(?:import|event|condition|section|effect|options|type|aliases|variables)(?=[ :]))",
+					"name": "keyword.control.skript"
+				}
+			]
+		},
+		"sections": {
+			"match": "^\\s+(trigger|patterns?|get|set|add|remove|remove all|delete|reset|check|parse|usable in|return type|loop of|event-values|aliases|executable by|prefix|usage|description|permission(?: message)?|cooldown(?: (?:message|bypass|storage))?)(?=:)",
+			"captures": {
+				"1": {
+					"name": "keyword.control.skript"
+				}
+			}
+		},
+		"statements": {
+			"patterns": [
+				{
+					"match": "^\\s+((?:else )?(?:parse )?if|(?:do )?while|loop)(?= )",
+					"captures": {
+						"1": {
+							"name": "keyword.control.skript"
+						}
+					}
+				},
+				{
+					"match": "^\\s+(else)(?=:)",
+					"captures": {
+						"1": {
+							"name": "keyword.control.skript"
+						}
+					}
+				},
+				{
+					"match": "^\\s+(set|add|remove|delete|clear|reset|send|broadcast|wait|return|stop|exit|continue|cancel)(?= |\\s*$)",
+					"captures": {
+						"1": {
+							"name": "entity.name.function.member.effect.skript"
+						}
+					}
+				}
+			]
+		},
+		"values": {
+			"patterns": [
+				{
+					"include": "#comment"
+				},
+				{
+					"include": "#string"
+				},
+				{
+					"include": "#variable"
+				},
+				{
+					"include": "#option"
+				},
+				{
+					"include": "#number"
+				}
+			]
+		},
+		"comment": {
+			"name": "comment.line.number-sign.skript",
+			"match": "#.*$"
+		},
+		"string": {
+			"name": "string.quoted.double.skript",
+			"begin": "\"",
+			"end": "\"(?!\")|$",
+			"patterns": [
+				{
+					"match": "\"\"|%%"
+				},
+				{
+					"include": "#placeholder"
+				}
+			]
+		},
+		"placeholder": {
+			"begin": "%(?=[^%\"]*(?:\"[^\"]*\"[^%\"]*)*%)",
+			"end": "%|$",
+			"contentName": "meta.embedded.expression.skript",
+			"patterns": [
+				{
+					"include": "#string"
+				},
+				{
+					"include": "#variable"
+				},
+				{
+					"include": "#option"
+				},
+				{
+					"include": "#number"
+				}
+			]
+		},
+		"variable": {
+			"comment": "the server doesn't color the braces either",
+			"begin": "\\{(?!@)",
+			"end": "\\}|$",
+			"contentName": "variable.other.readwrite.skript",
+			"patterns": [
+				{
+					"include": "#placeholder"
+				},
+				{
+					"include": "#variable"
+				},
+				{
+					"include": "#option"
+				}
+			]
+		},
+		"option": {
+			"begin": "\\{(?=@)",
+			"end": "\\}|$",
+			"contentName": "variable.other.readwrite.skript"
+		},
+		"number": {
+			"name": "constant.numeric.skript",
+			"match": "(?<![\\p{L}\\p{N}_.-])-?\\d+(?:\\.\\d+)?(?![\\p{L}\\p{N}_])"
+		}
+	}
+}

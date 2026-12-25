@@ -62,6 +62,13 @@
 				}
 			}
 		],
+		"grammars": [
+			{
+				"language": "skript",
+				"scopeName": "source.skript",
+				"path": "./syntaxes/skript.tmLanguage.json"
+			}
+		],
 		"configuration": [
 			{
 				"type": "object",

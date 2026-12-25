@@ -6,6 +6,7 @@
 !LICENSE
 !language-configuration.json
 !themes/**
+!syntaxes/**
 !README.md
 !package.json
 !snippets/*

@@ -1,4 +1,4 @@
-import { ChangeAnnotation, CodeAction, CodeActionKind, CompletionItem, CompletionItemKind, CompletionParams, Connection, DefinitionLink, Diagnostic, DidChangeConfigurationNotification, DocumentFormattingParams, DocumentSelector, Hover, InitializeParams, InitializeResult, InsertTextFormat, MarkupContent, MarkupKind, Position, Range, RequestType, SemanticTokensClientCapabilities, SemanticTokensLegend, SemanticTokensRegistrationOptions, SemanticTokensRegistrationType, SignatureHelp, SymbolInformation, SymbolKind, TextDocumentPositionParams, TextDocuments, TextDocumentSyncKind, WorkspaceChange } from 'vscode-languageserver';
+import { ChangeAnnotation, CodeAction, CodeActionKind, CompletionItem, CompletionItemKind, CompletionParams, Connection, DefinitionLink, Diagnostic, DidChangeConfigurationNotification, DocumentFormattingParams, DocumentSelector, Hover, InitializeParams, InitializeResult, InsertTextFormat, LSPErrorCodes, MarkupContent, MarkupKind, Position, Range, RequestType, ResponseError, SemanticTokensClientCapabilities, SemanticTokensLegend, SemanticTokensRegistrationOptions, SemanticTokensRegistrationType, SignatureHelp, SymbolInformation, SymbolKind, TextDocumentPositionParams, TextDocuments, TextDocumentSyncKind, WorkspaceChange } from 'vscode-languageserver';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { URI } from 'vscode-uri';
 import { IsDebugMode } from './intelliskript-constants';
@@ -15,6 +15,9 @@ import { WordInfo } from './skript/validation/word-info';
 import { Deferred, Sleep } from './thread';
 import { TokenModifiers } from './token-modifiers';
 import { TokenTypes } from './token-types';
+
+/**wait this many milliseconds for more changes before validating, so we don't validate text which is outdated already */
+const validationDelay = 15;
 
 export class Server {
 	initialized = new Deferred<void>();
@@ -271,6 +274,9 @@ export class Server {
 
 		connection.onDocumentFormatting(async (params: DocumentFormattingParams) => {
 			const { textDocument } = params;
+			//wait until the last changes are processed
+			const unlock = await this.currentWorkSpace.mutex.lock();
+			unlock();
 			const file = this.currentWorkSpace.getSkriptFileByUri(URI.parse(textDocument.uri));
 			if (file)
 				return file.format();
@@ -337,9 +343,17 @@ export class Server {
 		const validateTextDocument = async (textDocument: TextDocument, couldBeChanged: boolean = true): Promise<void> => {
 			//retrieve settings while validating
 			const settingsRequest = this.globalSettings;// this.getDocumentSettings(textDocument.uri);
+			//the document gets updated in place, so remember which version we're validating
+			const version = textDocument.version;
 			const unlock = await this.currentWorkSpace.mutex.lock();
 			let validatedDocument: SkriptFile | undefined;
 			try {
+				if (couldBeChanged) {
+					//when typing fast, only validate the newest version. every newer version has its own validation queued.
+					if (textDocument.version != version) return;
+					await Sleep(validationDelay);
+					if (textDocument.version != version) return;
+				}
 				await this.currentWorkSpace.validateTextDocument(textDocument, couldBeChanged);
 				validatedDocument = this.currentWorkSpace.getSkriptFileByUri(URI.parse(textDocument.uri));
 			}
@@ -385,6 +399,9 @@ export class Server {
 
 
 		connection.onHover(async (params: TextDocumentPositionParams): Promise<Hover | undefined> => {
+			//wait until the last changes are processed
+			const unlock = await this.currentWorkSpace.mutex.lock();
+			unlock();
 			const info = this.getWordInfo(params);
 			let hoverContent: MarkupContent | undefined;
 			if (info.variable) {
@@ -487,10 +504,24 @@ export class Server {
 			];
 		});
 
+		/**
+		 * waits until the workspace is available to build tokens.
+		 * when the document changed in the meantime, the tokens would end up at the wrong place. the client will request them again.
+		 */
+		const lockForTokens = async (uri: string): Promise<() => void> => {
+			const version = documents.get(uri)?.version;
+			const unlock = await this.currentWorkSpace.mutex.lock();
+			if (documents.get(uri)?.version != version) {
+				unlock();
+				throw new ResponseError(LSPErrorCodes.ContentModified, 'the document changed');
+			}
+			return unlock;
+		}
+
 		//this file will build its tokens for the first time
 		connection.languages.semanticTokens.on(async (params) => {
 			//const settings = getDocumentSettings(params.textDocument.uri);
-			const unlock = await this.currentWorkSpace.mutex.lock();
+			const unlock = await lockForTokens(params.textDocument.uri);
 			try {
 				//search the file after locking: while the workspace is still loading, the file isn't known yet
 				const file = this.currentWorkSpace.getSkriptFileByUri(URI.parse(params.textDocument.uri));
@@ -509,7 +540,7 @@ export class Server {
 		//this file was modified while the tokens were already built
 		connection.languages.semanticTokens.onDelta(async (params) => {
 			//wait until validation is done, so we don't send the tokens of a half validated file
-			const unlock = await this.currentWorkSpace.mutex.lock();
+			const unlock = await lockForTokens(params.textDocument.uri);
 			try {
 				const file = this.currentWorkSpace.getSkriptFileByUri(URI.parse(params.textDocument.uri));
 				if (file == undefined) {

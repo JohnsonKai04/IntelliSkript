@@ -11,6 +11,7 @@
 	"semanticHighlighting": true,
 	"include": "./vs-code/dark_plus.json",
 	"tokenColors": [
+		//the skript scopes match the semantic colors below, so the colors don't change when the server is done
 		{
 			"scope": "comment",
 			"settings": {
@@ -41,6 +42,26 @@
 			"scope": "string",
 			"settings": {
 				"foreground": "#ffffff"
+			}
+		},
+		{
+			"scope": "keyword.control.skript",
+			"settings": {
+				"foreground": "#f371ff"
+			}
+		},
+		{
+			"scope": "entity.name.function.member.effect.skript",
+			"settings": {
+				"foreground": "#ff7300",
+				"fontStyle": "bold"
+			}
+		},
+		{
+			"scope": "constant.numeric.skript",
+			"settings": {
+				"foreground": "#00ffea",
+				"fontStyle": "bold"
 			}
 		}
 	],
