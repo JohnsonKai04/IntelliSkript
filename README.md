@@ -1,3 +1,8 @@
+READ FIRST:
+This is a fork for a language extensions for skript.
+All code created off of this fork is 100% AI generated using Claude Opus 5.6
+This was updated for personal reasons
+
 # IntelliSkript
 
  Intellisense for skript!
