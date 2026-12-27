@@ -23,9 +23,9 @@ export class ReflectPatternContainerSection extends SkriptSection {
 	 * @returns the parsed pattern. it's not added yet!
 	 */
 	parsePattern(context: SkriptContext): PatternData | undefined {
-		const pattern = PatternTree.parsePattern(context, this, (<typeof ReflectPatternContainerSection>this.constructor).patternType);
+		const pattern = PatternTree.parsePattern(context, this, (this.constructor as typeof ReflectPatternContainerSection).patternType);
 		if (pattern) {
-			//we can still check if this.patterns.length == 0, because on the next line, the newpatterns from the parse result will be added to this.patterns
+			//we can still check if this.patterns.length == 0, because patterns are added after the line is parsed
 			pattern.returnType = this.returnType;
 			if (this.patterns.length == 0) {
 				let counter = 0;
@@ -33,7 +33,8 @@ export class ReflectPatternContainerSection extends SkriptSection {
 					const argumentPosition = pattern.argumentPositions[counter];
 					//increase before converting to text, so the first argument will be 'expr-1'
 					counter++;
-					context.parseResult.newPatterns.push([this.scope, new PatternData("expr-" + counter, "expr-" + counter, argumentPosition, PatternType.expression, this, [], [], argumentType)]);
+					const argument = new PatternData("expr-" + counter, "expr-" + counter, argumentPosition, PatternType.expression, this, [], [], argumentType);
+					context.whenAccepted(() => this.scope.addPattern(argument));
 				}
 			}
 		}
@@ -41,8 +42,9 @@ export class ReflectPatternContainerSection extends SkriptSection {
 	}
 	addPattern(context: SkriptContext): void {
 		const pattern = this.parsePattern(context);
-		if (pattern)
-			context.parseResult.newPatterns.push([context.currentSkriptFile.scope, pattern]);
+		if (pattern) {
+			context.whenAccepted(() => context.currentSkriptFile.addPattern(pattern));
+		}
 	}
 
 	createSection(context: SkriptContext): SkriptSection | undefined {
@@ -53,13 +55,12 @@ export class ReflectPatternContainerSection extends SkriptSection {
 		}
 		else {
 			//we don't recognise this pattern
-			//context.addDiagnostic(0, context.currentString.length, "unknown section", DiagnosticSeverity.Hint, "IntelliSkript->Section->Unknown");
 			return undefined;
 		}
 	}
 	processLine(context: SkriptContext): void {
 		//match start of string and with : and space
-		const result = new RegExp(`^${patternRegEx.source}: `).exec(context.currentString)
+		const result = new RegExp(`^${patternRegEx.source}: `).exec(context.currentString);
 		if (result) {
 			context.addToken(TokenTypes.keyword, 0, result[0].length);
 			this.addPattern(context.push(result[0].length));
@@ -69,8 +70,9 @@ export class ReflectPatternContainerSection extends SkriptSection {
 		}
 	}
 	override finish(context: SkriptContext) {
-		for (const pattern of this.patterns)
+		for (const pattern of this.patterns) {
 			context.currentSkriptFile.addPattern(pattern);
+		}
 
 		super.finish(context);
 	}

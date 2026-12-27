@@ -13,7 +13,7 @@ const run = async (cwd, ...args) => {
 	}
 	catch (error) {
 		//typescript writes its errors to stdout
-		console.error(error.stdout || error.message);
+		console.error(error.stdout, error.stderr || error.message);
 		process.exit(1);
 	}
 };

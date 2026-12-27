@@ -3,7 +3,7 @@ import * as path from 'path';
 import { ParseFile } from './parse-file';
 import { Parser } from './parser';
 
-export const skriptFileHeader = "#AUTOMATICALLY GENERATED SKRIPT FILE\n#COPYRIGHT JOHN HEIKENS\n#https://github.com/JohnHeikens/IntelliSkript\n"
+export const skriptFileHeader = "#AUTOMATICALLY GENERATED SKRIPT FILE\n#COPYRIGHT JOHN HEIKENS\n#https://github.com/JohnHeikens/IntelliSkript\n";
 
 export class GeneralJson {
 	name = "";
@@ -84,14 +84,16 @@ export class AddonParser extends Parser {
 	/**@returns the literals in the usage of a type, or an empty list when the usage isn't a list of literals */
 	static getLiterals(type: TypeJson): string[] {
 		const usage = type.usage?.toLowerCase();
-		if (!usage) return [];
+		if (!usage) {
+			return [];
+		}
 		if (!this.literalTypes.includes(type.name)) {
 			const literals = usage.split(",");
-			return literals.some(literal => /[^a-z \._]/.test(literal)) ? [] : literals.map(literal => literal.trim());
+			return literals.some(literal => /[^a-z ._]/.test(literal)) ? [] : literals.map(literal => literal.trim());
 		}
 		const literals = new Set<string>();
 		//remove extra information, for example: block [blockdata/itemtype]
-		for (const part of usage.replace(/\[.*?\]|\(.*?\)/g, "").split(/[,\/\n]/)) {
+		for (const part of usage.replace(/\[.*?\]|\(.*?\)/g, "").split(/[,/\n]/)) {
 			const literal = part.trim();
 			if (/^[a-z][a-z0-9 '._+-]*$/.test(literal)) {
 				literals.add(literal);
@@ -104,8 +106,10 @@ export class AddonParser extends Parser {
 	static PatternToCall(pattern: string): string {
 		while (true) {
 			//replace innermost braces
-			const newPattern = pattern.replace(/\[[^\[\]]*\]/g, "");
-			if (pattern == newPattern) break;
+			const newPattern = pattern.replace(/\[[^[\]]*\]/g, "");
+			if (pattern == newPattern) {
+				break;
+			}
 			pattern = newPattern;
 		};
 		pattern = pattern.replace(/\((.+?)\|.+?\)/g, "$1");
@@ -172,15 +176,17 @@ export class AddonParser extends Parser {
 			str += generalData(elem);
 			str += "type:\n";
 			str += patterns(elem, true);
-			if (parents)
+			if (parents) {
 				str += `\tinherits: ${parents}\n`;
+			}
 			const literals = AddonParser.getLiterals(elem);
 			if (literals.length) {
 				str += "\nexpression:\n";
 				str += "\treturn type: " + AddonParser.PatternToCall(elem.patterns[0]) + "\n";
 				str += "\tpatterns:\n";
-				for (const literal of literals)
+				for (const literal of literals) {
 					str += "\t\t" + literal + "\n";
+				}
 			}
 			return str;
 		}
@@ -206,13 +212,12 @@ export class AddonParser extends Parser {
 			if (parents != 'predefined') {
 				//types should be defined in order of dependency. so types that derive from something, will need to be defined after the other type.
 				const type = toDefine.get(name);
-				if (type)
+				if (type) {
 					str += defineType(type, parents);
+				}
 
-				//else
-				//	throw "type not found";
 			}
-		})
+		});
 		file.sections?.forEach(condition => {
 			str += generalData(condition);
 			str += "section:\n";
@@ -235,7 +240,6 @@ export class AddonParser extends Parser {
 			str += patterns(event);
 			if (event["event values"]) {
 				str += "\tevent-values: ";
-				//str += event["event values"].join(", ");
 				event["event values"].forEach((line, index) => {
 					if (line != "") {
 						if (index > 0) {
@@ -259,8 +263,9 @@ export class AddonParser extends Parser {
 				str += generalData(expression);
 				str += "expression:\n";
 				//section expressions are exported like normal expressions, only their id tells the difference
-				if (/^(ExprSec|SecExpr)[A-Z]/.test(expression.id))
+				if (/^(ExprSec|SecExpr)[A-Z]/.test(expression.id)) {
 					str += "\tsection: true\n";
+				}
 				str += patterns(expression);
 				if (expression.changers) {
 					expression.changers.forEach(changer => {
@@ -272,16 +277,20 @@ export class AddonParser extends Parser {
 				const returnType = expression["return type"] == "Text Component" ? "Text" : expression["return type"];
 				const type = this.allTypes.get(returnType);
 				str += "\treturn type: ";
-				if (type) str += this.PatternToCall(type.patterns[0]);
-				else str += this.fixTypeNames(this.normalizeName(returnType));
+				if (type) {
+					str += this.PatternToCall(type.patterns[0]);
+				}
+				else {
+					str += this.fixTypeNames(this.normalizeName(returnType));
+				}
 			}
 		});
 		file.functions?.forEach(f => {
 			str += generalData(f);
 			str += "function " + f.patterns[0] + " :: " + f['return type'] + ":\n";
 			str += "#\t(internal code)\n";
-		})
-		for (let replacement of this.replacements) {
+		});
+		for (const replacement of this.replacements) {
 			str = str.replace(replacement[0], replacement[1]);
 		}
 
@@ -298,8 +307,9 @@ export class AddonParser extends Parser {
 		let currentElemBuilding: { line: string, replacement: string } | undefined;
 		for (const line of standardCodeString.split(/\r\n|\r(?!\n)|\n/g)) {
 			if (line.endsWith(':') && line.match(/^\S/)) {
-				if (currentElemBuilding != undefined)
+				if (currentElemBuilding != undefined) {
 					this.replacements.set(currentElemBuilding.line, currentElemBuilding.replacement);
+				}
 				currentElemBuilding = { line: line, replacement: line };
 
 			}
@@ -312,19 +322,10 @@ export class AddonParser extends Parser {
 		const text = fs.readFileSync(path.join(this.parserDirectory, "inheritance.txt"), "utf8").toLocaleLowerCase();
 		for (const line of text.split('\n')) {
 			const parts = line.trim().split('#')[0].split('->');
-			if (parts.length > 1)
+			if (parts.length > 1) {
 				this.inheritanceByID.set(this.normalizeName(parts[0]), parts[1]);
+			}
 		}
 		return super.ParseFiles();
 	}
 }
-//import { readFile } from "fs/promises";
-
-//async function readJsonFile(path) {
-//	const file = await readFile(path, "utf8");
-//	return JSON.parse(file);
-//  }
-//
-//  readJsonFile("./package.json").then((data) => {
-//	console.log(data);
-//  });

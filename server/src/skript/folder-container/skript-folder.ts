@@ -28,9 +28,11 @@ export class SkriptFolder extends SkriptFolderContainer {
 	}
 
 	getSkriptFileByUri(uri: URI): SkriptFile | undefined {
-		if (!this.files.length) return undefined;
+		if (!this.files.length) {
+			return undefined;
+		}
 		const index = this.getPreferredSkriptFileIndexByUri(uri);
-		const foundFile = this.files[index]
+		const foundFile = this.files[index];
 		return (foundFile && foundFile.document.uri == uri.toString()) ? foundFile : undefined;
 	}
 	/**all files in this folder and child folders */
@@ -39,11 +41,13 @@ export class SkriptFolder extends SkriptFolderContainer {
 	}
 	/**invalidate all files in this folder and child folders */
 	invalidate() {
-		for (const file of this.files)
+		for (const file of this.files) {
 			file.invalidate();
+		}
 
-		for (const folder of this.children)
+		for (const folder of this.children) {
 			folder.invalidate();
+		}
 
 	}
 
@@ -52,21 +56,22 @@ export class SkriptFolder extends SkriptFolderContainer {
 
 	/**validate files recursively, until we find the file
 	 * @param endFile validate until this file is encountered */
-	async validateRecursively(endFile?: SkriptFile): Promise<boolean> {
+	validateRecursively(endFile?: SkriptFile): boolean {
 		//when a file invalidates, all files after it invalidate too.
 		const isAddonFolder = this.parent instanceof SkriptWorkSpace && this.parent.addonFolder === this;
 		if (isAddonFolder) {
 			//the scope of the addon folder is really big, and every file keeps a reference to it. only recreate it when an addon file changed.
 			if (!this.children.length && this.mergedAddonScopes?.length === this.files.length &&
-				this.files.every((file, index) => file.validated && file.scope === this.mergedAddonScopes?.[index]))
+				this.files.every((file, index) => file.validated && file.scope === this.mergedAddonScopes?.[index])) {
 				return endFile !== undefined && this.files.includes(endFile);
+			}
 			this.mergedAddonScopes = undefined;
 		}
 		this.scope = isAddonFolder ? new Scope(undefined) : this.parent instanceof SkriptFolder ? this.parent.scope : new Scope(this.parent.getScope());
 
 		//first, validate all folders
 		for (const child of this.children) {
-			if (await child.validateRecursively(endFile)) {
+			if (child.validateRecursively(endFile)) {
 				return true;
 			}
 		}
@@ -74,16 +79,20 @@ export class SkriptFolder extends SkriptFolderContainer {
 		//then, validate all files
 		for (const file of this.files) {
 			//this way, a file won't know what is previous to it
-			if (!file.validated)
-				await file.validate();
+			if (!file.validated) {
+				file.validate();
+			}
 			this.scope.merge(file.scope);
 
-			if (file === endFile) //we don't need patterns after this
+			//we don't need patterns after this
+			if (file === endFile) {
 				return true;
+			}
 		}
 
-		if (isAddonFolder)
+		if (isAddonFolder) {
 			this.mergedAddonScopes = this.files.map(file => file.scope);
+		}
 
 		return false;
 	}
@@ -96,7 +105,7 @@ export class SkriptFolder extends SkriptFolderContainer {
 	}
 
 	createFoldersForUri(uri: URI): SkriptFolder {
-		console.log('creating folder for uri: ' + uri.toString() + ' , folder uri:' + this.uri.toString())
+		console.log('creating folder for uri: ' + uri.toString() + ' , folder uri:' + this.uri.toString());
 		const child = this.getSubFolderByUri(uri);
 		if (child) {
 			return child.createFoldersForUri(uri);
@@ -108,9 +117,8 @@ export class SkriptFolder extends SkriptFolderContainer {
 				return this;
 			}
 			else {
-				//TODO: make them insert alphabetically
 				const newChild = new SkriptFolder(this, addToUri(this.uri, relativePath.substring(0, offset)));
-				this.children.splice(this.getPreferredSkriptFileIndexByUri(newChild.uri), 0, newChild);
+				this.children.splice(this.getPreferredSkriptFolderIndexByUri(newChild.uri), 0, newChild);
 				return newChild.createFoldersForUri(uri);
 			}
 		}

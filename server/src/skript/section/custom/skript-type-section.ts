@@ -12,11 +12,6 @@ export class SkriptTypeSection extends ReflectPatternContainerSection {
 
     constructor(parent: SkriptSectionGroup, context: SkriptContext) {
         super(parent, context);
-        //if (this.patterns[0]?.skriptPatternString != 'object[s]') {
-        //    const objectType = this.getTypeData('object')?.section;
-        //    if (objectType)
-        //        this.baseClasses.push(objectType as SkriptTypeSection);
-        //}
     }
     override processLine(context: SkriptContext): void {
         if (context.currentString.startsWith('inherits: ')) {
@@ -26,7 +21,7 @@ export class SkriptTypeSection extends ReflectPatternContainerSection {
             for (const currentBaseClassName of baseClassNames) {
                 const pattern = this.parseType(context, currentPosition, currentBaseClassName.length);
                 if (pattern) {
-                    this.baseClasses.push(pattern.section as SkriptTypeSection);
+                    context.whenAccepted(() => this.baseClasses.push(pattern.section as SkriptTypeSection));
                 }
 
                 currentPosition += currentBaseClassName.length + ", ".length;
@@ -39,10 +34,15 @@ export class SkriptTypeSection extends ReflectPatternContainerSection {
     override addPattern(context: SkriptContext): void {
         const pattern = PatternTree.parsePattern(context, this, PatternType.type);
         if (pattern) {
-            this.patterns.push(pattern);
-            context.currentSkriptFile.addPattern(pattern);
+            context.whenAccepted(() => {
+                this.patterns.push(pattern);
+                //the lines below this type can use it already
+                context.currentSkriptFile.addPattern(pattern);
+            });
         }
     }
+    /**the patterns are added to the file already */
+    override finish(_context: SkriptContext): void { }
     getKey(): string {
         return this.patterns[0]?.skriptPatternString ?? "";
     }

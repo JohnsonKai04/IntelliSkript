@@ -32,13 +32,13 @@ export class ReflectEventSection extends ReflectPatternContainerSection {
 			let currentPosition = "event-values: ".length;
 			context.addToken(TokenTypes.keyword, 0, "event-values: ".length);
 			const valueStrings = context.currentString.substring(currentPosition).split(", ");
-			//const unknownType = this.getTypeData("unknown");
-			for (let i = 0; i < valueStrings.length; i++) {
-				const eventValueType = this.parseType(context, currentPosition, valueStrings[i].length);
+			for (const valueString of valueStrings) {
+				const eventValueType = this.parseType(context, currentPosition, valueString.length);
 				if (eventValueType) {
-					this.eventValues.push(new PatternData("[the] [event( |-)]]" + valueStrings[i], "(the )?(event( |-))?" + valueStrings[i], context.getLocation(currentPosition, valueStrings[i].length), PatternType.expression, this, [], [], new SkriptTypeState(eventValueType)));
+					const eventValue = new PatternData("[the] [event( |-)]" + valueString, "(the )?(event( |-))?" + valueString, context.getLocation(currentPosition, valueString.length), PatternType.expression, this, [], [], new SkriptTypeState(eventValueType));
+					context.whenAccepted(() => this.eventValues.push(eventValue));
 				}
-				currentPosition += valueStrings[i].length + ", ".length;
+				currentPosition += valueString.length + ", ".length;
 			}
 		}
 		else {

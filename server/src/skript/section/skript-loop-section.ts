@@ -8,7 +8,6 @@ import { SkriptSection } from './skript-section/skript-section';
 export class SkriptLoopSection extends SkriptSection {
 	constructor(parent: SkriptSection, context: SkriptContext) {
 		super(parent, context);
-		//const loopValueContext = context.push("loop ".length);
 		const pattern = this.detectPatternsRecursively(context, [PatternType.expression]);
 		let result = pattern.detectedPattern?.returnType;
 		if (!result) {

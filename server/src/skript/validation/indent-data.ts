@@ -30,7 +30,7 @@ export class IndentData {
 	 * mostValid for test2() should return 0 here, because a function should start at the start of a line.
 	 */
 	mostValid: integer = 0;
-	hasColon: boolean = false;
+	hasColon = false;
 
 	/**indentation offset - correct offset; this should be 0 all the time while parsing a perfect skript file.
 	 * when you paste a piece of code with some extra tabs, it will hopefully recognise the correct offset and adjust the indentation offset using this.
@@ -78,10 +78,6 @@ export class IndentData {
 			else if (this.unit == "") {
 				this.unit = indentationString;
 				this.current = 1;
-				//    stacksToPop = this.expected;
-				//    //popStacks(this.expected);
-				//    //this.expected = 0;
-				//}
 			}
 			else {
 				const inverseExpectedIndentationCharacter = this.unit[0] == " " ? "\t" : " ";
@@ -109,17 +105,14 @@ export class IndentData {
 							this.unit.repeat(this.expected)
 						);
 						//process the line like normally. this way the next lines will not all generate errors messages.
-						//break cont;
 					}
 					else {
 						//proper indentation!
 						this.current = this.endIndex / this.unit.length;
-						if (indentationString == "")
+						if (indentationString == "") {
 							this.unit = '';
+						}
 
-						//stacksToPop = this.expected - currentIndentationCount;
-						//popStacks(StacksToPop);
-						//this.expected = currentIndentationCount;
 					}
 				}
 			}

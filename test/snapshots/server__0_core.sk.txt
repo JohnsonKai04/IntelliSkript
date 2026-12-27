@@ -389,6 +389,8 @@
 	expression: "set" @26
 113| make server named (expr-2's axoserver) execute command "/sendraw %expr-2% %expr-1%"
 	effect: "make server named " @12
+	expression: "expr-2" @31
+	expression: "'s axoserver" @37
 	effect: " execute command " @50
 	string: "\"/sendraw %" @67
 	expression: "expr-2" @78
@@ -1462,6 +1464,8 @@
 	string: "%\"" @81
 	effect: " to channel " @83
 	string: "\"server%" @95
+	expression: "axoserver of" @103
+	expression: "expr-4" @116
 	string: "%\"" @122
 434| effect play notification %-string% [with pitch %-number%]:
 	keyword: "effect" @0
@@ -1585,9 +1589,11 @@
 	effect: " to" @21
 	expression: "expr-2" @25
 463| set {_playerserver} to axoserver of {_player}
+	effect: "set " @8
 	variable: "_playerserver" @13
+	effect: " to" @27
+	expression: "axoserver of " @31
 	variable: "_player" @45
-	!hint 8-53 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
 465| set {_oldaxp} to network wide variable "profile::%uuid of {_player}%::axp"
 	effect: "set " @8
 	variable: "_oldaxp" @13
@@ -2385,6 +2391,7 @@
 	string.bukkit_c: "&c%" @67
 	expression: "bold " @70
 	variable: "_victim" @77
+	expression: "'s colorized name" @85
 	string.bukkit_c: "% " @103
 	string.bukkit_4: "&4" @105
 	string.bukkit_4.bukkit_l: "&l⚔\"" @107
@@ -2428,6 +2435,7 @@
 	string.bukkit_c: "&c%" @83
 	expression: "bold " @86
 	variable: "_attacker" @93
+	expression: "'s colorized name" @103
 	string.bukkit_c: "% " @121
 	string.bukkit_c: "&c" @123
 	string.bukkit_c.bukkit_l: "&l☠\"" @125
@@ -2699,6 +2707,7 @@
 	string: "\"" @24
 	string.bukkit_d: "&dyour friend %" @25
 	variable: "_p" @41
+	expression: "'s profile name" @44
 	string.bukkit_d: "% joined\"" @59
 	effect: " to " @68
 	variable: "_friendofflineplayer" @73
@@ -4255,11 +4264,13 @@
 	variable: "_smpname" @60
 	string: "%::owners\"" @69
 1160| add (loop-value parsed as offline player)'s profile name to {_message}
+	effect: "add" @32
 	expression: "loop-value" @37
 	expression: "parsed as" @48
 	type: "offline player" @58
+	expression: "'s profile name" @73
+	effect: "to " @89
 	variable: "_message" @93
-	!hint 32-102 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
 1161| send formatted {_message}
 	effect: "send" @28
 	expression: "formatted " @33

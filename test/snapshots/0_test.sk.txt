@@ -675,8 +675,8 @@
 	string: "\"\"" @20
 	!hint 4-29 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
 162| axoserver of {_test}
+	expression: "axoserver of " @1
 	variable: "_test" @15
-	!hint 1-21 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
 164| effect:
 	keyword: "effect" @0
 165| patterns:

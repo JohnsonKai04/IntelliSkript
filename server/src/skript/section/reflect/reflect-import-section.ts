@@ -19,7 +19,7 @@ export class ReflectImportSection extends SkriptSection {
 			pos += result[2].length;
 			if (result[3]) {
 				pos += "$".length;
-				context.addToken(TokenTypes.type, pos, result[3].length, ...(result[4] ? [] : [TokenModifiers.declaration]))
+				context.addToken(TokenTypes.type, pos, result[3].length, ...(result[4] ? [] : [TokenModifiers.declaration]));
 				pos += result[3].length;
 			}
 			if (result[4]) {

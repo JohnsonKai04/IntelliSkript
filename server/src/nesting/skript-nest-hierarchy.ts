@@ -10,9 +10,10 @@ export class SkriptNestHierarchy extends NestHierarchy<SkriptNestHierarchy> {
 		this.delimiter = character;
 	}
 	cloneWithOffset(offset: number): SkriptNestHierarchy {
-		let clone: SkriptNestHierarchy = new SkriptNestHierarchy(this.start + offset, this.delimiter, this.end + offset);
-		for (const child of this.children)
+		const clone: SkriptNestHierarchy = new SkriptNestHierarchy(this.start + offset, this.delimiter, this.end + offset);
+		for (const child of this.children) {
 			clone.children.push(child.cloneWithOffset(offset));
+		}
 		return clone;
 	}
 }

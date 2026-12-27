@@ -4,7 +4,6 @@ import { SkriptVariable } from '../storage/skript-variable';
 
 export interface WordInfo {
 	wordRange?: Range;
-	//result: wordLookupResult;
 	variable?: SkriptVariable;
 	pattern?: PatternData;
 }

@@ -70,10 +70,12 @@
 	variable: "_profileplayer" @43
 	string.bukkit_b.bukkit_l: "%\"" @58
 19| set {_pronouns} to {_profileplayer}'s profile "pronouns"
+	effect: "set " @8
 	variable: "_pronouns" @13
+	effect: " to" @23
 	variable: "_profileplayer" @28
+	expression: "'s profile " @43
 	string: "\"pronouns\"" @54
-	!hint 8-64 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
 20| if {_pronouns} is set:
 	keyword: "if " @8
 	variable: "_pronouns" @12
@@ -89,10 +91,12 @@
 	variable: "_pronouns" @40
 	string.bukkit_b.bukkit_l: "%\"" @50
 22| set {_about} to {_profileplayer}'s profile "about"
+	effect: "set " @8
 	variable: "_about" @13
+	effect: " to" @20
 	variable: "_profileplayer" @25
+	expression: "'s profile " @40
 	string: "\"about\"" @51
-	!hint 8-58 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
 23| if {_about} is set:
 	keyword: "if " @8
 	variable: "_about" @12
@@ -106,6 +110,7 @@
 	string.bukkit_b: "&b" @31
 	string.bukkit_b.bukkit_l: "&l%" @33
 	variable: "_profileplayer" @37
+	expression: "'s profile " @52
 	string: "\"about\"" @63
 	string.bukkit_b.bukkit_l: "%\"" @70
 25| send "&ea&6x&cp: &b&l%({_profileplayer}'s axp) axp as levels%&d levels"
@@ -196,7 +201,12 @@
 	condition: "matches " @17
 	string: "\"about|pronouns\"" @25
 44| set player's profile arg 1 to arg 2
-	!hint 12-47 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	effect: "set" @12
+	expression: "player" @16
+	expression: "'s profile" @22
+	expression: "arg 1" @33
+	effect: "to" @39
+	expression: "arg 2" @42
 45| send "&ayour %arg 1% has/have been set to &b%arg 2%"
 	effect: "send " @12
 	string: "\"" @17
@@ -1000,9 +1010,12 @@
 	expression: "10" @9
 	expression: "ticks" @12
 189| set {_nick} to player's profile "nickname"
+	effect: "set " @4
 	variable: "_nick" @9
+	effect: " to" @15
+	expression: "player" @19
+	expression: "'s profile " @25
 	string: "\"nickname\"" @36
-	!hint 4-46 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
 190| if {_nick} is set:
 	keyword: "if " @4
 	variable: "_nick" @8
@@ -1030,8 +1043,13 @@
 	expression: "name of" @26
 	type: "player" @34
 196| set player's profile "nickname" to player's nickname
+	effect: "set" @16
+	expression: "player" @20
+	expression: "'s profile " @26
 	string: "\"nickname\"" @37
-	!hint 16-68 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	effect: "to" @48
+	expression: "player" @51
+	expression: "'s nickname" @57
 197| else:
 	keyword: "else" @12
 198| #senddebug "synchronizing... (%nickname of player%->%{_nick}%)"
@@ -1050,5 +1068,10 @@
 201| #senddebug "nick is not set"
 	comment: "#senddebug \"nick is not set\"" @8
 202| set player's profile "nickname" to player's nickname
+	effect: "set" @8
+	expression: "player" @12
+	expression: "'s profile " @18
 	string: "\"nickname\"" @29
-	!hint 8-60 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	effect: "to" @40
+	expression: "player" @43
+	expression: "'s nickname" @49

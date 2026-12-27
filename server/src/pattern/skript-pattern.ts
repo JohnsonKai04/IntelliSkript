@@ -23,13 +23,10 @@ export class SkriptPatternCall {
     pattern: string;
     /**the sort of patterns. we can check for multiple patterns at the same time */
     patternTypes = [PatternType.effect];
-    /**the type the pattern is expected to return */
-    returnType: SkriptTypeState;
-    constructor(pattern: string, types: PatternType[], expressionArguments: SkriptTypeState[] = [], returnType: SkriptTypeState = new SkriptTypeState()) {
+    constructor(pattern: string, types: PatternType[], expressionArguments: SkriptTypeState[] = []) {
         this.pattern = pattern.toLowerCase();
         this.patternTypes = types;
         this.expressionArguments = expressionArguments;
-        this.returnType = returnType;
     }
 
 }

@@ -133,6 +133,8 @@
 60| chuckle say (random element of "hey there %chuckle name of expr-1%!") in network expr-2 #"welcome back, %expr-1%!", , "hey %expr-1% wb! o/"
 	expression: "random element of " @25
 	string: "\"hey there %" @43
+	expression: "chuckle name of" @55
+	expression: "expr-1" @71
 	string: "%!\"" @77
 	comment: "#\"welcome back, %expr-1%!\", , \"hey %expr-1% wb! o/\"" @100
 	!hint 12-99 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
@@ -831,9 +833,11 @@
 257| #fight back
 	comment: "#fight back" @20
 258| set {_name} to chuckle name of {_sender}
+	effect: "set " @20
 	variable: "_name" @25
+	effect: " to" @31
+	expression: "chuckle name of " @35
 	variable: "_sender" @52
-	!hint 20-60 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
 260| set {_pattern} to ".*(a|e|i|o|u).*"
 	effect: "set " @20
 	variable: "_pattern" @25

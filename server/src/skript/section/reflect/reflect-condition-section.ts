@@ -9,15 +9,17 @@ export class ReflectConditionSection extends ReflectPatternContainerSection {
 	createSection(context: SkriptContext): SkriptSection | undefined {
 		const regex = /^(check|parse|usable in)$/;
 		const result = regex.exec(context.currentString);
-		const bool = this.getTypeData("boolean");
-		if (bool) {
-			this.returnType.possibleTypes.push(bool);
-		}
 
 		if (result) {
+			const bool = this.getTypeData("boolean");
+			if (bool) {
+				context.whenAccepted(() => this.returnType.possibleTypes = [bool]);
+			}
 			context.addToken(TokenTypes.keyword, 0, context.currentString.length);
 			return new SkriptSection(this, context);
 		}
-		else return super.createSection(context);
+		else {
+			return super.createSection(context);
+		}
 	}
 }

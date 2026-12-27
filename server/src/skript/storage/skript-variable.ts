@@ -9,7 +9,6 @@ export class SkriptVariable {
 
 	static convertNameStringToPattern(name: string) : string{
 		let nestLevel = 0;
-		//let startIndex: number | undefined = undefined;
 		let pattern = "";
 		for (let i = 0; i < name.length; i++) {
 			const currentChar = name.charAt(i);
@@ -19,7 +18,6 @@ export class SkriptVariable {
 					pattern += '*';
 				}
 				else {
-					//if (nestLevel == 0) startIndex = i;
 					nestLevel++;
 				}
 			}
@@ -45,8 +43,12 @@ export class SkriptVariable {
 
 		const parts1 = pattern.split('::');
 		const parts2 = this.namePattern.split('::');
-		if(parts1.length != parts2.length) return false;
-		if(parts1.length == 1) return pattern == this.namePattern;
+		if(parts1.length != parts2.length) {
+			return false;
+		}
+		if(parts1.length == 1) {
+			return pattern == this.namePattern;
+		}
 		for (let i = 0; i < parts1.length; i++) {
 			if(parts1[i] != parts2[i]){
 				if(i < parts1.length - 1){
@@ -58,12 +60,5 @@ export class SkriptVariable {
 			}
 		}
 		return true;
-		//let i = 0;
-		//for (; i < this.namePattern.length; i++) {
-		//	if (this.namePattern[i] != pattern[i]) return false;
-		//	if (i >= pattern.length) return false;
-		//}
-		//if (i < pattern.length) return false;
-		//return true;
 	}
 }

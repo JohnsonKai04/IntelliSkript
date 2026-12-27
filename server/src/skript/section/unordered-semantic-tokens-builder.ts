@@ -9,8 +9,9 @@ import { TokenTypes } from '../../token-types';
 export class SemanticToken {
 	static modToFlags(modifiers: TokenModifiers[]) {
 		let flag = 0;
-		for (const mod of modifiers)
+		for (const mod of modifiers) {
 			flag |= 1 << mod;
+		}
 		return flag;
 	}
 	position: Position;
@@ -22,9 +23,6 @@ export class SemanticToken {
 		this.length = length;
 		this.type = type;
 		this.tokenModifierFlags = tokenModifierFlags;
-	}
-	clone(): SemanticToken {
-		return new SemanticToken({ line: this.position.line, character: this.position.character }, this.length, this.type, this.tokenModifierFlags);
 	}
 	toString() {
 		return "type: " + TokenTypes[this.type] + ", start: " + this.position.character + ", length: " + this.length;
@@ -57,8 +55,9 @@ export class SemanticTokenLine {
 				//check if no tokens overlap
 				for (const lineToken of lineTokens) {
 					if ((token.position.character + token.length > lineToken.position.character) &&
-						(lineToken.position.character + lineToken.length > token.position.character))
+						(lineToken.position.character + lineToken.length > token.position.character)) {
 						throw new Error(`token overlap at ${positionToString(token.position)}`);
+					}
 				}
 			}
 			this.tokens.push(token);
@@ -96,34 +95,29 @@ export class UnOrderedSemanticTokensBuilder {
 	addLine(line: SemanticTokenLine): void {
 		if (line.tokens.length) {
 			const existingLine = this.lines[line.tokens[0].position.line];
-			if (!existingLine)
+			if (!existingLine) {
 				this.lines[line.tokens[0].position.line] = line;
-
-			else for (const token of line.tokens)
-				existingLine.push(token);
-
+			}
+			else {
+				for (const token of line.tokens) {
+					existingLine.push(token);
+				}
+			}
 		}
 	}
 	previousResult(id: string): void {
 		this._builder.previousResult(id);
 	}
 	private pushSorted(): void {
-		//let modifierCounter: number = 0;
-		for (let i = 0; i < this.lines.length; i++) {
-			if (this.lines[i]) {
-				this.lines[i].fixTokens();
-				//const sortedTokens = this.lines[i].tokens.sort((a, b) => {
-				//	return a.position.character - b.position.character;
-				//});
-				////add the sorted tokens to the token map
-				////may cause problems with overlapping tokens
-				this.lines[i].tokens.forEach(token =>
-					this._builder.push(token.position.line, token.position.character, token.length, token.type, token.tokenModifierFlags)// 1 << (modifierCounter++ % TokenModifiers.length))//(1 << TokenModifiers.length) - 1)
-				);
+		//lines without tokens are undefined
+		for (const line of this.lines) {
+			if (line) {
+				line.fixTokens();
+				for (const token of line.tokens) {
+					this._builder.push(token.position.line, token.position.character, token.length, token.type, token.tokenModifierFlags);
+				}
 			}
 		}
-
-		//this.lines = [];
 	}
 	buildEdits(): SemanticTokens | SemanticTokensDelta {
 		this.pushSorted();

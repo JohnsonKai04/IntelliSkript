@@ -22,7 +22,11 @@ export class ReflectPropertySection extends ReflectExpressionSection {
 			const p1 = new PatternData("%'s " + p.skriptPatternString, "%'s " + p.regexPatternString, p.definitionLocation, PatternType.expression, this, [typeState, ...p.expressionArguments]);
 			const p2 = new PatternData(p.skriptPatternString + " of %", p.regexPatternString + " of %", p.definitionLocation, PatternType.expression, this, [...p.expressionArguments, typeState]);
 
-			context.parseResult.newPatterns.push([this.scope, p1], [this.scope, p2]);
+			for (const pattern of [p1, p2]) {
+				pattern.returnType = this.returnType;
+				//these get added to the file when this section is finished, just like the patterns of other expressions
+				context.whenAccepted(() => this.patterns.push(pattern));
+			}
 		}
 	}
 }

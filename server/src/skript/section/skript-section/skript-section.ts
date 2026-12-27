@@ -18,13 +18,8 @@ export const missingEventValueCode = "IntelliSkript->Event Value->Missing";
 const sameEventSectionRegExp = /^(?:(?:else|then|filter|catch|loop|case|switch)\b|\(for |\(default |\[do\] while|while |\[parse\] if|\[async\] \(run\|execute\)|<\.\+>)/;
 /**the text in front of a type which something gets compared with or converted to, like in: {_entity} is a zombie or player*/
 const comparedTypeStartRegExp = /(?:\b(?:is|are)(?:n't)?(?: not| neither)?|=|\bparsed as)(?: (?:.*(?:,| or| nor| and) )?(?:an? )?)$/;
-//const variablePattern = /\{(.*)\}/g;
 //IMPORT BELOW TO AVOID CIRCULAR DEPENDENCIES
 
-//declare class SkriptConditionSection extends SkriptSection {
-//	constructor(parent: SkriptSection, context: SkriptContext);
-//}
-//declare function createBasicSection(context: SkriptContext, parentSection: SkriptSection): SkriptSection;
 export class SkriptSection extends SkriptSectionGroup {
 	static readonly patternType: PatternType = PatternType.condition;
 	startLine: number;
@@ -62,15 +57,10 @@ export class SkriptSection extends SkriptSectionGroup {
 		return undefined;
 	}
 
-	addVariableReference(referenceLocation: Location, name: string): SkriptVariable {
-		const existingVariable = this.getVariableByName(name);
-		if (existingVariable) {
-			return existingVariable;
-		}
-		else {
-			const newVariable = new SkriptVariable(referenceLocation, name);
-			this.definedVariables.push(newVariable);
-			return newVariable;
+	/**defines this variable, if it isn't defined yet */
+	addVariableReference(referenceLocation: Location, name: string): void {
+		if (!this.getVariableByName(name)) {
+			this.definedVariables.push(new SkriptVariable(referenceLocation, name));
 		}
 	}
 
@@ -103,12 +93,10 @@ export class SkriptSection extends SkriptSectionGroup {
 		let parts: string[];
 		let currentPosition = start;
 		if (str[0] == '*') {
-			result.staticOnly = true;
 			currentPosition++;
 			parts = str.substring(1).split('/');
 		}
 		else if (str[0] == '-') {
-			result.canBeEmpty = true;
 			currentPosition++;
 			parts = str.substring(1).split('/');
 		}
@@ -125,21 +113,19 @@ export class SkriptSection extends SkriptSectionGroup {
 					result.isArray = true;
 				}
 			}
-			if (!typePattern)
+			if (!typePattern) {
 				typePattern = this.getTypeData(parts[i]);
+			}
 			//error 'type not recognized' has been added by the getPatternData function already
 
 			if (typePattern) {
 				result.possibleTypes.push(typePattern);
 				context.addPatternMatch(typePattern, currentPosition, currentPosition + parts[i].length);
-			} else
+			} else {
 				modifiers.push(TokenModifiers.deprecated);
+			}
 
 			context.addToken(TokenTypes.type, currentPosition, parts[i].length, ...modifiers);
-			//else {
-			//	//error 'type not recognized' has been added by the getPatternData function already
-			//	return undefined;
-			//}
 		}
 		return result;
 	}
@@ -157,7 +143,7 @@ export class SkriptSection extends SkriptSectionGroup {
 		const patternType = match.skriptPatternString == '%object% (is|=) %object%' ? PatternType.condition :
 			//sections look like effects
 			match.patternType == PatternType.section ? PatternType.effect : match.patternType;
-		const tokenType: TokenTypes = TokenTypes[PatternType[patternType] as keyof typeof TokenTypes];//match.section instanceof SkriptPropertySection ?
+		const tokenType: TokenTypes = TokenTypes[PatternType[patternType] as keyof typeof TokenTypes];
 
 		/**the point in the pattern to start tokenizing from. will move to the end of submatches if there are any*/
 		let tokenizeFrom = matchPatternStart;
@@ -174,7 +160,9 @@ export class SkriptSection extends SkriptSectionGroup {
 			//so instead, let's tokenize everything which isn't a '%'
 			subMatchPatternPos = pattern.pattern.indexOf('%', subMatchPatternPos + 1);
 			//there is no new submatch within our reach
-			if (subMatchPatternPos == -1 || subMatchPatternPos > matchPatternEnd) break;
+			if (subMatchPatternPos == -1 || subMatchPatternPos > matchPatternEnd) {
+				break;
+			}
 			const tokenLength = subMatchPatternPos - tokenizeFrom;
 			if (tokenLength >= 0) {
 				const subMatchLinePos = pattern.getLinePos(subMatchPatternPos);
@@ -188,14 +176,17 @@ export class SkriptSection extends SkriptSectionGroup {
 				}
 			}
 		}
-		if (matchPatternEnd > tokenizeFrom)
+		if (matchPatternEnd > tokenizeFrom) {
 			//finally, tokenize the part of the match that wasn't tokenized yet
 			context.addToken(tokenType, pattern.getLinePos(tokenizeFrom), matchPatternEnd - tokenizeFrom);
+		}
 	}
 
 	/**the event values which don't exist here */
 	private getMissingEventValues(): MissingEventValues | undefined {
-		if (this.canHaveOwnEvent) return undefined;
+		if (this.canHaveOwnEvent) {
+			return undefined;
+		}
 		return this.missingEventValues ?? this.getParentSection()?.getMissingEventValues();
 	}
 
@@ -206,15 +197,21 @@ export class SkriptSection extends SkriptSectionGroup {
 	 */
 	private checkEventValues(context: SkriptContext, pattern: TransformedPattern, call: SkriptPatternCall, offset = 0) {
 		const missingEventValues = this.getMissingEventValues();
-		if (!missingEventValues) return;
+		if (!missingEventValues) {
+			return;
+		}
 		for (const { index, 0: text } of call.pattern.matchAll(missingEventValues.regExp)) {
 			//in '{_entity} is player' or '"name" parsed as player', player is a type. in '{_entity} is player's pet' it isn't
 			const isType = comparedTypeStartRegExp.test(call.pattern.substring(0, index)) && call.pattern[index + text.length] != "'";
-			if (isType && text == 'player') continue;
+			if (isType && text == 'player') {
+				continue;
+			}
 			//'the' can be a part of the pattern around the event value
 			const isEventValue = (match: PatternMatch) => match.matchedPattern.isMissingEventValue && match.start >= index && match.end == index + text.length;
 			const usesEventValue = (match: PatternMatch): boolean => isEventValue(match) || match.children.some(usesEventValue);
-			if (!this.getScope()?.getPatternMatch(call, usesEventValue)) continue;
+			if (!this.getScope()?.getPatternMatch(call, usesEventValue)) {
+				continue;
+			}
 			context.addDiagnostic(pattern.getLinePos(offset + index), text.length, missingEventValues.getMessage(text), DiagnosticSeverity.Error, missingEventValueCode);
 		}
 	}
@@ -248,7 +245,9 @@ export class SkriptSection extends SkriptSectionGroup {
 		const argument = pattern.pattern.split(',')[0];
 		const text = argument.trim();
 		//strings, variables and other functions are tokenized already
-		if (!text || text == '%') return;
+		if (!text || text == '%') {
+			return;
+		}
 		const call = new SkriptPatternCall(text, [PatternType.expression], patternArguments);
 		const matchResult = this.getScope()?.getPatternMatch(call);
 		if (matchResult) {
@@ -268,53 +267,17 @@ export class SkriptSection extends SkriptSectionGroup {
 	detectPatternsRecursively(context: SkriptContext, mainPatternTypes: PatternType[] = [PatternType.section, PatternType.effect, PatternType.condition], isTopNode = true, currentNode: SkriptNestHierarchy = context.getHierarchy(true), isFunctionCall = false): { detectedPattern: PatternData | undefined } {
 		let foundPattern: PatternData | undefined;
 		const mergedPatternArguments: Map<number, SkriptTypeState> = new Map<number, SkriptTypeState>();
-		//const currentNode = isTopNode ? context.createHierarchy(isTopNode) : context.hierarchy;
 
 		//this transform will make errors and go-to-definition links appear at the right place
 		const pattern = new TransformedPattern(context.currentString);
 
-		//number types are defined too and just return 'number'. the only thing we're doing here is coloring the numbers differently.
-		//detect numbers (like '2') and convert them to types (%)
-		//const convertLiteralsToSymbols = ((lineStart: number, lineEnd: number) => {
-		//	let m: RegExpMatchArray | null;
-		//	const numberGlobalRegExp = new RegExp(IntelliSkriptConstants.NumberRegExp, "g");
-		//	//let outString = '';
-		//	//let lastPosition: integer = 0;
-		//	while ((m = numberGlobalRegExp.exec(context.currentString.substring(lineStart, lineEnd)))) {
-		//		//for the debugger
-		//		if (m.index !== undefined) {
-		//
-		//			const numberData = this.getTypeData("number");
-		//			if (numberData) {
-		//				mergedPatternArguments.set(m.index, new SkriptTypeState(numberData));
-		//				context.addToken(TokenTypes.number, pattern.getLinePos(lineStart + m.index), m[0].length);
-		//			}
-		//			pattern.replace(lineStart + m.index, lineStart + m.index + m[0].length);
-		//			//replace with '%'
-		//			//outString += input.substring(lastPosition, m.index) + '%';
-		//			//pattern.keypoints.push({ patternPos: outString.length + m.index, linePos: start + m.index })
-		//		}
-		//	}
-		//	//const booleanGlobalRegExp = new RegExp(IntelliSkriptConstants.BooleanRegExp, "g");
-		//	//while ((m = booleanGlobalRegExp.exec(input))) {
-		//	//	patternArguments.set(m.index, new SkriptTypeState(this.getTypeData("boolean")));
-		//	//	context.addToken(TokenTypes.enum, start + m.index, m[0].length);
-		//	//}
-		//
-		//	//const result = input.replace(numberGlobalRegExp, '%');
-		//	//result = result.replace(booleanGlobalRegExp, '%');
-		//	//return result;
-		//});
-
 		//loop over sentence and try to replace as much as possible
 		//add the change value to {_test} -> add the change value to % -> add % to %
 
-		//const results: TypeData[] = [];
 		const childResultList: PatternData[] = new Array(currentNode.children.length);
 
 		//first: process all child nodes
 		for (let i = 0; i < currentNode.children.length; i++) {
-			//for (const currentChild of currentNode.children) {
 			const nodeToClone = currentNode.children[i];
 			//make the hierarchy relative to the node
 			const offsetNode = nodeToClone.cloneWithOffset(-nodeToClone.start);
@@ -323,19 +286,14 @@ export class SkriptSection extends SkriptSectionGroup {
 				//name(argument, argument)
 				nodeToClone.delimiter == ',' ? isFunctionCall :
 					nodeToClone.delimiter == '(' && /[a-zA-Z0-9_]/.test(context.currentString[nodeToClone.start - 2] ?? ''));
-			if (childResults.detectedPattern)
+			if (childResults.detectedPattern) {
 				childResultList[i] = childResults.detectedPattern;
+			}
 
 		}
 		//then process main node
 		//will also return true if currentNode.character is ''
 		if ('%(,'.includes(currentNode.delimiter)) {
-			//let mergedPattern = '';
-			//the position in the pattern
-			//let currentPosition = currentNode.start;
-
-			//pattern = pattern.replace(/\{.*\}/g, '%');
-
 			for (let i = 0; i < currentNode.children.length; i++) {
 				const child = currentNode.children[i];
 				if ('"{('.includes(child.delimiter)) {//string or variable
@@ -345,8 +303,8 @@ export class SkriptSection extends SkriptSectionGroup {
 						//search to the left (to where the name would end)
 						const functionNameRegex = /(?:([a-zA-Z_]{1,})\.)?([a-zA-Z_][a-zA-Z0-9_]{1,})$/g;
 						const functionNameEnd = child.start - 1;
-						let match;
-						if (match = functionNameRegex.exec(context.currentString.substring(0, functionNameEnd))) {
+						const match = functionNameRegex.exec(context.currentString.substring(0, functionNameEnd));
+						if (match) {
 							const javaClass = match[1];
 							const functionName = match[2];
 							let functionPatternData = undefined;
@@ -357,11 +315,13 @@ export class SkriptSection extends SkriptSectionGroup {
 							if (javaClass) {
 								context.addToken(TokenTypes.namespace, match.index, javaClass.length);
 
-								let unKnownData = this.getTypeData("javaobject");
-								if (unKnownData) returnTypeData.possibleTypes.push(unKnownData);
+								const unKnownData = this.getTypeData("javaobject");
+								if (unKnownData) {
+									returnTypeData.possibleTypes.push(unKnownData);
+								}
 							}
 							else {
-								let matchingFunction = this.getScope()?.getMatchingFunction(functionName);
+								const matchingFunction = this.getScope()?.getMatchingFunction(functionName);
 								functionPatternData = matchingFunction?.pattern;
 								if (functionPatternData) {
 									returnTypeData = functionPatternData.returnType;
@@ -371,7 +331,9 @@ export class SkriptSection extends SkriptSectionGroup {
 									//the function is probably defined later on, or in a file which gets validated after this one.
 									//it could return anything.
 									const unknownData = this.getTypeData("unknown");
-									if (unknownData) returnTypeData = new SkriptTypeState(unknownData);
+									if (unknownData) {
+										returnTypeData = new SkriptTypeState(unknownData);
+									}
 									//methods, java constructors and names we only matched partially (because of special characters) aren't skript functions
 									if (!/(?:[\p{L}\p{N}_.]|\bnew )$/u.test(context.currentString.substring(0, functionCallStart))
 										&& !context.currentSkriptFile.canUseFunction(functionName)) {
@@ -381,25 +343,29 @@ export class SkriptSection extends SkriptSectionGroup {
 								}
 							}
 							//don't make functions which don't exist look like real functions
-							if (isKnownFunction)
+							if (isKnownFunction) {
 								context.addToken(TokenTypes.function, functionCallStart, functionName.length);
+							}
 							pattern.replace(match.index, child.end + 1);
 							mergedPatternArguments.set(child.start, returnTypeData);
 							continue;
 						}
-						if (childResultList[i])
+						if (childResultList[i]) {
 							typeToReplace = childResultList[i].returnType;
+						}
 					}
 					else if (child.delimiter == '{') {
 						//variable
-						this.addVariableReference(context.getLocation(child.start, child.end - child.start), context.currentString.substring(child.start, child.end));
-						//context.addToken(variable.isParameter ? TokenTypes.parameter : TokenTypes.variable, child.start, child.end - child.start);
+						const location = context.getLocation(child.start, child.end - child.start);
+						const name = context.currentString.substring(child.start, child.end);
+						context.whenAccepted(() => this.addVariableReference(location, name));
 
 					}
 					else if (child.delimiter == '"') {
 						const stringData = this.getTypeData("string");
-						if (stringData)
+						if (stringData) {
 							typeToReplace = new SkriptTypeState(stringData);
+						}
 					}
 					if (!typeToReplace) {
 						const objectData = this.getTypeData("unknown");
@@ -407,15 +373,13 @@ export class SkriptSection extends SkriptSectionGroup {
 							typeToReplace = new SkriptTypeState(objectData);
 						}
 					}
-					if (typeToReplace)
+					if (typeToReplace) {
 						mergedPatternArguments.set(child.start, typeToReplace);
+					}
 
-					//convertLiteralsToSymbols(currentPosition, child.start);
 					pattern.replace(child.start - 1, child.end + 1);
-					//currentPosition = child.end + 1;
 				}
 			}
-			//convertLiteralsToSymbols(currentPosition, currentNode.end);
 			//now the merged pattern is complete.
 			// example:
 			// set {_belowLocation} to location of event-block
@@ -425,13 +389,14 @@ export class SkriptSection extends SkriptSectionGroup {
 
 
 			//pattern arguments sorted by key (their offset)
-			let currentPatternArguments = Array.from(mergedPatternArguments.entries()).
+			const currentPatternArguments = Array.from(mergedPatternArguments.entries()).
 				sort(([keyA], [keyB]) => keyA - keyB).//sort
 				map(([, value]) => value);//erase keys
 
 			if (currentNode.delimiter == ',' || (isFunctionCall && pattern.pattern.includes(','))) {
-				if (isFunctionCall)
+				if (isFunctionCall) {
 					this.detectFunctionArgument(context, pattern, currentPatternArguments);
+				}
 			}
 			else if (
 				((currentPatternArguments.length == 1 && pattern.pattern.length == 1) ||
@@ -439,23 +404,22 @@ export class SkriptSection extends SkriptSectionGroup {
 					(isTopNode && mainPatternTypes[0] == PatternType.expression && /^%(?:(?:,? (?:and|or|nor) |, ?)%)+$/.test(pattern.pattern))) &&
 				//this pattern is just '%'
 				(!isTopNode //we should pass it to the pattern detector above
-					|| mainPatternTypes.includes(PatternType.effect) || mainPatternTypes.includes(PatternType.expression))//we don't have to evaluate anything
+					|| mainPatternTypes.includes(PatternType.effect) || mainPatternTypes.includes(PatternType.expression))
 			) {
-
+				//we don't have to evaluate anything
 			}
 			else {
-				let doubleSpacesRegex = /(?:\s{2,}|[^\S ])/g;
-				let nonWhiteSpaceMatchArray;
-				while (nonWhiteSpaceMatchArray = doubleSpacesRegex.exec(pattern.pattern)) {
-					let start = pattern.getLinePos(nonWhiteSpaceMatchArray.index);
-					context.addDiagnostic(start, pattern.getLinePos(nonWhiteSpaceMatchArray.index + nonWhiteSpaceMatchArray[0].length) - start, 'Expected a single space here', DiagnosticSeverity.Warning, "IntelliSkript->Pattern->WhiteSpace");
+				const doubleSpacesRegex = /(?:\s{2,}|[^\S ])/g;
+				for (const { index, 0: whiteSpace } of pattern.pattern.matchAll(doubleSpacesRegex)) {
+					const start = pattern.getLinePos(index);
+					context.addDiagnostic(start, pattern.getLinePos(index + whiteSpace.length) - start, 'Expected a single space here', DiagnosticSeverity.Warning, "IntelliSkript->Pattern->WhiteSpace");
 				}
 				let matchResult = undefined;
 				const call = new SkriptPatternCall(pattern.pattern, mainPatternTypes, currentPatternArguments);
 				context.parseResult.patternsParsed.push([call, currentNode.cloneWithOffset(context.currentPosition)]);
 
 				//pass pattern by reference
-				matchResult = this.getScope()?.getPatternMatch(call);// context, mainPatternType, pattern, currentPatternArguments);
+				matchResult = this.getScope()?.getPatternMatch(call);
 
 				if (!matchResult && isTopNode && mainPatternTypes.includes(PatternType.section) && !mainPatternTypes.includes(PatternType.effect)) {
 					//an effect can only have a colon behind it when it uses a section expression
@@ -496,7 +460,7 @@ export class SkriptSection extends SkriptSectionGroup {
 					for (let index = start; index < end; index++) {
 						const currentChar = context.currentString[index];
 						if (currentChar == '&' && index + 1 < end) {
-							let nextChar = context.currentString[index + 1];
+							const nextChar = context.currentString[index + 1];
 							if (/[0-9a-fl-or]/.test(nextChar)) {
 								if (index > lastIndex) {
 									context.addToken(tokenType, lastIndex, index - lastIndex, ...formatCodes, ...colorCode);
@@ -532,15 +496,12 @@ export class SkriptSection extends SkriptSectionGroup {
 					//we can guarantee there will be something to tokenize here, at least 3 tokens (when the string ends with &c" )
 					context.addToken(tokenType, lastIndex, end - lastIndex, ...formatCodes, ...colorCode);
 				}
-			}
+			};
 
-			for (let i = 0; i < currentNode.children.length; i++) {
-				{
-					//we don't have to do anything with the results of the children (the %%'es)
-					const child = currentNode.children[i];
-					tokenize(currentPosition, child.start);
-					currentPosition = child.end;
-				}
+			//we don't have to do anything with the results of the children (the %%'es)
+			for (const child of currentNode.children) {
+				tokenize(currentPosition, child.start);
+				currentPosition = child.end;
 			}
 			tokenize(currentPosition, currentNode.end + borderSize);
 		}
@@ -549,28 +510,15 @@ export class SkriptSection extends SkriptSectionGroup {
 
 	processLine(context: SkriptContext): void {
 
-		//let p: RegExpExecArray | null;
 		//detect all variables in this line and create a hierarchy of for example opening and closing braces:
 		// hi[er(ar|ch)]y
 		this.detectPatternsRecursively(context);
-		//const results = this.detectPatternsRecursively(context, context.hierarchy);
-		////start fitting all the results in a hierarchy
-		//if (results.length) {
-		//	const h = new SkriptPatternMatchHierarchy(0, context.currentString.length);
-		//	for (const result of results) {
-		//		//this method assumes that nodes don't overlap
-		//		const parentNode = h.getDeepestChildNodeAt(result.start);
-		//		parentNode.children.push(result);
-		//	}
-		//	context.currentSkriptFile?.matches.children.push(h);
-		//}
 
 
 	}
 	createSection(context: SkriptContext): SkriptSection | undefined {
 		const checkPattern = /check \[(?!\()/g;
 		let p: RegExpExecArray | null;
-		//let isIfStatement = false;
 		while ((p = checkPattern.exec(context.currentString))) {
 			const braceEndIndex = p.index + "check [".length;
 			const node = context.hierarchy?.getChildNodeAt(braceEndIndex); // without the brace because we need to check the brace
@@ -579,7 +527,6 @@ export class SkriptSection extends SkriptSectionGroup {
 					p.index + "check [".length,
 					node.end - node.start,
 					`add braces around here to increase skript(re) load performance`, DiagnosticSeverity.Information, "IntelliSkript->Performance->Braces->Lambda");
-				//isIfStatement = true;
 			}
 		}
 
@@ -588,7 +535,7 @@ export class SkriptSection extends SkriptSectionGroup {
 			context.addToken(TokenTypes.keyword, 0, "loop ".length);
 			return new SkriptLoopSection(this, context.push("loop ".length));
 		}
-		let section = new SkriptConditionSection(this, context);
+		const section = new SkriptConditionSection(this, context);
 		const ifStatementStartPatterns: string[] = ['if ', 'else if ', 'parse if ', 'else parse if ', 'while ', 'do while '];
 		for (const pattern of ifStatementStartPatterns) {
 			if (context.currentString.startsWith(pattern)) {
@@ -604,7 +551,9 @@ export class SkriptSection extends SkriptSectionGroup {
 			//effects can't have a colon behind them, unless they use a section expression.
 			//effects which can, like 'spawn', are defined as section too
 			const result = section.detectPatternsRecursively(context, [PatternType.section, PatternType.condition]);
-			if (!result.detectedPattern) return undefined;
+			if (!result.detectedPattern) {
+				return undefined;
+			}
 			section.canHaveOwnEvent = result.detectedPattern.patternType == PatternType.section && !sameEventSectionRegExp.test(result.detectedPattern.skriptPatternString);
 		}
 		//try to find a (condition) pattern
@@ -616,12 +565,7 @@ export class SkriptSection extends SkriptSectionGroup {
 		return childSection == undefined ? this : childSection.getExactSectionAtLine(line);
 	}
 	getChildSectionAtLine(line: number): SkriptSection | undefined {
-		for (let i = 0; i < this.children.length; i++) {
-			if (line >= this.children[i].startLine && line <= this.children[i].endLine) {
-				return this.children[i];
-			}
-		}
-		return undefined;
+		return this.children.find(child => line >= child.startLine && line <= child.endLine);
 	}
 }
 
@@ -632,5 +576,4 @@ export class SkriptConditionSection extends SkriptSection {
 	constructor(parent: SkriptSection, context: SkriptContext) {
 		super(parent, context);
 	}
-
 }

@@ -7,17 +7,11 @@ export class SkriptFolderContainer extends SkriptSectionGroup {
 	/**child folders, ordered alphabetically */
     override children: SkriptFolder[] = [];
     getSubFolderByUri(uri: URI): SkriptFolder | undefined {
-        //const resolvedUri = resolveUri(uri);
         for (const f of this.children) {
             if (isRelativeURI(f.uri, uri)) {
                 return f;
             }
-            //const relativePath = path.relative(f.uri, uri);
-            //if (URI.file(uri)  Utils.resolvePath(f.uri, uri)) {
-            //    return f;
-            //}
         }
-        //return this.looseFolders;
         return undefined;
     }
     //recursive

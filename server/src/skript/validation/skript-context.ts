@@ -13,11 +13,6 @@ import { ParseResult } from './parse-result';
 //TOODO: make context able to 'push' and 'pop' (make a function able to modify the context or create an instance while keeping reference to the same diagnostics list
 export class SkriptContext {
 
-	//private referenceFields: {
-	//	currentSection: SkriptSection | undefined;
-	//} = { currentSection: undefined };
-	//public get currentSection(): SkriptSection | undefined { return this.referenceFields.currentSection; }
-	//public set currentSection(newValue: SkriptSection | undefined) { this.referenceFields.currentSection = newValue; }
 	currentSection: SkriptSection;
 
 	//reference variables
@@ -54,7 +49,6 @@ export class SkriptContext {
 		subContext.currentLine = this.currentLine;
 		subContext.parseResult = this.parseResult;
 
-		//subContext.hierarchy = this.hierarchy;//the more data, the better so we're keeping the hierarchical data from the higher levels for now
 		return subContext;
 	}
 
@@ -65,7 +59,7 @@ export class SkriptContext {
 	}
 
 
-	getLocation(start: number = 0, length: number = this.currentString.length): Location {
+	getLocation(start = 0, length: number = this.currentString.length): Location {
 		const StartPosition = this.currentDocument.positionAt(this.currentPosition + start);
 		return {
 			uri: this.currentDocument.uri,
@@ -100,7 +94,9 @@ export class SkriptContext {
 	}
 
 	getHierarchy(addDiagnostics = false) {
-		if (this.hierarchy) return this.hierarchy;
+		if (this.hierarchy) {
+			return this.hierarchy;
+		}
 		const openBraces = "{([";//< can also be used as operator so not including in brace list
 		const closingBraces = "})]";
 		this.hierarchy = new SkriptNestHierarchy(0, '');
@@ -120,7 +116,6 @@ export class SkriptContext {
 				else if ('%(,'.includes(node.delimiter)) {
 					node.children.push(new SkriptNestHierarchy(i + 1, '"'));//push
 				}
-				//currentNestLevel++;
 
 			}
 			else if (currentChar == '%') {
@@ -143,16 +138,13 @@ export class SkriptContext {
 				else if ("{\"".includes(node.delimiter)) {
 					node.children.push(new SkriptNestHierarchy(i + 1, '%'));//push
 				}
-				//else if(node.character.length > 0){
-				//	// % is also needed for definition of effects so when node.character == "" then we'll allow the %'s
-				//	this.addDiagnostic(i, 1, "can't use placeholder (%) characters here", DiagnosticSeverity.Error, "IntelliSkript->placeholder->wrongplace");
-				//}
 			}
 			else if (currentChar == ',') {
 				const node = this.hierarchy.getActiveNode();
-				if (node.delimiter == '(')
+				if (node.delimiter == '(') {
 					//first child
 					node.children.push(new SkriptNestHierarchy(i + 1, ','));
+				}
 
 				else if (node.delimiter == ',') {
 					//pop last ',' child
@@ -192,7 +184,9 @@ export class SkriptContext {
 		let lastActiveNode: SkriptNestHierarchy = this.hierarchy;
 		while (true) {
 			const lastActiveChildNode: SkriptNestHierarchy | undefined = lastActiveNode.getActiveChildNode();
-			if (!lastActiveChildNode) break;
+			if (!lastActiveChildNode) {
+				break;
+			}
 			if (addDiagnostics) {
 				if (lastActiveChildNode != this.hierarchy) {
 					this.addDiagnostic(lastActiveChildNode.start, this.hierarchy.end - lastActiveChildNode.start, "no matching closing character found", DiagnosticSeverity.Error, "IntelliSkript->Nest->No Matching");
@@ -255,7 +249,16 @@ export class SkriptContext {
 	}
 	/**expects start and end! */
 	addPatternMatch(data: PatternData, start = 0, end = this.currentString.length) {
-		this.currentSkriptFile?.matches.addNestedChild(new SkriptPatternMatchHierarchy(start + this.currentPosition, end + this.currentPosition, data));
+		const match = new SkriptPatternMatchHierarchy(start + this.currentPosition, end + this.currentPosition, data);
+		this.whenAccepted(() => this.currentSkriptFile.matches.addNestedChild(match));
+	}
+
+	/**
+	 * use this for every change outside of the parse result. this line could be parsed in another way too, or just to find completions.
+	 * @param action gets executed when this way to parse the line is used
+	 */
+	whenAccepted(action: () => void): void {
+		this.parseResult.acceptActions.push(action);
 	}
 }
 

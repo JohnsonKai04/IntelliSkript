@@ -10,7 +10,7 @@ export async function activate(context: ExtensionContext) {
 function createLanguageClient(context: ExtensionContext, clientOptions: LanguageClientOptions): BaseLanguageClient {
 
 	const serverModule = Uri.joinPath(context.extensionUri, 'server', 'dist', 'nodeServerMain.js').fsPath;
-	let serverOptions: ServerOptions = {
+	const serverOptions: ServerOptions = {
 		run: { module: serverModule, transport: TransportKind.ipc, options: { cwd: process.cwd() } },
 		debug: { module: serverModule, transport: TransportKind.ipc, options: { cwd: process.cwd() } }
 	};

@@ -17,11 +17,6 @@ const messageWriter = new BrowserMessageWriter(self);
 
 const connection = createConnection(messageReader, messageWriter);
 
-//works for the client only
-//const myExtDir = vscode.extensions.getExtension ("JohnHeikens.IntelliSkript").extensionPath;
-//if (IntelliSkriptConstants.IsDebugMode) {
-//	Sleep(5000);//give the debugger time to start
-//}
 /* from here on, all code is non-browser specific and could be shared with a regular extension */
 
 //run server.ts

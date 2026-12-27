@@ -21,11 +21,15 @@ export interface MissingEventValues {
  * they get added to the scope of the section, because they could be seen as something else otherwise. 'player' is an entity type too, for example.
  */
 export function setMissingEventValues(section: SkriptSection, names: (keyof typeof eventValues)[], getMessage: (text: string) => string): void {
-	if (!names.length) return;
+	if (!names.length) {
+		return;
+	}
 	for (const name of names) {
 		const { type, pattern, regExp } = eventValues[name];
 		const typeData = section.getTypeData(type);
-		if (!typeData) continue;
+		if (!typeData) {
+			continue;
+		}
 		const patternData = new PatternData(pattern, regExp, typeData.definitionLocation, PatternType.expression, undefined, [], [], new SkriptTypeState(typeData));
 		patternData.isMissingEventValue = true;
 		section.scope?.addPattern(patternData);

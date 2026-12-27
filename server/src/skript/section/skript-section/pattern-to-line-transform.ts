@@ -11,14 +11,15 @@ export interface PatternKeyFrame {
  * then a keyframe will be added at the space in the pattern behind the '%' to point to the space in the pattern behind the 'like'
  */
 export class TransformedPattern {
-    pattern: string = '';
+    pattern = '';
     keypoints: PatternKeyFrame[] = [];
-    constructor(pattern: string = "") {
+    constructor(pattern = "") {
         this.pattern = pattern;
     }
     transformPosition(inPos: integer, keyFrameToInPos: (kf: PatternKeyFrame) => number, keyFrameToOutPos: (kf: PatternKeyFrame) => number) {
-        if (this.keypoints.length == 0 || inPos < keyFrameToInPos(this.keypoints[0]))
+        if (this.keypoints.length == 0 || inPos < keyFrameToInPos(this.keypoints[0])) {
             return inPos;
+        }
         for (let keyFrameIndex = this.keypoints.length; --keyFrameIndex >= 0;) {
             const keyFrame = this.keypoints[keyFrameIndex];
             const difference = inPos - keyFrameToInPos(keyFrame);
@@ -69,10 +70,5 @@ export class TransformedPattern {
     }
     replace(lineStartPos: integer, lineEndPos: integer) {
         this.replaceInPattern(this.getPatternPos(lineStartPos), this.getPatternPos(lineEndPos), lineEndPos);
-    }
-    clone(): TransformedPattern {
-        const cloned = new TransformedPattern(this.pattern);
-        cloned.keypoints = this.keypoints.map(kp => ({ ...kp }));
-        return cloned;
     }
 }

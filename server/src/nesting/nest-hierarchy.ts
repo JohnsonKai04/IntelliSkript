@@ -6,8 +6,6 @@ export class NestHierarchy<t extends NestHierarchy<t>> {
 
 	/**a list of child hierarchy nodes */
 	children: t[] = [];
-	//positions:number[] = [];
-	//characters = "";
 
 	//returns the child node which doesn't have an end yet
 	getActiveChildNode() : t | undefined {
@@ -44,21 +42,6 @@ export class NestHierarchy<t extends NestHierarchy<t>> {
 		return undefined;
 	}
 
-	getMatchingClosingbrace(pos: number): number | undefined {
-		const nodeStart = pos + 1;
-		const childNode = this.getChildNodeAt(nodeStart);
-		if (childNode) {
-			if (childNode.start == nodeStart) {
-				return childNode.end;
-			}
-			else {
-				return childNode.getMatchingClosingbrace(pos);
-			}
-		}
-		else {
-			return undefined;
-		}
-	}
 	getDeepestChildNodeAt(pos: number): t {
 		const child = this.getChildNodeAt(pos);
 		return child ? child.getDeepestChildNodeAt(pos) : this as unknown as t;
@@ -73,14 +56,13 @@ export class NestHierarchy<t extends NestHierarchy<t>> {
 		child.children = this.children.splice(firstChildIndex, lastChildIndex + 1 - firstChildIndex, child);
 	}
 	addNestedChild(child: t) {
-		let currentParent: NestHierarchy<t> = this;
-		while (true) {
-			const currentChildChild = currentParent.getChildNodeAt(child.start);
-			if (currentChildChild && currentChildChild.start <= child.start && currentChildChild.end >= child.end)
-				currentParent = currentChildChild;
-			else break;
+		const parent = this.getChildNodeAt(child.start);
+		if (parent && parent.end >= child.end) {
+			parent.addNestedChild(child);
 		}
-		//insert at the right place
-		currentParent.addChild(child);
+		else {
+			//insert at the right place
+			this.addChild(child);
+		}
 	}
 }

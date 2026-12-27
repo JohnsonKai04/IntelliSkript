@@ -7,11 +7,4 @@ export class TypeNode extends PatternTreeNode {
 		super();
 		this.type = type;
 	}
-	//override compare(other : PatternTreeNode) : boolean{
-	//    if(other instanceof TypeNode){
-	//        //what are we comparing here?
-	//        return (other as TypeNode).type.equals(this.type);
-	//    }
-	//    return false;
-	//}
 }

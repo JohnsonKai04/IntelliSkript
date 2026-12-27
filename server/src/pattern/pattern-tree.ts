@@ -6,7 +6,7 @@ import { SkriptTypeState } from "../skript/storage/type/skript-type-state";
 import { SkriptContext } from '../skript/validation/skript-context';
 import { TokenTypes } from '../token-types';
 import { PatternData } from './data/pattern-data';
-import { PatternTreeNode } from './pattern-tree-node/pattern-tree-node';
+import { ChildGroupName, PatternTreeNode } from './pattern-tree-node/pattern-tree-node';
 import { PatternType } from './pattern-type';
 import { RegExpTreeError } from './regexp-tree-error';
 import { removeDuplicates } from "./remove-duplicates";
@@ -18,7 +18,7 @@ import { StringNode } from './pattern-tree-node/string-node';
 import { TypeNode } from './pattern-tree-node/type-node';
 
 //flags: U -> ungreedy, g -> global. percentages are escapable with a slash.
-const argumentRegExp = /(?<!\\)\%(.*?)(?<!\\)\%/g;
+const argumentRegExp = /(?<!\\)%(.*?)(?<!\\)%/g;
 
 function convertSkriptPatternToRegExp(pattern: string, hierarchy: SkriptNestHierarchy): string {
 	function convertString(input: string): string {
@@ -64,81 +64,92 @@ function convertSkriptPatternToRegExp(pattern: string, hierarchy: SkriptNestHier
 	});
 
 	return fixedString;
-	//let fixedString = pattern.substring(hierarchy.start, hierarchy.children[
 }
 
-function createRegExpHierarchy(regExString: string): SkriptNestHierarchy {
-
+/**
+ * finds the brackets and options in a pattern or regular expression
+ * @param isRegExp wether this is a regular expression, instead of a skript pattern
+ * @returns the hierarchy, and the node which isn't closed, if any
+ */
+function findBrackets(text: string, isRegExp: boolean): { hierarchy: SkriptNestHierarchy, unclosedNode?: SkriptNestHierarchy } {
 	const openBraces = "([<";//< starts a regular expression, we don't have to create a hierarchy in there
 	const closingBraces = ")]>";
+	/**everything between these brackets is taken literally: [a-z] in a regular expression, <.+> in a pattern */
+	const [literalStart, literalEnd] = isRegExp ? '[]' : '<>';
 	const hierarchy = new SkriptNestHierarchy(0, '');
 
-	for (let i = 0; i < regExString.length; i++) {
-		const char = regExString[i];
-		if ((openBraces + closingBraces + '|\\').includes(char)) {
-			let node = hierarchy.getActiveNode();
-			if (closingBraces.includes(char)) {
-				if (node.delimiter != '[' || char == ']') {
-					node.end = i; //pop
-					const linkedOpenbrace = openBraces[closingBraces.indexOf(char)];
-					if (node.delimiter != linkedOpenbrace) {
-						node = hierarchy.getActiveNode();
-						if (node != hierarchy) {
-							node.end = i; //pop twice (needed for pipes and if a brace was placed incorrectly)
-						}
-					}
-				}
-			}
-			else if (node.delimiter != '[') {
-				if (openBraces.includes(char)) {
-					node.children.push(new SkriptNestHierarchy(i + 1, char));
-				}
-				else if (char == '|') {
-					if (node.delimiter == '|') {
-						node.end = i;//pop
-						node = hierarchy.getActiveNode();
-					}
-					else {
-						const n1 = new SkriptNestHierarchy(node.start, '|');
+	for (let i = 0; i < text.length; i++) {
+		const char = text[i];
+		let node = hierarchy.getActiveNode();
+		if (node.delimiter == literalStart && char != literalEnd) {
+			continue;
+		}
 
-						//move children to node 1
-						n1.children = node.children;
-						node.children = [];
-						n1.end = i;
-						node.children.push(n1);
-					}
-					const n2 = new SkriptNestHierarchy(i + 1, '|');
-					node.children.push(n2);
-				}
-				else if (char == '\\') {
-					++i;
-				}
+		if (closingBraces.includes(char)) {
+			//this is a literal brace
+			if (char == ')' && node.delimiter == '[') {
+				continue;
 			}
+			node.end = i; //pop
+			if (node.delimiter == openBraces[closingBraces.indexOf(char)]) {
+				continue;
+			}
+
+			const oldNode = node;
+			node = hierarchy.getActiveNode();
+			if (!isRegExp && oldNode.delimiter == '(') {//this was a literal brace
+				node.children.pop();
+				node.children.push(...oldNode.children);
+			}
+			if (node != hierarchy) { //pop twice (needed for pipes and if a brace was placed incorrectly)
+				node.end = i;
+			}
+		}
+		else if (openBraces.includes(char)) {
+			node.children.push(new SkriptNestHierarchy(i + 1, char));
+		}
+		else if (char == '|') {
+			if (node.delimiter == '|') {
+				node.end = i;//pop
+				node = hierarchy.getActiveNode();
+			}
+			else {
+				//everything up to here is the first option
+				const firstOption = new SkriptNestHierarchy(node.start, '|', i);
+				firstOption.children = node.children;
+				node.children = [firstOption];
+			}
+			node.children.push(new SkriptNestHierarchy(i + 1, '|'));
+		}
+		else if (char == '\\') {
+			i++;
 		}
 	}
 
 	let lastActiveNode = hierarchy.getActiveNode();
 	if (lastActiveNode.delimiter == '|') {
-		//pop
-		lastActiveNode.end = regExString.length;
+		lastActiveNode.end = text.length;//pop
 		lastActiveNode = hierarchy.getActiveNode();
 	}
-	if (lastActiveNode != hierarchy) {
-		throw new RegExpTreeError("no matching closing character found", lastActiveNode.start);
+	hierarchy.end = text.length;
+	return { hierarchy, unclosedNode: lastActiveNode == hierarchy ? undefined : lastActiveNode };
+}
+
+function createRegExpHierarchy(regExString: string): SkriptNestHierarchy {
+	const { hierarchy, unclosedNode } = findBrackets(regExString, true);
+	if (unclosedNode) {
+		throw new RegExpTreeError("no matching closing character found", unclosedNode.start);
 	}
-	hierarchy.end = regExString.length;
 	return hierarchy;
 }
 
 export class PatternTree {
 	root: PatternTreeNode | undefined;
-	incompatiblePatterns: PatternData[] = [];
 	compatiblePatterns: PatternData[] = [];
 	/**the nodes from which the pattern that's being added has to continue later on. when one of these nodes gets separated, the pattern has to continue from both nodes */
 	private pendingNodes: PatternTreeNode[][] = [];
 
 	merge(other: PatternTree): void {
-		this.incompatiblePatterns.push(...other.incompatiblePatterns);
 		this.compatiblePatterns.push(...other.compatiblePatterns);
 		if (this.root) {
 			for (const p of other.compatiblePatterns) {
@@ -147,8 +158,12 @@ export class PatternTree {
 		}
 	}
 
-	separateNodeChildren(oldChildren: Map<string, PatternTreeNode>, newChildren: Map<string, PatternTreeNode>) {
-		for (const [key, child] of oldChildren) {
+	separateNodeChildren(mergedNode: PatternTreeNode, newNode: PatternTreeNode, group: ChildGroupName) {
+		if (!mergedNode[group].size) {
+			return;
+		}
+		const newChildren = newNode.getEditableGroup(group);
+		for (const [key, child] of mergedNode[group]) {
 			newChildren.set(key, child);
 			child.parentGroups.push(newChildren);
 		}
@@ -156,10 +171,10 @@ export class PatternTree {
 
 	/**clones the merged node onto the new node and assigns the new node as parent to the cloned child references */
 	separateNode(mergedNode: PatternTreeNode, newNode: PatternTreeNode) {
-		this.separateNodeChildren(mergedNode.stringOrderedChildren, newNode.stringOrderedChildren);
-		this.separateNodeChildren(mergedNode.instanceTypeChildren, newNode.instanceTypeChildren);
-		this.separateNodeChildren(mergedNode.staticTypeChildren, newNode.staticTypeChildren);
-		this.separateNodeChildren(mergedNode.regExpOrderedChildren, newNode.regExpOrderedChildren);
+		this.separateNodeChildren(mergedNode, newNode, 'stringOrderedChildren');
+		this.separateNodeChildren(mergedNode, newNode, 'instanceTypeChildren');
+		this.separateNodeChildren(mergedNode, newNode, 'staticTypeChildren');
+		this.separateNodeChildren(mergedNode, newNode, 'regExpOrderedChildren');
 		newNode.patternsEndedHere = [...mergedNode.patternsEndedHere];
 	}
 
@@ -168,7 +183,7 @@ export class PatternTree {
 	//for example, this pattern has two endnodes:
 	//send [the | % to the] player
 	addPatternPart(data: PatternData, currentNodes: PatternTreeNode[], Hierarchy: SkriptNestHierarchy): PatternTreeNode[] {
-		const pattern = data.regexPatternString;//.replace(/\\(.)/g, "$1");
+		const pattern = data.regexPatternString;
 		if (Hierarchy.children.length && Hierarchy.children[0].delimiter == '|') {
 			//divide in [ | ]
 			const allOptionEnds: PatternTreeNode[] = [];
@@ -215,24 +230,25 @@ export class PatternTree {
 					newParentGroups: Map<string, PatternTreeNode>[];
 					/**the key used to access the node in the parent groups. only one key, because the node always has the same key*/
 					patternKey: string;
-					/**newly created node, ready to use when necessary. */
-					newNode: PatternTreeNode;
+					/**creates a node which can replace the merged node */
+					createNode: () => PatternTreeNode;
 				};
 
 				/** store the data of each merged node, in case conflicts arise, for example when the newly merged node doesn't have the same parents*/
 
-				let dataByMergedNode: Map<PatternTreeNode, MergedNodeData> = new Map<PatternTreeNode, MergedNodeData>();
+				const dataByMergedNode: Map<PatternTreeNode, MergedNodeData> = new Map<PatternTreeNode, MergedNodeData>();
 
 				/**only merge new nodes. */
 				let mergedNode: PatternTreeNode | undefined = undefined;
 				//for each possibility of this pattern, loop over the letters
-				for (let splitNodeIndex = 0; splitNodeIndex < currentNodes.length; splitNodeIndex++) {
-					const currentSplitNode = currentNodes[splitNodeIndex] as StringNode;
+				for (const currentNode of currentNodes) {
+					const currentSplitNode = currentNode as StringNode;
 
 					/**checks if a node is present with this key. if not, and there's no merged node available, it creates a new node. */
-					const addNode = (children: Map<string, PatternTreeNode>, key: string, nodeFunc: () => PatternTreeNode) => {
+					const addNode = (group: ChildGroupName, key: string, nodeFunc: () => PatternTreeNode) => {
 						/**the node already present with the correct key */
-						const existingNode = children.get(key);
+						const existingNode = currentSplitNode[group].get(key);
+						const children = currentSplitNode.getEditableGroup(group);
 						if (existingNode == undefined) {
 							//create a new node. we'll only create one new node, since everything that comes after this will connect.
 							if (mergedNode == undefined) {
@@ -249,8 +265,7 @@ export class PatternTree {
 							//use the existing node. when it has different parents than the new ones, a clone will be created
 							let nodeData = dataByMergedNode.get(existingNode);
 							if (!nodeData) {
-								/**we can't pass the function, because it will be called later with a different context */
-								nodeData = { newParentGroups: [], patternKey: key, newNode: nodeFunc() };
+								nodeData = { newParentGroups: [], patternKey: key, createNode: nodeFunc };
 								dataByMergedNode.set(existingNode, nodeData);
 								/**only add to newNodes if the node wasn't added yet */
 								newNodes.push(existingNode);
@@ -275,22 +290,23 @@ export class PatternTree {
 						//like when we first process the second %, then the first one
 						let match;
 						//declare regexp outside scope so it remembers lastindex
-						let argumentRegexp = /(?<!\\)%/g;
+						const argumentRegexp = /(?<!\\)%/g;
 						while ((match = argumentRegexp.exec(data.regexPatternString))) {
-							if (match.index >= i) break;
+							if (match.index >= i) {
+								break;
+							}
 							argumentIndex++;
 
 						}
 						if (argumentIndex < data.expressionArguments.length) {
-							//let node = new TypeNode(data.expressionArguments[argumentIndex]);
 							const typeState = data.expressionArguments[argumentIndex];
 							for (const possibleType of typeState.possibleTypes) {
 								//for debugger
 								if (possibleType.section) {
 
 									//'%*type%' only accepts literals, but literals like 'stone' are defined as expressions, so we need to accept expressions there too
-									addNode(currentSplitNode.instanceTypeChildren, possibleType.skriptPatternString, () => new TypeNode(possibleType.section as SkriptTypeSection));
-									addNode(currentSplitNode.staticTypeChildren, possibleType.skriptPatternString, () => new TypeNode(possibleType.section as SkriptTypeSection));
+									addNode('instanceTypeChildren', possibleType.skriptPatternString, () => new TypeNode(possibleType.section as SkriptTypeSection));
+									addNode('staticTypeChildren', possibleType.skriptPatternString, () => new TypeNode(possibleType.section as SkriptTypeSection));
 								}
 							}
 						}
@@ -302,7 +318,8 @@ export class PatternTree {
 							i++;
 							char = pattern[i];
 						}
-						addNode(currentSplitNode.stringOrderedChildren, char, () => new StringNode(char));
+						const key = char;
+						addNode('stringOrderedChildren', key, () => new StringNode(key));
 					}
 				}
 				//fix up the clutter
@@ -321,12 +338,15 @@ export class PatternTree {
 						//all new parents are in the old parents, because that's how they got these child nodes, from their old parents.
 						if (!newParentGroups.includes(oldParentGroup)) {
 							if (!separatedNode) {
-								separatedNode = mergedNodeData.newNode;
+								separatedNode = mergedNodeData.createNode();
 								//the separated node only belongs to the other patterns, so this pattern shouldn't continue from there
 								//clone the node and keep all children
 								this.separateNode(mergedNode, separatedNode);
-								for (const nodes of this.pendingNodes)
-									if (nodes.includes(mergedNode)) nodes.push(separatedNode);
+								for (const nodes of this.pendingNodes) {
+									if (nodes.includes(mergedNode)) {
+										nodes.push(separatedNode);
+									}
+								}
 							}
 							//replace the shared node with the new node
 							oldParentGroup.set(mergedNodeData.patternKey, separatedNode);
@@ -352,9 +372,9 @@ export class PatternTree {
 		//for debugger
 		if (this.root) {
 			if (PatternTree.isRegexPattern(pattern)) {
-				let node = new RegExpNode(new RegExp(pattern.regexPatternString));
+				const node = new RegExpNode(new RegExp(pattern.regexPatternString));
 				node.patternsEndedHere.push(pattern);
-				this.root.regExpOrderedChildren.set(pattern.regexPatternString, node);
+				this.root.getEditableGroup('regExpOrderedChildren').set(pattern.regexPatternString, node);
 			}
 			else {
 				const regExpHierarchy = createRegExpHierarchy(pattern.regexPatternString);
@@ -376,73 +396,9 @@ export class PatternTree {
 	}
 
 	static createHierarchy(context: SkriptContext): SkriptNestHierarchy {
-		const openBraces = "([<";//< starts a regular expression, we don't have to create a hierarchy in there
-		const closingBraces = ")]>";
-		const hierarchy = new SkriptNestHierarchy(0, '');
-
-		for (let i = 0; i < context.currentString.length; i++) {
-			const char = context.currentString[i];
-			if ((openBraces + closingBraces + '|\\').includes(char)) {
-				let node = hierarchy.getActiveNode();
-				if (closingBraces.includes(char)) {
-					if (node.delimiter != '<' || char == '>') {
-
-						const linkedOpenbrace = openBraces[closingBraces.indexOf(char)];
-						if ((char == ')') && (node.delimiter == '[')) {
-							//just ignore, this is a literal brace
-							continue;
-						}
-
-						node.end = i; //pop
-						if (node.delimiter != linkedOpenbrace) {
-							const oldNode = node;
-							node = hierarchy.getActiveNode();
-							if (oldNode.delimiter == '(') {//this was a literal brace
-								node.children = node.children.splice(0, node.children.length - 1);
-								node.children.push(...oldNode.children);
-							}
-							if (node != hierarchy) {
-								node.end = i; //pop twice (needed for pipes and if a brace was placed incorrectly)
-							}
-						}
-					}
-				}
-				else if (node.delimiter != '<') {
-					if (openBraces.includes(char)) {
-						node.children.push(new SkriptNestHierarchy(i + 1, char));
-					}
-					else if (char == '|') {
-						if (node.delimiter == '|') {
-							node.end = i;//pop
-							node = hierarchy.getActiveNode();
-						}
-						else {
-							const n1 = new SkriptNestHierarchy(node.start, '|');
-
-							//move children to node 1
-							n1.children = node.children;
-							node.children = [];
-							n1.end = i;
-							node.children.push(n1);
-						}
-						const n2 = new SkriptNestHierarchy(i + 1, '|');
-						node.children.push(n2);
-					}
-					else if (char == '\\') {
-						++i;
-					}
-				}
-			}
-		}
-		hierarchy.end = context.currentString.length;
-
-		let lastActiveNode = hierarchy.getActiveNode();
-		if (lastActiveNode.delimiter == '|') {
-			lastActiveNode.end = hierarchy.end;//pop
-			lastActiveNode = hierarchy.getActiveNode();
-		}
-		if (lastActiveNode != hierarchy) {
-			context.addDiagnostic(lastActiveNode.start, hierarchy.end - lastActiveNode.start, "no matching closing character found", DiagnosticSeverity.Error, "IntelliSkript->Nest->No Matching");
+		const { hierarchy, unclosedNode } = findBrackets(context.currentString, false);
+		if (unclosedNode) {
+			context.addDiagnostic(unclosedNode.start, hierarchy.end - unclosedNode.start, "no matching closing character found", DiagnosticSeverity.Error, "IntelliSkript->Nest->No Matching");
 		}
 		return hierarchy;
 	}
@@ -453,16 +409,26 @@ export class PatternTree {
 	 */
 	private static canLendSpaceLeft(currentString: string, groupEnd: number): boolean {
 		let index = groupEnd + ')?'.length;
-		if (currentString[index] == ' ') return true;
+		if (currentString[index] == ' ') {
+			return true;
+		}
 		//skip other optional groups which directly follow this group
 		while (currentString[index] == '(') {
 			let depth = 0;
 			for (; index < currentString.length; index++) {
-				if (currentString[index] == '\\') index++;
-				else if (currentString[index] == '(') depth++;
-				else if (currentString[index] == ')' && --depth == 0) break;
+				if (currentString[index] == '\\') {
+					index++;
+				}
+				else if (currentString[index] == '(') {
+					depth++;
+				}
+				else if (currentString[index] == ')' && --depth == 0) {
+					break;
+				}
 			}
-			if (currentString[index + 1] != '?') return false;
+			if (currentString[index + 1] != '?') {
+				return false;
+			}
 			index += ')?'.length;
 		}
 		return index >= currentString.length || ')|'.includes(currentString[index]);
@@ -475,8 +441,7 @@ export class PatternTree {
 		let lastLendCheck = hierarchy.start - 1;
 		let lastFixIndex = hierarchy.start;
 		let fixedString = '';
-		for (let i = 0; i < hierarchy.children.length; i++) {
-			const node = hierarchy.children[i];
+		for (const node of hierarchy.children) {
 			let fixedNode = false;
 			const canChildLendAtStart = node.delimiter == '|' ? canLendAtStart :
 				node.start - 1 == hierarchy.start ? canLendAtStart : currentString[node.start - 2] == ' ';
@@ -486,7 +451,9 @@ export class PatternTree {
 					const hasSpaceLeft = currentString[spaceCheckPosition] == ' ';
 					let childResult = this.fixRegExpHierarchically(currentString, node, canChildLendAtStart);
 					//a|b -> (a|b), else the space would only belong to the first or the last option
-					if (node.children[0]?.delimiter == '|') childResult = '(' + childResult + ')';
+					if (node.children[0]?.delimiter == '|') {
+						childResult = '(' + childResult + ')';
+					}
 
 					if (hasSpaceLeft && !this.canLendSpaceLeft(currentString, node.end)) {
 						//the space is mandatory, keep the group as is
@@ -502,8 +469,9 @@ export class PatternTree {
 					else {
 						const hasSpaceRight = currentString[node.end + ')?'.length] == ' '; //not correct, it could be that there is another child to the right of here
 						if (hasSpaceRight) {
-							if (lastLendCheck != spaceCheckPosition) canLendSpaceRight = hasSpaceLeft;//update
-							//needsSpaceRight = lastSpaceCheck != spaceCheckPosition ? !hasSpaceLeft : needsSpaceRight;
+							if (lastLendCheck != spaceCheckPosition) {//update
+								canLendSpaceRight = hasSpaceLeft;
+							}
 							if (canLendSpaceRight) {
 								fixedNode = true;
 								fixedString += currentString.substring(lastFixIndex, node.start);
@@ -560,7 +528,9 @@ export class PatternTree {
 				}
 			}
 			context.addToken(TokenTypes.pattern, previousTokenEndPos, undefined, TokenModifiers.definition);
-			if (shouldReturn) return;
+			if (shouldReturn) {
+				return;
+			}
 
 			let fixedString = convertSkriptPatternToRegExp(context.currentString, Hierarchy);
 
@@ -576,20 +546,14 @@ export class PatternTree {
 				fixedString = this.fixRegExpHierarchically(fixedString, regExpHierarchy);
 				regExpHierarchy = createRegExpHierarchy(fixedString);
 
+				//throws an error when the regular expression isn't valid
+				new RegExp(fixedString);
+
 				const data = new PatternData(context.currentString, fixedString, context.getLocation(0, context.currentString.length), type, patternSection, expressionArguments, argumentPositions);
 				return data;
 			}
 			catch (e) {
-				let message;
-				if (e instanceof Error) {
-					message = e.message;
-				}
-				else if (e instanceof SyntaxError) {
-					message = "regex syntax error: " + e.message;
-				}
-				else {
-					message = "unknown regexp hierarchical error";
-				}
+				const message = e instanceof SyntaxError ? "regex syntax error: " + e.message : String(e instanceof Error ? e.message : e);
 				context.addDiagnostic(0, context.currentString.length, message);
 			}
 		}
@@ -610,13 +574,6 @@ export class PatternTree {
 			if (this.root) {
 				this.addToTree(pattern);
 			}
-		}
-		//if (pattern.skriptPatternString[0] == '<' && pattern.skriptPatternString[pattern.skriptPatternString.length - 1] == '>') {
-		//	//most of these patterns aren't actually used in our code
-		//	//if(pattern.regexPatternString.includes('\\d+'))
-		//	this.incompatiblePatterns.push(pattern);
-		//}
-		else {
 		}
 	}
 }

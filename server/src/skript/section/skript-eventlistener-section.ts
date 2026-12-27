@@ -1,6 +1,5 @@
 import { PatternData } from "../../pattern/data/pattern-data";
 import { Scope } from '../../pattern/scope';
-import { currentServer } from '../../server';
 import { SkriptContext } from '../validation/skript-context';
 import { ReflectEventSection } from './reflect/reflect-event-section';
 import { setMissingEventValues } from './missing-event-values';
@@ -22,10 +21,11 @@ export class SkriptEventListenerSection extends SkriptSection {
 		this.eventPattern = eventPattern;
 		this.scope = new Scope(context.currentSkriptFile.scope);
 		const s = this.eventPattern.section as ReflectEventSection;
-		if (s.eventValues)
-			for (let i = 0; i < s.eventValues.length; i++) {
-				this.scope.addPattern(s.eventValues[i]);
+		if (s.eventValues) {
+			for (const eventValue of s.eventValues) {
+				this.scope.addPattern(eventValue);
 			}
+		}
 		if (this.isKnownEvent(s)) {
 			setMissingEventValues(this, victimEvents.includes(s.id) ? ["attacker"] : ["victim", "attacker"], text =>
 				`there is no '${text}' in this event. it can only be used in events like damage and death`);
@@ -36,9 +36,13 @@ export class SkriptEventListenerSection extends SkriptSection {
 	private isKnownEvent(event: ReflectEventSection): boolean {
 		const file = event.parent as SkriptFile;
 		//events which are defined in a script could be anything
-		if (attackerEvents.includes(event.id) || file.parent != currentServer.currentWorkSpace.addonFolder) return false;
+		if (attackerEvents.includes(event.id) || !file.isAddonFile()) {
+			return false;
+		}
 		const fileName = decodeURIComponent(file.uri.path.substring(file.uri.path.lastIndexOf('/') + 1));
-		if (fileName == "1 (preload) - Skript.sk") return true;
+		if (fileName == "1 (preload) - Skript.sk") {
+			return true;
+		}
 		//skript-reflect can listen to every java event
 		return fileName != "skript-reflect.sk" && !possibleVictimEventRegExp.test(event.id);
 	}

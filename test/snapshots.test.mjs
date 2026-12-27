@@ -19,10 +19,12 @@ const getSnapshotName = file => file.replaceAll('/', '__') + '.txt';
 
 function toSnapshot(text, tokens, diagnostics) {
 	const sections = text.split('\n').map((line, index) => ({ line, index, details: [] }));
-	for (const { line, start, length, type, modifiers } of tokens)
-		{sections[line].details.push(`\t${[type, ...modifiers].join('.')}: ${JSON.stringify(sections[line].line.substring(start, start + length))} @${start}`);}
-	for (const { range, severity, code, message } of diagnostics)
-		{sections[range.start.line].details.push(`\t!${severities[severity]} ${range.start.character}-${range.end.character} [${code}] ${message}`);}
+	for (const { line, start, length, type, modifiers } of tokens) {
+		sections[line].details.push(`\t${[type, ...modifiers].join('.')}: ${JSON.stringify(sections[line].line.substring(start, start + length))} @${start}`);
+	}
+	for (const { range, severity, code, message } of diagnostics) {
+		sections[range.start.line].details.push(`\t!${severities[severity]} ${range.start.character}-${range.end.character} [${code}] ${message}`);
+	}
 	return sections.filter(({ details }) => details.length)
 		.map(({ line, index, details }) => [`${index + 1}| ${line.trim()}`, ...details].join('\n')).join('\n') + '\n';
 }
@@ -41,8 +43,12 @@ for (const file of files) {
 		server.close(uri);
 
 		const snapshotPath = path.join(snapshotFolder, getSnapshotName(file));
-		if (shouldUpdate) {fs.writeFileSync(snapshotPath, snapshot);}
-		else {assert.equal(snapshot, fs.readFileSync(snapshotPath, 'utf8').replaceAll('\r\n', '\n'));}
+		if (shouldUpdate) {
+			fs.writeFileSync(snapshotPath, snapshot);
+		}
+		else {
+			assert.equal(snapshot, fs.readFileSync(snapshotPath, 'utf8').replaceAll('\r\n', '\n'));
+		}
 	});
 }
 

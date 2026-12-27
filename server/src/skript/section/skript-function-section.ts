@@ -26,8 +26,7 @@ export class SkriptFunction extends SkriptSection {
 			`there is no '${text}' in a function, because functions don't have an event. add an argument to the function and use that instead, for example {_p}`);
 		this.isLocal = context.currentString.startsWith("local ");
 		const keywordLength = this.isLocal ? "local function ".length : "function ".length;
-		const regex = /^(?:local )?function ([a-zA-Z0-9_]{1,})\((.*)\)(?:(?: *:: *| {1,}returns {1,})(.*?))?$/; // /function ([a-zA-Z0-9]{1,})\(.*)\) :: (.*)/;
-		//(,|and|)){1,}\)
+		const regex = /^(?:local )?function ([a-zA-Z0-9_]{1,})\((.*)\)(?:(?: *:: *| {1,}returns {1,})(.*?))?$/;
 		const result = regex.exec(context.currentString);
 		if (result == null) {
 			context.addDiagnostic(0, context.currentString.length, "cannot recognize function", DiagnosticSeverity.Error, "IntelliSkript->Function->Unrecognized");
@@ -56,10 +55,12 @@ export class SkriptFunction extends SkriptSection {
 							/**where the arguments are located */
 							const loc = specializedContext.getLocation(currentArgumentString.index, variableDefinitionParts[0].trim().length);
 							const initialType = this.parseTypes(specializedContext, typeStartPosition, variableDefinitionParts[1].trim().length);
-							if (argumentTypes.length) regexPattern += ','
+							if (argumentTypes.length) {
+								regexPattern += ',';
+							}
 							argumentTypes.push(initialType);
 							argumentPositions.push(loc);
-							regexPattern += '%'
+							regexPattern += '%';
 							this.definedVariables.push(new SkriptVariable(loc, variableName, true));
 							specializedContext.addToken(TokenTypes.parameter, currentArgumentString.index, variableDefinitionParts[0].trim().length);
 						}
@@ -69,14 +70,16 @@ export class SkriptFunction extends SkriptSection {
 					}
 				}
 			}
-			let returnTypes: TypeData[] = [];
+			const returnTypes: TypeData[] = [];
 			if (result[3]) {
 				const returnTypeIndex = context.currentString.length - result[3].length;
 				const returnType = this.parseType(context, returnTypeIndex);
-				if (returnType) returnTypes.push(returnType);
+				if (returnType) {
+					returnTypes.push(returnType);
+				}
 			}
 			regexPattern += '\\)';
-			this.parent?.scope?.functions.set(this.name, this);
+			context.whenAccepted(() => parent.scope?.functions.set(this.name, this));
 			this.pattern = new PatternData(regexPattern, regexPattern, context.getLocation(), returnTypes.length ? PatternType.expression : PatternType.effect, undefined, argumentTypes, argumentPositions, new SkriptTypeState(...returnTypes));
 		}
 	}

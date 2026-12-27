@@ -1,5 +1,6 @@
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { URI } from 'vscode-uri';
+import { isRelativeURI } from '../../file-system/file-functions';
 import { Scope } from '../../pattern/scope';
 import Mutex from '../../thread';
 import { FunctionDefinition, SkriptFile } from '../section/skript-file';
@@ -15,9 +16,6 @@ export class SkriptWorkSpace extends SkriptFolderContainer {
 	//a workspace doesn't have a parent.
 	override parent: undefined;
 	addonFolder: SkriptFolder;
-	//readAddonFiles() {
-	//	this.addFolder(this.addonFolder);
-	//}
 
 	//the constructor will be used before the debugger is launched. caution!
 	constructor() {
@@ -42,14 +40,18 @@ export class SkriptWorkSpace extends SkriptFolderContainer {
 	 */
 	getFunctionDefinitions(name: string, usedIn: SkriptFile): FunctionDefinition[] {
 		const ownDefinitions = usedIn.getFunctionDefinitions(name, true);
-		if (ownDefinitions.length) return ownDefinitions;
+		if (ownDefinitions.length) {
+			return ownDefinitions;
+		}
 
 		const ownFolder = this.getSubFolderByUri(usedIn.uri);
 		const otherFolders = this.children.filter(folder => folder != ownFolder && folder != this.addonFolder);
 		const otherFiles = [...otherFolders.flatMap(folder => folder.getAllFiles()), ...this.looseFiles];
 		for (const files of [ownFolder?.getAllFiles() ?? [], otherFiles]) {
 			const definitions = files.flatMap(file => file.getFunctionDefinitions(name, false));
-			if (definitions.length) return definitions;
+			if (definitions.length) {
+				return definitions;
+			}
 		}
 		return [];
 	}
@@ -70,8 +72,8 @@ export class SkriptWorkSpace extends SkriptFolderContainer {
 			//invalidate all parent subfolders which come after the parent folder of this file
 			//'aunts and uncles'
 			let currentParent: SkriptFolderContainer = file.parent;
-			let folderFound = false;
 			while (currentParent instanceof SkriptFolder) {
+				let folderFound = false;
 				if (currentParent != file.parent) {
 					for (const parentFile of currentParent.files) {
 						parentFile.invalidate();
@@ -92,53 +94,87 @@ export class SkriptWorkSpace extends SkriptFolderContainer {
 
 			if (file.parent == this.addonFolder) {
 				//this is the addon folder, all files in the workspace depend on this
-				for (const folder of this.children)
+				for (const folder of this.children) {
 					folder.invalidate();
-				for (const looseFile of this.looseFiles)
+				}
+				for (const looseFile of this.looseFiles) {
 					looseFile.invalidate();
+				}
 
 			}
 		}
-		else
+		else {
 			file.invalidate();
+		}
 	}
 
-	async validateTextDocument(document: TextDocument, couldBeChanged: boolean = true) {
-		const uri: URI = URI.parse(document.uri);
-		let file = this.getSkriptFileByUri(uri);
-		if (!file) {
-			const folder = this.getSubFolderByUri(uri);
-			file = new SkriptFile(folder ?? this, document);
-			if (folder) {
-				folder.createFoldersForUri(uri).addFile(file);
+	/**
+	 * adds a file, or updates the text when it exists already
+	 * @returns wether something changed
+	 */
+	updateFile(document: TextDocument): boolean {
+		const uri = URI.parse(document.uri);
+		const existingFile = this.getSkriptFileByUri(uri);
+		if (existingFile) {
+			const isChanged = existingFile.updateContent(document);
+			if (isChanged) {
+				this.invalidateDependents(existingFile);
 			}
-			else {
-				this.looseFiles.push(file);
-			}
+			return isChanged;
 		}
-		else if (couldBeChanged && file.updateContent(document)) {
+		const folder = this.getSubFolderByUri(uri)?.createFoldersForUri(uri);
+		const file = new SkriptFile(folder ?? this, document);
+		if (folder) {
+			folder.addFile(file);
+			//the files after this file can use its patterns
 			this.invalidateDependents(file);
 		}
+		else {
+			this.looseFiles.push(file);
+		}
+		return true;
+	}
 
+	/**
+	 * removes a file, or all files in a folder
+	 * @param canRemove when passed, only the files which pass this test are removed
+	 * @returns the removed files
+	 */
+	removeFiles(uri: URI, canRemove: (file: SkriptFile) => boolean = () => true): SkriptFile[] {
+		const allFiles = [...this.children.filter(folder => folder != this.addonFolder).flatMap(folder => folder.getAllFiles()), ...this.looseFiles];
+		const filesToRemove = allFiles.filter(file => isRelativeURI(uri, file.uri) && canRemove(file));
+		for (const file of filesToRemove) {
+			this.invalidateDependents(file);
+			const siblings = file.parent instanceof SkriptFolder ? file.parent.files : this.looseFiles;
+			siblings.splice(siblings.indexOf(file), 1);
+		}
+		return filesToRemove;
+	}
 
-		if (!file.validated) {
-			//revalidate all possibly invalidated dependencies
+	validateTextDocument(document: TextDocument, couldBeChanged = true): void {
+		const uri: URI = URI.parse(document.uri);
+		if (couldBeChanged || !this.getSkriptFileByUri(uri)) {
+			this.updateFile(document);
+		}
+		const file = this.getSkriptFileByUri(uri);
+		if (!file || file.validated) {
+			return;
+		}
 
-			//the workspace folder which is associated with this file
-			const mainSubFolder = this.getSubFolderByUri(uri);
+		//the workspace folder which is associated with this file
+		const mainSubFolder = this.getSubFolderByUri(uri);
 
-			if (mainSubFolder != this.addonFolder) {
-				//first of all, validate the entire addon folder
-				await this.addonFolder.validateRecursively();
-			}
+		//every file can use the patterns of the addons
+		if (mainSubFolder != this.addonFolder) {
+			this.addonFolder.validateRecursively();
+		}
 
-			//when not, this file is a loose file
-			if (mainSubFolder) {
-				await mainSubFolder.validateRecursively(file);
-			}
-			else {
-				await file.validate();
-			}
+		if (mainSubFolder) {
+			mainSubFolder.validateRecursively(file);
+		}
+		//this is a loose file
+		else {
+			file.validate();
 		}
 	}
 	override getScope(): Scope | undefined {
@@ -149,13 +185,5 @@ export class SkriptWorkSpace extends SkriptFolderContainer {
 		//it isn't that bad, because all files in the addon folder should be able to find their patterns
 		return this.addonFolder?.scope;
 	}
-
-	//override getVariableByName(name: string): SkriptVariable | undefined {
-	//	for (const file of this.files) {
-	//		const result = file.getVariableByName(name);
-	//		if (result != undefined) return result;
-	//	}
-	//	return undefined;
-	//}
 
 }

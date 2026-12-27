@@ -22,7 +22,7 @@ export class Parser {
 			const completePath = path.join(this.idDirectory, file);
 			const content = fs.readFileSync(completePath, "utf8");
 			const parseResult: ParseFile = this.ParseFile({ fileName: file, content: content });
-			const escapedString = parseResult.content.replace(/[\`\\]/g, function (a) {
+			const escapedString = parseResult.content.replace(/[`\\]/g, function (a) {
 				return "\\" + a;
 			});
 			addonFilesString += `[\`${parseResult.fileName}\`, \`${escapedString}\`],`;

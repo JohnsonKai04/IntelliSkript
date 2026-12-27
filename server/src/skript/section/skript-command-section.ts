@@ -19,27 +19,27 @@ export class SkriptCommandSection extends SkriptSection {
 		//get the "player" type, not the entity literal
 		const playerType = super.getTypeData("player");
 		const commandSenderData = this.getScope()?.getPatternMatch(new SkriptPatternCall("command sender", [PatternType.expression]))?.fullMatch.matchedPattern;
-		if (playerType && commandSenderData)
+		if (playerType && commandSenderData) {
 			this.scope.addPattern(new PatternData("[the] player", "(the )?player", commandSenderData.definitionLocation, PatternType.expression, undefined, [], [], new SkriptTypeState(playerType)));
+		}
 
 		//valid commands:
 		// /?
 		// //worldeditsizer [<integer>] [<integer>]
-		const validCommandRegex = /^command \/*([^\s]+)( ((?! ).){1,})*$/; // /function ([a-zA-Z0-9]{1,})\(.*)\) :: (.*)/;
+		const validCommandRegex = /^command \/*([^\s]+)( ((?! ).){1,})*$/;
 		const result = validCommandRegex.exec(context.currentString);
 		//extract arguments and their types from the current string
 
-		const typeRegex = /\<(.+?)\>/g;
+		const typeRegex = /<(.+?)>/g;
 		let previousIndex = "command ".length;
-		let m;
 		let argumentIndex = 1;
-		while (m = typeRegex.exec(context.currentString)) {
-			let typeStart = m.index + 1;
-			let typeEnd = typeStart + m[1].length;
+		for (const m of context.currentString.matchAll(typeRegex)) {
+			const typeStart = m.index + 1;
+			const typeEnd = typeStart + m[1].length;
 			context.addToken(TokenTypes.pattern, previousIndex, typeStart - previousIndex);
 			//parse types
 			const parsedTypes = this.parseTypes(context, typeStart, m[1].length);
-			this.scope.addPattern(new PatternData("arg[ument]( |-)" + argumentIndex, "arg(ument)?( |-)" + argumentIndex, context.getLocation(typeStart, m[1].length), PatternType.expression, undefined, [], [], parsedTypes))
+			this.scope.addPattern(new PatternData("arg[ument]( |-)" + argumentIndex, "arg(ument)?( |-)" + argumentIndex, context.getLocation(typeStart, m[1].length), PatternType.expression, undefined, [], [], parsedTypes));
 			previousIndex = typeEnd;
 			argumentIndex++;
 		}
@@ -53,29 +53,32 @@ export class SkriptCommandSection extends SkriptSection {
 		}
 	}
 	createSection(context: SkriptContext): SkriptSection | undefined {
-		const regex = new RegExp(`^${sectionRegExp.source}$`);// /^(aliases|executable by|prefix|usage|description|permission|cooldown|cooldown (message|bypass|storage)|trigger)$/; // /function ([a-zA-Z0-9]{1,})\(.*)\) :: (.*)/;
+		const regex = new RegExp(`^${sectionRegExp.source}$`);
 		const result = regex.exec(context.currentString);
 
 		if (result == null) {
-			if (context.currentString == "trigger")
+			if (context.currentString == "trigger") {
 				context.addToken(TokenTypes.keyword, 0, context.currentString.length);
+			}
 			else {
 				context.addDiagnostic(0, context.currentString.length, "cannot recognize this section. make sure to put your code for the command in triggers");
 				return undefined;
 			}
 		}
-		else
+		else {
 			context.addDiagnostic(0, context.currentString.length, "the " + context.currentString + " section has to be in one line. for example " + context.currentString + ": blahblahblah");
+		}
 
 		return new SkriptSection(this, context);
 	}
 	processLine(context: SkriptContext): void {
-		const regex = new RegExp(`^${sectionRegExp.source}`);// /^(aliases|executable by|prefix|usage|description|permission( message|)|cooldown|cooldown (message|bypass|storage)): (.*)/; // /function ([a-zA-Z0-9]{1,})\(.*)\) :: (.*)/;
+		const regex = new RegExp(`^${sectionRegExp.source}`);
 		const result = regex.exec(context.currentString);
 		if (result == null) {
 			context.addDiagnostic(0, context.currentString.length, "make sure to put your code for the command in triggers");
 		}
-		else
-			context.addToken(TokenTypes.keyword, 0, result[0].length)
+		else {
+			context.addToken(TokenTypes.keyword, 0, result[0].length);
+		}
 	}
 }

@@ -1,8 +1,6 @@
 import { Diagnostic } from 'vscode-languageserver/browser';
 import { SkriptNestHierarchy } from '../../nesting/skript-nest-hierarchy';
-import { PatternData } from '../../pattern/data/pattern-data';
 import { FrequencyMatrix } from '../../pattern/frequency-matrix';
-import { Scope } from '../../pattern/scope';
 import { SkriptPatternCall } from '../../pattern/skript-pattern';
 import { SkriptSection } from '../section/skript-section/skript-section';
 import { semanticTokenContainer, SemanticTokenLine } from '../section/unordered-semantic-tokens-builder';
@@ -16,13 +14,14 @@ export class ParseResult {
 
 	diagnostics: Diagnostic[] = [];
 	tokens: semanticTokenContainer;
-	/**these sections are parsed. we use this for tab completions*/
-	patternSections?: SkriptNestHierarchy;
 	newSection?: SkriptSection;
 	/**patterns parsed per hierarchy member */
 	patternsParsed: [SkriptPatternCall, SkriptNestHierarchy][] = [];
-	/**new patterns to add to which scope*/
-	newPatterns: [Scope, PatternData][] = [];
+	/**
+	 * everything that has to change outside of this result, like adding a variable to a section.
+	 * a line can be parsed in multiple ways, so these only get executed for the result which is used.
+	 */
+	acceptActions: (() => void)[] = [];
 	constructor(tokens: semanticTokenContainer = new SemanticTokenLine()) {
 		this.tokens = tokens;
 	}
