@@ -1,0 +1,2388 @@
+2| on inventory click:
+	event: "on inventory click" @0
+3| if event-inventory is metadata tag "World" of player:
+	keyword: "if " @1
+	expression: "event-inventory" @4
+	condition: "is" @20
+	expression: "metadata tag " @23
+	string: "\"World\"" @36
+	expression: " of" @43
+	type: "player" @47
+4| cancel event
+	effect: "cancel event" @2
+5| close player's inventory
+	effect: "close" @2
+	type: "player" @8
+	effect: "'s inventory" @14
+6| play sound "ui.button.click" to player
+	effect: "play sound " @2
+	string: "\"ui.button.click\"" @13
+	effect: " to" @30
+	type: "player" @34
+7| if clicked slot is 10:
+	keyword: "if " @1
+	expression: "clicked slot" @4
+	condition: "is" @17
+	expression: "10" @20
+8| teleportCountdown(player, "world")
+	expression: "player" @20
+	string: "\"world\"" @28
+	!hint 2-19 [IntelliSkript->Function->Not Found] can't find a function named 'teleportCountdown'
+9| else if clicked slot is 13:
+	keyword: "else if " @1
+	expression: "clicked slot" @9
+	condition: "is" @22
+	expression: "13" @25
+10| teleportCountdown(player, "world_nether")
+	expression: "player" @20
+	string: "\"world_nether\"" @28
+	!hint 2-19 [IntelliSkript->Function->Not Found] can't find a function named 'teleportCountdown'
+11| else if clicked slot is 16:
+	keyword: "else if " @1
+	expression: "clicked slot" @9
+	condition: "is" @22
+	expression: "16" @25
+12| teleportCountdown(player, "world_the_end")
+	expression: "player" @20
+	string: "\"world_the_end\"" @28
+	!hint 2-19 [IntelliSkript->Function->Not Found] can't find a function named 'teleportCountdown'
+13| function teleportCountdown (p: player, worldName: text): set {_seconds} to {@teleportcooldown}
+	variable: "_seconds" @64
+	variable: "@teleportcooldown" @78
+	!hint 2-96 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+14| loop {_seconds} times:
+	keyword: "loop " @1
+	variable: "_seconds" @7
+	expression: "times" @17
+15| set {_count} to {@teleportcooldown} - loop-number + 1 send "{@prefix} Teleporting in %{_count}%" to {_p}
+	variable: "_count" @7
+	variable: "@teleportcooldown" @19
+	string: "\"{@prefix} Teleporting in %" @61
+	variable: "_count" @89
+	string: "%\"" @96
+	variable: "_p" @103
+	!hint 2-106 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+16| play sound "entity.player.levelup" with pitch 2 to {_p} wait 1 second
+	string: "\"entity.player.levelup\"" @13
+	variable: "_p" @54
+	!hint 2-71 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+17| execute console command "/betterrtp player %{_p}% %{_worldName}%"
+	effect: "execute" @2
+	expression: "console" @10
+	effect: "command " @18
+	string: "\"/betterrtp player %" @26
+	variable: "_p" @47
+	string: "% %" @50
+	variable: "_worldName" @54
+	string: "%\"" @65
+19| function shop(p: player, u: text="main", a: integer=1):
+	keyword: "function" @0
+	function.definition: "shop" @9
+	parameter: "p" @14
+	type: "player" @17
+	parameter: "u" @25
+	type.deprecated: "text=\"main\"" @28
+	parameter: "a" @41
+	type.deprecated: "integer=1" @44
+20| if {_u} = "main":
+	keyword: "if " @1
+	variable: "_u" @5
+	condition: " = " @8
+	string: "\"main\"" @11
+21| create gui with virtual chest inventory with size 1 named "Shop":
+	string: "\"Shop\"" @60
+	!hint 2-66 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 2-66 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+22| loop 9 times:
+	keyword: "loop " @3
+	expression: "9" @8
+	expression: "times" @10
+23| format gui slot (loop-value)-1 with gray glass pane named "&r"
+	expression: "loop-value" @21
+	string: "\"" @62
+	string: "&r\"" @63
+	!hint 4-66 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+24| format gui slot 2 with coal ore named "&7Generators" with lore "&8Shop Category":
+	string: "\"" @41
+	string.bukkit_7: "&7Generators\"" @42
+	string: "\"" @66
+	string.bukkit_8: "&8Shop Category\"" @67
+	!hint 3-83 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-83 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+25| shop({_p}, "gens")
+	function: "shop" @4
+	variable: "_p" @10
+	string: "\"gens\"" @15
+26| format gui slot 3 with iron sword named "&7Tools & Weaponry" with lore "&8Shop Category" with all flags hidden:
+	string: "\"" @43
+	string.bukkit_7: "&7Tools & Weaponry\"" @44
+	string: "\"" @74
+	string.bukkit_8: "&8Shop Category\"" @75
+	!hint 3-113 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-113 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+27| shop({_p}, "pvp")
+	function: "shop" @4
+	variable: "_p" @10
+	string: "\"pvp\"" @15
+28| format gui slot 4 with cobblestone named "&7Blocks" with lore "&8Shop Category":
+	string: "\"" @44
+	string.bukkit_7: "&7Blocks\"" @45
+	string: "\"" @65
+	string.bukkit_8: "&8Shop Category\"" @66
+	!hint 3-82 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-82 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+29| shop({_p}, "blocks")
+	function: "shop" @4
+	variable: "_p" @10
+	string: "\"blocks\"" @15
+30| format gui slot 5 with tnt named "&7Raiding & Defence" with lore "&8Shop Category":
+	string: "\"" @36
+	string.bukkit_7: "&7Raiding & Defence\"" @37
+	string: "\"" @68
+	string.bukkit_8: "&8Shop Category\"" @69
+	!hint 3-85 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-85 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+31| shop({_p}, "raid")
+	function: "shop" @4
+	variable: "_p" @10
+	string: "\"raid\"" @15
+32| format gui slot 6 with blaze rod named "&7Gem Shop" with lore "&8Shop Category":
+	string: "\"" @42
+	string.bukkit_7: "&7Gem Shop\"" @43
+	string: "\"" @65
+	string.bukkit_8: "&8Shop Category\"" @66
+	!hint 3-82 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-82 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+33| shop({_p}, "Gem")
+	function: "shop" @4
+	variable: "_p" @10
+	string: "\"Gem\"" @15
+34| if {_u} = "gens":
+	keyword: "if " @1
+	variable: "_u" @5
+	condition: " = " @8
+	string: "\"gens\"" @11
+35| create gui with virtual chest inventory with size 2 named "Generators":
+	string: "\"Generators\"" @60
+	!hint 2-72 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 2-72 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+36| loop 9 times:
+	keyword: "loop " @3
+	expression: "9" @8
+	expression: "times" @10
+37| format gui slot {_n} ? 0 with stone button named "&r"
+	variable: "_n" @21
+	string: "\"" @53
+	string: "&r\"" @54
+	!hint 4-57 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+38| add 1 to {_n}
+	effect: "add" @4
+	expression: "1" @8
+	effect: "to " @10
+	variable: "_n" @14
+39| loop 9 times:
+	keyword: "loop " @3
+	expression: "9" @8
+	expression: "times" @10
+40| format gui slot {_n} ? 0 with gray glass pane named "&r"
+	variable: "_n" @21
+	string: "\"" @56
+	string: "&r\"" @57
+	!hint 4-60 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+41| add 1 to {_n}
+	effect: "add" @4
+	expression: "1" @8
+	effect: "to " @10
+	variable: "_n" @14
+42| format gui slot 9 with barrier named "&cBack" with lore "&8Back to Shop":
+	string: "\"" @40
+	string.bukkit_c: "&cBack\"" @41
+	string: "\"" @59
+	string.bukkit_8: "&8Back to Shop\"" @60
+	!hint 3-75 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-75 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+43| shop(player)
+	function: "shop" @4
+	expression: "player" @9
+44| format gui slot 0 with white glass named "&fWhite Generator &8[&7T1&8]" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>100":
+	string: "\"" @44
+	string.bukkit_f: "&fWhite Generator " @45
+	string.bukkit_8: "&8[" @63
+	string.bukkit_7: "&7T1" @66
+	string.bukkit_8: "&8]\"" @70
+	string: "\"" @85
+	string.bukkit_8: "&8Shop Item\"" @86
+	string: "\"\"" @100
+	string: "\"" @104
+	string.bukkit_7: "&7| " @105
+	string.bukkit_f: "&fCost" @109
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>100\"" @115
+	!warning 120-122 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 131-133 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-144 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-144 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+45| purchase({gen1}, player, 100)
+	function: "purchase" @4
+	variable: "gen1" @14
+	expression: "player" @21
+	expression: "100" @29
+46| if {_u} = "pvp":
+	keyword: "if " @1
+	variable: "_u" @5
+	condition: " = " @8
+	string: "\"pvp\"" @11
+47| create gui with virtual chest inventory with size 5 named "Tools & Weaponry":
+	string: "\"Tools & Weaponry\"" @60
+	!hint 2-78 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 2-78 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+48| loop 36 times:
+	keyword: "loop " @3
+	expression: "36" @8
+	expression: "times" @11
+49| format gui slot {_n} ? 0 with stone button named "&r"
+	variable: "_n" @21
+	string: "\"" @53
+	string: "&r\"" @54
+	!hint 4-57 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+50| add 1 to {_n}
+	effect: "add" @4
+	expression: "1" @8
+	effect: "to " @10
+	variable: "_n" @14
+51| loop 9 times:
+	keyword: "loop " @3
+	expression: "9" @8
+	expression: "times" @10
+52| format gui slot {_n} ? 0 with gray glass pane named "&r"
+	variable: "_n" @21
+	string: "\"" @56
+	string: "&r\"" @57
+	!hint 4-60 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+53| add 1 to {_n}
+	effect: "add" @4
+	expression: "1" @8
+	effect: "to " @10
+	variable: "_n" @14
+54| format gui slot 36 with barrier named "&cBack" with lore "&8Back to Shop":
+	string: "\"" @41
+	string.bukkit_c: "&cBack\"" @42
+	string: "\"" @60
+	string.bukkit_8: "&8Back to Shop\"" @61
+	!hint 3-76 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-76 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+55| shop(player)
+	function: "shop" @4
+	expression: "player" @9
+56| format gui slot 0 with stone sword named "&7Stone Sword" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>500" with all flags hidden:
+	string: "\"" @44
+	string.bukkit_7: "&7Stone Sword\"" @45
+	string: "\"" @70
+	string.bukkit_8: "&8Shop Item\"" @71
+	string: "\"\"" @85
+	string: "\"" @89
+	string.bukkit_7: "&7| " @90
+	string.bukkit_f: "&fCost" @94
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>500\"" @100
+	!warning 105-107 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 116-118 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-151 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-151 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+57| purchase(stone sword named "&7Stone Sword", player, 500)
+	function: "purchase" @4
+	expression: "stone sword" @13
+	expression: "named " @25
+	string: "\"" @31
+	string.bukkit_7: "&7Stone Sword\"" @32
+	expression: "player" @48
+	expression: "500" @56
+58| format gui slot 1 with iron sword named "&fIron Sword" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>5k" with all flags hidden:
+	string: "\"" @43
+	string.bukkit_f: "&fIron Sword\"" @44
+	string: "\"" @68
+	string.bukkit_8: "&8Shop Item\"" @69
+	string: "\"\"" @83
+	string: "\"" @87
+	string.bukkit_7: "&7| " @88
+	string.bukkit_f: "&fCost" @92
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>5k\"" @98
+	!warning 103-105 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 114-116 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-148 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-148 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+59| purchase(iron sword named "&fIron Sword", player, 5000)
+	function: "purchase" @4
+	expression: "iron sword" @13
+	expression: "named " @24
+	string: "\"" @30
+	string.bukkit_f: "&fIron Sword\"" @31
+	expression: "player" @46
+	expression: "5000" @54
+60| format gui slot 2 with diamond sword named "<##59F8FF>Diamond Sword" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>10k" with all flags hidden:
+	string: "\"<##59F8FF>Diamond Sword\"" @46
+	string: "\"" @82
+	string.bukkit_8: "&8Shop Item\"" @83
+	string: "\"\"" @97
+	string: "\"" @101
+	string.bukkit_7: "&7| " @102
+	string.bukkit_f: "&fCost" @106
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>10k\"" @112
+	!warning 48-50 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 117-119 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 128-130 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-163 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-163 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+61| purchase(diamond sword named "<##59F8FF>Diamond Sword", player, 10000)
+	function: "purchase" @4
+	expression: "diamond sword" @13
+	expression: "named " @27
+	string: "\"<##59F8FF>Diamond Sword\"" @33
+	expression: "player" @60
+	expression: "10000" @68
+	!warning 35-37 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+62| format gui slot 3 with diamond sword of sharpness 1 named "<##59F8FF>Diamond Sword" with lore "&8Shop Item", "", "&b| &bEnchantments&8:", "&b| &fSharpness I", "", "&7| &fCost&8: <##17c628>$<##00ff1a>250k" with all flags hidden:
+	string: "\"<##59F8FF>Diamond Sword\"" @61
+	string: "\"" @97
+	string.bukkit_8: "&8Shop Item\"" @98
+	string: "\"\"" @112
+	string: "\"" @116
+	string.bukkit_b: "&b| " @117
+	string.bukkit_b: "&bEnchantments" @121
+	string.bukkit_8: "&8:\"" @135
+	string: "\"" @141
+	string.bukkit_b: "&b| " @142
+	string.bukkit_f: "&fSharpness I\"" @146
+	string: "\"\"" @162
+	string: "\"" @166
+	string.bukkit_7: "&7| " @167
+	string.bukkit_f: "&fCost" @171
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>250k\"" @177
+	!warning 63-65 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 182-184 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 193-195 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-229 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-229 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+63| purchase(diamond sword of sharpness 1 named "<##59F8FF>Diamond Sword", player, 250000)
+	function: "purchase" @4
+	string: "\"<##59F8FF>Diamond Sword\"" @48
+	expression: "player" @75
+	expression: "250000" @83
+	!warning 50-52 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+65| format gui slot 9 with chainmail helmet named "&7Chainmail Armor Set" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>1k" with all flags hidden:
+	string: "\"" @49
+	string.bukkit_7: "&7Chainmail Armor Set\"" @50
+	string: "\"" @83
+	string.bukkit_8: "&8Shop Item\"" @84
+	string: "\"\"" @98
+	string: "\"" @102
+	string.bukkit_7: "&7| " @103
+	string.bukkit_f: "&fCost" @107
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>1k\"" @113
+	!warning 118-120 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 129-131 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-163 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-163 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+66| if {bal::%{_p}%} >= 1000:
+	keyword: "if " @4
+	variable: "bal::%" @8
+	variable: "_p" @15
+	variable: "%" @18
+	condition: " >=" @20
+	expression: "1000" @24
+67| give {_p} chainmail helmet named "&7Chainmail Helmet"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "chainmail helmet" @15
+	expression: "named " @32
+	string: "\"" @38
+	string.bukkit_7: "&7Chainmail Helmet\"" @39
+68| give {_p} chainmail chestplate named "&7Chainmail Chestplate"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "chainmail chestplate" @15
+	expression: "named " @36
+	string: "\"" @42
+	string.bukkit_7: "&7Chainmail Chestplate\"" @43
+69| give {_p} chainmail leggings named "&7Chainmail Leggings"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "chainmail leggings" @15
+	expression: "named " @34
+	string: "\"" @40
+	string.bukkit_7: "&7Chainmail Leggings\"" @41
+70| give {_p} chainmail boots named "&7Chainmail Boots"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "chainmail boots" @15
+	expression: "named " @31
+	string: "\"" @37
+	string.bukkit_7: "&7Chainmail Boots\"" @38
+71| send "&a&lSHOP&8: &7Purchased &f1x &7Chainmail Armor Set&7!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_a: "&a" @11
+	string.bukkit_a.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7Purchased " @23
+	string.bukkit_f: "&f1x " @35
+	string.bukkit_7: "&7Chainmail Armor Set" @40
+	string.bukkit_7: "&7!\"" @61
+	effect: " to " @65
+	variable: "_p" @70
+72| remove 1000 from {bal::%{_p}%}
+	effect: "remove" @5
+	expression: "1000" @12
+	effect: "from " @17
+	variable: "bal::%" @23
+	variable: "_p" @30
+	variable: "%" @33
+73| else:
+	keyword: "else" @4
+74| send "&c&lSHOP&8: &7You need &c$%formatNum(1000)%&7 to buy this!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_c: "&c" @11
+	string.bukkit_c.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7You need " @23
+	string.bukkit_c: "&c$%" @34
+	expression: "1000" @48
+	string.bukkit_c: "%" @53
+	string.bukkit_7: "&7 to buy this!\"" @54
+	effect: " to " @70
+	variable: "_p" @75
+	!hint 38-47 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+75| format gui slot 10 with iron helmet named "&fIron Armor Set" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>30k" with all flags hidden:
+	string: "\"" @45
+	string.bukkit_f: "&fIron Armor Set\"" @46
+	string: "\"" @74
+	string.bukkit_8: "&8Shop Item\"" @75
+	string: "\"\"" @89
+	string: "\"" @93
+	string.bukkit_7: "&7| " @94
+	string.bukkit_f: "&fCost" @98
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>30k\"" @104
+	!warning 109-111 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 120-122 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-155 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-155 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+76| if {bal::%{_p}%} >= 30000:
+	keyword: "if " @4
+	variable: "bal::%" @8
+	variable: "_p" @15
+	variable: "%" @18
+	condition: " >=" @20
+	expression: "30000" @24
+77| give {_p} iron helmet named "&fIron Helmet"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "iron helmet" @15
+	expression: "named " @27
+	string: "\"" @33
+	string.bukkit_f: "&fIron Helmet\"" @34
+78| give {_p} iron chestplate named "&fIron Chestplate"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "iron chestplate" @15
+	expression: "named " @31
+	string: "\"" @37
+	string.bukkit_f: "&fIron Chestplate\"" @38
+79| give {_p} iron leggings named "&fIron Leggings"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "iron leggings" @15
+	expression: "named " @29
+	string: "\"" @35
+	string.bukkit_f: "&fIron Leggings\"" @36
+80| give {_p} iron boots named "&fIron Boots"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "iron boots" @15
+	expression: "named " @26
+	string: "\"" @32
+	string.bukkit_f: "&fIron Boots\"" @33
+81| send "&a&lSHOP&8: &7Purchased &f1x &fIron Armor Set&7!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_a: "&a" @11
+	string.bukkit_a.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7Purchased " @23
+	string.bukkit_f: "&f1x " @35
+	string.bukkit_f: "&fIron Armor Set" @40
+	string.bukkit_7: "&7!\"" @56
+	effect: " to " @60
+	variable: "_p" @65
+82| remove 30000 from {bal::%{_p}%}
+	effect: "remove" @5
+	expression: "30000" @12
+	effect: "from " @18
+	variable: "bal::%" @24
+	variable: "_p" @31
+	variable: "%" @34
+83| else:
+	keyword: "else" @4
+84| send "&c&lSHOP&8: &7You need &c$%formatNum(30000)%&7 to buy this!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_c: "&c" @11
+	string.bukkit_c.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7You need " @23
+	string.bukkit_c: "&c$%" @34
+	expression: "30000" @48
+	string.bukkit_c: "%" @54
+	string.bukkit_7: "&7 to buy this!\"" @55
+	effect: " to " @71
+	variable: "_p" @76
+	!hint 38-47 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+85| format gui slot 11 with diamond helmet named "<##59F8FF>Diamond Armor Set" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>75k" with all flags hidden:
+	string: "\"<##59F8FF>Diamond Armor Set\"" @48
+	string: "\"" @88
+	string.bukkit_8: "&8Shop Item\"" @89
+	string: "\"\"" @103
+	string: "\"" @107
+	string.bukkit_7: "&7| " @108
+	string.bukkit_f: "&fCost" @112
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>75k\"" @118
+	!warning 50-52 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 123-125 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 134-136 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-169 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-169 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+86| if {bal::%{_p}%} >= 75000:
+	keyword: "if " @4
+	variable: "bal::%" @8
+	variable: "_p" @15
+	variable: "%" @18
+	condition: " >=" @20
+	expression: "75000" @24
+87| give {_p} diamond helmet named "<##59F8FF>Diamond Helmet"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "diamond helmet" @15
+	expression: "named " @30
+	string: "\"<##59F8FF>Diamond Helmet\"" @36
+	!warning 38-40 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+88| give {_p} diamond chestplate named "<##59F8FF>Diamond Chestplate"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "diamond chestplate" @15
+	expression: "named " @34
+	string: "\"<##59F8FF>Diamond Chestplate\"" @40
+	!warning 42-44 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+89| give {_p} diamond leggings named "<##59F8FF>Diamond Leggings"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "diamond leggings" @15
+	expression: "named " @32
+	string: "\"<##59F8FF>Diamond Leggings\"" @38
+	!warning 40-42 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+90| give {_p} diamond boots named "<##59F8FF>Diamond Boots"
+	effect: "give " @5
+	variable: "_p" @11
+	expression: "diamond boots" @15
+	expression: "named " @29
+	string: "\"<##59F8FF>Diamond Boots\"" @35
+	!warning 37-39 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+91| send "&a&lSHOP&8: &7Purchased &f1x <##59F8FF>Diamond Armor Set&7!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_a: "&a" @11
+	string.bukkit_a.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7Purchased " @23
+	string.bukkit_f: "&f1x <##59F8FF>Diamond Armor Set" @35
+	string.bukkit_7: "&7!\"" @67
+	effect: " to " @71
+	variable: "_p" @76
+	!warning 41-43 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+92| remove 75000 from {bal::%{_p}%}
+	effect: "remove" @5
+	expression: "75000" @12
+	effect: "from " @18
+	variable: "bal::%" @24
+	variable: "_p" @31
+	variable: "%" @34
+93| else:
+	keyword: "else" @4
+94| send "&c&lSHOP&8: &7You need &c$%formatNum(75000)%&7 to buy this!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_c: "&c" @11
+	string.bukkit_c.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7You need " @23
+	string.bukkit_c: "&c$%" @34
+	expression: "75000" @48
+	string.bukkit_c: "%" @54
+	string.bukkit_7: "&7 to buy this!\"" @55
+	effect: " to " @71
+	variable: "_p" @76
+	!hint 38-47 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+96| format gui slot 18 with iron pickaxe named "&fIron Pickaxe" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>1k" with all flags hidden:
+	string: "\"" @46
+	string.bukkit_f: "&fIron Pickaxe\"" @47
+	string: "\"" @73
+	string.bukkit_8: "&8Shop Item\"" @74
+	string: "\"\"" @88
+	string: "\"" @92
+	string.bukkit_7: "&7| " @93
+	string.bukkit_f: "&fCost" @97
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>1k\"" @103
+	!warning 108-110 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 119-121 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-153 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-153 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+97| purchase(iron pickaxe named "&fIron Pickaxe", player, 1000)
+	function: "purchase" @4
+	expression: "iron pickaxe" @13
+	expression: "named " @26
+	string: "\"" @32
+	string.bukkit_f: "&fIron Pickaxe\"" @33
+	expression: "player" @50
+	expression: "1000" @58
+98| format gui slot 19 with diamond pickaxe named "<##59F8FF>Diamond Pickaxe" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>10k" with all flags hidden:
+	string: "\"<##59F8FF>Diamond Pickaxe\"" @49
+	string: "\"" @87
+	string.bukkit_8: "&8Shop Item\"" @88
+	string: "\"\"" @102
+	string: "\"" @106
+	string.bukkit_7: "&7| " @107
+	string.bukkit_f: "&fCost" @111
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>10k\"" @117
+	!warning 51-53 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 122-124 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 133-135 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-168 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-168 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+99| purchase(diamond pickaxe named "<##59F8FF>Diamond Pickaxe", player, 10000)
+	function: "purchase" @4
+	expression: "diamond pickaxe" @13
+	expression: "named " @29
+	string: "\"<##59F8FF>Diamond Pickaxe\"" @35
+	expression: "player" @64
+	expression: "10000" @72
+	!warning 37-39 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+100| format gui slot 20 with diamond pickaxe of efficiency 1 named "<##59F8FF>Diamond Pickaxe" with lore "&8Shop Item", "", "&b| &bEnchantments&8:", "&b| &fEfficiency I", "",  "&7| &fCost&8: <##17c628>$<##00ff1a>50k" with all flags hidden:
+	string: "\"<##59F8FF>Diamond Pickaxe\"" @65
+	string: "\"" @103
+	string.bukkit_8: "&8Shop Item\"" @104
+	string: "\"\"" @118
+	string: "\"" @122
+	string.bukkit_b: "&b| " @123
+	string.bukkit_b: "&bEnchantments" @127
+	string.bukkit_8: "&8:\"" @141
+	string: "\"" @147
+	string.bukkit_b: "&b| " @148
+	string.bukkit_f: "&fEfficiency I\"" @152
+	string: "\"\"" @169
+	string: "\"" @174
+	string.bukkit_7: "&7| " @175
+	string.bukkit_f: "&fCost" @179
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>50k\"" @185
+	!warning 67-69 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 190-192 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 201-203 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 172-174 [IntelliSkript->Pattern->WhiteSpace] Expected a single space here
+	!hint 3-236 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-236 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+101| purchase(diamond pickaxe of efficiency 1 named "<##59F8FF>Diamond Pickaxe", player, 50000)
+	function: "purchase" @4
+	string: "\"<##59F8FF>Diamond Pickaxe\"" @51
+	expression: "player" @80
+	expression: "50000" @88
+	!warning 53-55 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+102| format gui slot 21 with diamond pickaxe of efficiency 2 named "<##59F8FF>Diamond Pickaxe" with lore "&8Shop Item", "", "&b| &bEnchantments&8:", "&b| &fEfficiency II", "",  "&7| &fCost&8: <##17c628>$<##00ff1a>100k" with all flags hidden:
+	string: "\"<##59F8FF>Diamond Pickaxe\"" @65
+	string: "\"" @103
+	string.bukkit_8: "&8Shop Item\"" @104
+	string: "\"\"" @118
+	string: "\"" @122
+	string.bukkit_b: "&b| " @123
+	string.bukkit_b: "&bEnchantments" @127
+	string.bukkit_8: "&8:\"" @141
+	string: "\"" @147
+	string.bukkit_b: "&b| " @148
+	string.bukkit_f: "&fEfficiency II\"" @152
+	string: "\"\"" @170
+	string: "\"" @175
+	string.bukkit_7: "&7| " @176
+	string.bukkit_f: "&fCost" @180
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>100k\"" @186
+	!warning 67-69 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 191-193 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 202-204 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 173-175 [IntelliSkript->Pattern->WhiteSpace] Expected a single space here
+	!hint 3-238 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-238 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+103| purchase(diamond pickaxe of efficiency 2 named "<##59F8FF>Diamond Pickaxe", player, 100000)
+	function: "purchase" @4
+	string: "\"<##59F8FF>Diamond Pickaxe\"" @51
+	expression: "player" @80
+	expression: "100000" @88
+	!warning 53-55 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+104| format gui slot 22 with diamond pickaxe of efficiency 3 named "<##59F8FF>Diamond Pickaxe" with lore "&8Shop Item", "", "&b| &bEnchantments&8:", "&b| &fEfficiency III", "",  "&7| &fCost&8: <##17c628>$<##00ff1a>250k" with all flags hidden:
+	string: "\"<##59F8FF>Diamond Pickaxe\"" @65
+	string: "\"" @103
+	string.bukkit_8: "&8Shop Item\"" @104
+	string: "\"\"" @118
+	string: "\"" @122
+	string.bukkit_b: "&b| " @123
+	string.bukkit_b: "&bEnchantments" @127
+	string.bukkit_8: "&8:\"" @141
+	string: "\"" @147
+	string.bukkit_b: "&b| " @148
+	string.bukkit_f: "&fEfficiency III\"" @152
+	string: "\"\"" @171
+	string: "\"" @176
+	string.bukkit_7: "&7| " @177
+	string.bukkit_f: "&fCost" @181
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>250k\"" @187
+	!warning 67-69 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 192-194 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 203-205 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 174-176 [IntelliSkript->Pattern->WhiteSpace] Expected a single space here
+	!hint 3-239 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-239 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+105| purchase(diamond pickaxe of efficiency 3 named "<##59F8FF>Diamond Pickaxe", player, 250000)
+	function: "purchase" @4
+	string: "\"<##59F8FF>Diamond Pickaxe\"" @51
+	expression: "player" @80
+	expression: "250000" @88
+	!warning 53-55 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+106| format gui slot 23 with diamond pickaxe of efficiency 4 named "<##59F8FF>Diamond Pickaxe" with lore "&8Shop Item", "", "&b| &bEnchantments&8:", "&b| &fEfficiency IV", "",  "&7| &fCost&8: <##17c628>$<##00ff1a>500k" with all flags hidden:
+	string: "\"<##59F8FF>Diamond Pickaxe\"" @65
+	string: "\"" @103
+	string.bukkit_8: "&8Shop Item\"" @104
+	string: "\"\"" @118
+	string: "\"" @122
+	string.bukkit_b: "&b| " @123
+	string.bukkit_b: "&bEnchantments" @127
+	string.bukkit_8: "&8:\"" @141
+	string: "\"" @147
+	string.bukkit_b: "&b| " @148
+	string.bukkit_f: "&fEfficiency IV\"" @152
+	string: "\"\"" @170
+	string: "\"" @175
+	string.bukkit_7: "&7| " @176
+	string.bukkit_f: "&fCost" @180
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>500k\"" @186
+	!warning 67-69 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 191-193 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 202-204 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 173-175 [IntelliSkript->Pattern->WhiteSpace] Expected a single space here
+	!hint 3-238 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-238 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+107| purchase(diamond pickaxe of efficiency 4 named "<##59F8FF>Diamond Pickaxe", player, 500000)
+	function: "purchase" @4
+	string: "\"<##59F8FF>Diamond Pickaxe\"" @51
+	expression: "player" @80
+	expression: "500000" @88
+	!warning 53-55 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+109| format gui slot 27 with gold axe named "&6Golden Axe" with lore "&8Shop Item", "",  "&7| &fCost&8: <##17c628>$<##00ff1a>7.5k" with all flags hidden:
+	string: "\"" @42
+	string.bukkit_6: "&6Golden Axe\"" @43
+	string: "\"" @67
+	string.bukkit_8: "&8Shop Item\"" @68
+	string: "\"\"" @82
+	string: "\"" @87
+	string.bukkit_7: "&7| " @88
+	string.bukkit_f: "&fCost" @92
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>7.5k\"" @98
+	!warning 103-105 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 114-116 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 85-87 [IntelliSkript->Pattern->WhiteSpace] Expected a single space here
+	!hint 3-150 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-150 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+110| purchase(gold axe named "&6Golden Axe", player, 7500)
+	function: "purchase" @4
+	string: "\"" @28
+	string.bukkit_6: "&6Golden Axe\"" @29
+	expression: "player" @44
+	expression: "7500" @52
+111| if {_u} = "blocks":
+	keyword: "if " @1
+	variable: "_u" @5
+	condition: " = " @8
+	string: "\"blocks\"" @11
+112| if {_a} > 64:
+	keyword: "if " @2
+	variable: "_a" @6
+	condition: " >" @9
+	expression: "64" @12
+113| set {_a} to 64
+	effect: "set " @3
+	variable: "_a" @8
+	effect: " to" @11
+	expression: "64" @15
+114| if {_a} < 1:
+	keyword: "if " @2
+	variable: "_a" @6
+	condition: " <" @9
+	expression: "1" @12
+115| set {_a} to 1
+	effect: "set " @3
+	variable: "_a" @8
+	effect: " to" @11
+	expression: "1" @15
+116| create gui with virtual chest inventory with size 4 named "Blocks":
+	string: "\"Blocks\"" @60
+	!hint 2-68 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 2-68 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+117| loop 27 times:
+	keyword: "loop " @3
+	expression: "27" @8
+	expression: "times" @11
+118| format gui slot {_n} ? 0 with stone button named "&r"
+	variable: "_n" @21
+	string: "\"" @53
+	string: "&r\"" @54
+	!hint 4-57 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+119| add 1 to {_n}
+	effect: "add" @4
+	expression: "1" @8
+	effect: "to " @10
+	variable: "_n" @14
+120| loop 9 times:
+	keyword: "loop " @3
+	expression: "9" @8
+	expression: "times" @10
+121| format gui slot {_n} ? 0 with gray glass pane named "&r"
+	variable: "_n" @21
+	string: "\"" @56
+	string: "&r\"" @57
+	!hint 4-60 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+122| add 1 to {_n}
+	effect: "add" @4
+	expression: "1" @8
+	effect: "to " @10
+	variable: "_n" @14
+123| format gui slot 27 with barrier named "&cBack" with lore "&8Back to Shop":
+	string: "\"" @41
+	string.bukkit_c: "&cBack\"" @42
+	string: "\"" @60
+	string.bukkit_8: "&8Back to Shop\"" @61
+	!hint 3-76 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-76 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+124| shop(player)
+	function: "shop" @4
+	expression: "player" @9
+125| format gui slot 35 with lime glass pane named "&aAdd blocks" with lore "&8Buy multiple", "", "&8| &fLeft-Click&8: &a+1", "&8| &fShift + Left-Click&8: &a+16", "&8| &fShift + Right-Click&8: &a+64":
+	string: "\"" @49
+	string.bukkit_a: "&aAdd blocks\"" @50
+	string: "\"" @74
+	string.bukkit_8: "&8Buy multiple\"" @75
+	string: "\"\"" @92
+	string: "\"" @96
+	string.bukkit_8: "&8| " @97
+	string.bukkit_f: "&fLeft-Click" @101
+	string.bukkit_8: "&8: " @113
+	string.bukkit_a: "&a+1\"" @117
+	string: "\"" @124
+	string.bukkit_8: "&8| " @125
+	string.bukkit_f: "&fShift + Left-Click" @129
+	string.bukkit_8: "&8: " @149
+	string.bukkit_a: "&a+16\"" @153
+	string: "\"" @161
+	string.bukkit_8: "&8| " @162
+	string.bukkit_f: "&fShift + Right-Click" @166
+	string.bukkit_8: "&8: " @187
+	string.bukkit_a: "&a+64\"" @191
+	!hint 3-197 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-197 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+126| if click type is shift+rmb:
+	keyword: "if " @4
+	type: "click type" @7
+	condition: "is" @18
+	expression: "shift+rmb" @21
+127| shop(player, "blocks", {_a}+64)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"blocks\"" @18
+	variable: "_a" @29
+	expression: "+" @32
+	expression: "64" @33
+128| else if click type is shift+lmb:
+	keyword: "else if " @4
+	type: "click type" @12
+	condition: "is" @23
+	expression: "shift+lmb" @26
+129| shop(player, "blocks", {_a}+16)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"blocks\"" @18
+	variable: "_a" @29
+	expression: "+" @32
+	expression: "16" @33
+130| else:
+	keyword: "else" @4
+131| shop(player, "blocks", {_a}+1)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"blocks\"" @18
+	variable: "_a" @29
+	expression: "+" @32
+	expression: "1" @33
+132| format gui slot 34 with RED glass pane named "&cRemove blocks" with lore "&8Buy multiple", "", "&8| &fLeft-Click&8: &c-1", "&8| &fShift + Left-Click&8: &c-16", "&8| &fShift + Right-Click&8: &c-64":
+	string: "\"" @48
+	string.bukkit_c: "&cRemove blocks\"" @49
+	string: "\"" @76
+	string.bukkit_8: "&8Buy multiple\"" @77
+	string: "\"\"" @94
+	string: "\"" @98
+	string.bukkit_8: "&8| " @99
+	string.bukkit_f: "&fLeft-Click" @103
+	string.bukkit_8: "&8: " @115
+	string.bukkit_c: "&c-1\"" @119
+	string: "\"" @126
+	string.bukkit_8: "&8| " @127
+	string.bukkit_f: "&fShift + Left-Click" @131
+	string.bukkit_8: "&8: " @151
+	string.bukkit_c: "&c-16\"" @155
+	string: "\"" @163
+	string.bukkit_8: "&8| " @164
+	string.bukkit_f: "&fShift + Right-Click" @168
+	string.bukkit_8: "&8: " @189
+	string.bukkit_c: "&c-64\"" @193
+	!hint 3-199 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-199 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+133| if click type is shift+rmb:
+	keyword: "if " @4
+	type: "click type" @7
+	condition: "is" @18
+	expression: "shift+rmb" @21
+134| shop(player, "blocks", {_a}-64)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"blocks\"" @18
+	variable: "_a" @29
+	expression: "-" @32
+	expression: "64" @33
+135| else if click type is shift+lmb:
+	keyword: "else if " @4
+	type: "click type" @12
+	condition: "is" @23
+	expression: "shift+lmb" @26
+136| shop(player, "blocks", {_a}-16)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"blocks\"" @18
+	variable: "_a" @29
+	expression: "-" @32
+	expression: "16" @33
+137| else:
+	keyword: "else" @4
+138| shop(player, "blocks", {_a}-1)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"blocks\"" @18
+	variable: "_a" @29
+	expression: "-" @32
+	expression: "1" @33
+140| format gui slot 0 with {_a} of cobblestone named "&fCobblestone" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(10*{_a})%":
+	variable: "_a" @27
+	string: "\"" @52
+	string.bukkit_f: "&fCobblestone\"" @53
+	string: "\"" @78
+	string.bukkit_8: "&8Shop Item\"" @79
+	string: "\"\"" @93
+	string: "\"" @97
+	string.bukkit_7: "&7| " @98
+	string.bukkit_f: "&fCost" @102
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @108
+	expression: "10" @144
+	expression: "*" @146
+	variable: "_a" @148
+	string.bukkit_8: "%\"" @152
+	!hint 134-143 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 113-115 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 124-126 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-154 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-154 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+141| purchase(cobblestone, player, 10*{_a}, {_a})
+	function: "purchase" @4
+	expression: "cobblestone" @13
+	expression: "player" @26
+	expression: "10" @34
+	expression: "*" @36
+	variable: "_a" @38
+	variable: "_a" @44
+142| format gui slot 1 with {_a} of sandstone named "&fSandstone" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(50*{_a})%":
+	variable: "_a" @27
+	string: "\"" @50
+	string.bukkit_f: "&fSandstone\"" @51
+	string: "\"" @74
+	string.bukkit_8: "&8Shop Item\"" @75
+	string: "\"\"" @89
+	string: "\"" @93
+	string.bukkit_7: "&7| " @94
+	string.bukkit_f: "&fCost" @98
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @104
+	expression: "50" @140
+	expression: "*" @142
+	variable: "_a" @144
+	string.bukkit_8: "%\"" @148
+	!hint 130-139 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 109-111 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 120-122 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-150 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-150 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+143| purchase(sandstone, player, 50*{_a}, {_a})
+	function: "purchase" @4
+	expression: "sandstone" @13
+	expression: "player" @24
+	expression: "50" @32
+	expression: "*" @34
+	variable: "_a" @36
+	variable: "_a" @42
+144| format gui slot 2 with {_a} of stone bricks named "&fStone Bricks" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(100*{_a})%":
+	variable: "_a" @27
+	string: "\"" @53
+	string.bukkit_f: "&fStone Bricks\"" @54
+	string: "\"" @80
+	string.bukkit_8: "&8Shop Item\"" @81
+	string: "\"\"" @95
+	string: "\"" @99
+	string.bukkit_7: "&7| " @100
+	string.bukkit_f: "&fCost" @104
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @110
+	expression: "100" @146
+	expression: "*" @149
+	variable: "_a" @151
+	string.bukkit_8: "%\"" @155
+	!hint 136-145 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 115-117 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 126-128 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-157 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-157 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+145| purchase(stone bricks, player, 100*{_a}, {_a})
+	function: "purchase" @4
+	expression: "stone bricks" @13
+	expression: "player" @27
+	expression: "100" @35
+	expression: "*" @38
+	variable: "_a" @40
+	variable: "_a" @46
+147| format gui slot 9 with {_a} of chest named "&fChest" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(100*{_a})%":
+	variable: "_a" @27
+	string: "\"" @46
+	string.bukkit_f: "&fChest\"" @47
+	string: "\"" @66
+	string.bukkit_8: "&8Shop Item\"" @67
+	string: "\"\"" @81
+	string: "\"" @85
+	string.bukkit_7: "&7| " @86
+	string.bukkit_f: "&fCost" @90
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @96
+	expression: "100" @132
+	expression: "*" @135
+	variable: "_a" @137
+	string.bukkit_8: "%\"" @141
+	!hint 122-131 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 101-103 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 112-114 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-143 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-143 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+148| purchase(chest, player, 100*{_a}, {_a})
+	function: "purchase" @4
+	expression: "chest" @13
+	expression: "player" @20
+	expression: "100" @28
+	expression: "*" @31
+	variable: "_a" @33
+	variable: "_a" @39
+149| format gui slot 10 with {_a} of hopper named "&fHopper" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(100*{_a})%":
+	variable: "_a" @28
+	string: "\"" @48
+	string.bukkit_f: "&fHopper\"" @49
+	string: "\"" @69
+	string.bukkit_8: "&8Shop Item\"" @70
+	string: "\"\"" @84
+	string: "\"" @88
+	string.bukkit_7: "&7| " @89
+	string.bukkit_f: "&fCost" @93
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @99
+	expression: "100" @135
+	expression: "*" @138
+	variable: "_a" @140
+	string.bukkit_8: "%\"" @144
+	!hint 125-134 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 104-106 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 115-117 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-146 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-146 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+150| purchase(hopper, player, 100*{_a}, {_a})
+	function: "purchase" @4
+	expression: "hopper" @13
+	expression: "player" @21
+	expression: "100" @29
+	expression: "*" @32
+	variable: "_a" @34
+	variable: "_a" @40
+151| format gui slot 11 with {_a} of ladders named "&fLadders" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(10*{_a})%":
+	variable: "_a" @28
+	string: "\"" @49
+	string.bukkit_f: "&fLadders\"" @50
+	string: "\"" @71
+	string.bukkit_8: "&8Shop Item\"" @72
+	string: "\"\"" @86
+	string: "\"" @90
+	string.bukkit_7: "&7| " @91
+	string.bukkit_f: "&fCost" @95
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @101
+	expression: "10" @137
+	expression: "*" @139
+	variable: "_a" @141
+	string.bukkit_8: "%\"" @145
+	!hint 127-136 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 106-108 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 117-119 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-147 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-147 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+152| purchase(ladders, player, 10*{_a}, {_a})
+	function: "purchase" @4
+	expression: "ladders" @13
+	expression: "player" @22
+	expression: "10" @30
+	expression: "*" @32
+	variable: "_a" @34
+	variable: "_a" @40
+153| format gui slot 12 with water bucket named "&fWater Bucket" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(500*{_a})%":
+	string: "\"" @46
+	string.bukkit_f: "&fWater Bucket\"" @47
+	string: "\"" @73
+	string.bukkit_8: "&8Shop Item\"" @74
+	string: "\"\"" @88
+	string: "\"" @92
+	string.bukkit_7: "&7| " @93
+	string.bukkit_f: "&fCost" @97
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @103
+	expression: "500" @139
+	expression: "*" @142
+	variable: "_a" @144
+	string.bukkit_8: "%\"" @148
+	!hint 129-138 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 108-110 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 119-121 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-150 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-150 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+154| purchase(water bucket, player, 500, 1)
+	function: "purchase" @4
+	expression: "water bucket" @13
+	expression: "player" @27
+	expression: "500" @35
+	expression: "1" @40
+155| format gui slot 13 with {_a} of blue ice named "&fBlue Ice" with lore "&8Shop Item", "", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(250*{_a})%":
+	variable: "_a" @28
+	string: "\"" @50
+	string.bukkit_f: "&fBlue Ice\"" @51
+	string: "\"" @73
+	string.bukkit_8: "&8Shop Item\"" @74
+	string: "\"\"" @88
+	string: "\"" @92
+	string.bukkit_7: "&7| " @93
+	string.bukkit_f: "&fCost" @97
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @103
+	expression: "250" @139
+	expression: "*" @142
+	variable: "_a" @144
+	string.bukkit_8: "%\"" @148
+	!hint 129-138 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 108-110 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 119-121 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-150 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-150 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+156| purchase(blue ice, player, 250*{_a}, {_a})
+	function: "purchase" @4
+	expression: "blue ice" @13
+	expression: "player" @23
+	expression: "250" @31
+	expression: "*" @34
+	variable: "_a" @36
+	variable: "_a" @42
+162| if {_u} = "raid":
+	keyword: "if " @1
+	variable: "_u" @5
+	condition: " = " @8
+	string: "\"raid\"" @11
+163| if {_a} > 64:
+	keyword: "if " @2
+	variable: "_a" @6
+	condition: " >" @9
+	expression: "64" @12
+164| set {_a} to 64
+	effect: "set " @3
+	variable: "_a" @8
+	effect: " to" @11
+	expression: "64" @15
+165| if {_a} < 1:
+	keyword: "if " @2
+	variable: "_a" @6
+	condition: " <" @9
+	expression: "1" @12
+166| set {_a} to 1
+	effect: "set " @3
+	variable: "_a" @8
+	effect: " to" @11
+	expression: "1" @15
+167| create gui with virtual chest inventory with size 4 named "Raiding & Defence":
+	string: "\"Raiding & Defence\"" @60
+	!hint 2-79 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 2-79 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+168| loop 27 times:
+	keyword: "loop " @3
+	expression: "27" @8
+	expression: "times" @11
+169| format gui slot {_n} ? 0 with stone button named "&r"
+	variable: "_n" @21
+	string: "\"" @53
+	string: "&r\"" @54
+	!hint 4-57 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+170| add 1 to {_n}
+	effect: "add" @4
+	expression: "1" @8
+	effect: "to " @10
+	variable: "_n" @14
+171| loop 9 times:
+	keyword: "loop " @3
+	expression: "9" @8
+	expression: "times" @10
+172| format gui slot {_n} ? 0 with gray glass pane named "&r"
+	variable: "_n" @21
+	string: "\"" @56
+	string: "&r\"" @57
+	!hint 4-60 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+173| add 1 to {_n}
+	effect: "add" @4
+	expression: "1" @8
+	effect: "to " @10
+	variable: "_n" @14
+174| format gui slot 27 with barrier named "&cBack" with lore "&8Back to Shop":
+	string: "\"" @41
+	string.bukkit_c: "&cBack\"" @42
+	string: "\"" @60
+	string.bukkit_8: "&8Back to Shop\"" @61
+	!hint 3-76 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-76 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+175| shop(player)
+	function: "shop" @4
+	expression: "player" @9
+176| format gui slot 0 with {_a} of oak wood named "&fDefence Block &8[&7T1&8]" with lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f90%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(500*{_a})%":
+	variable: "_a" @27
+	string: "\"" @49
+	string.bukkit_f: "&fDefence Block " @50
+	string.bukkit_8: "&8[" @66
+	string.bukkit_7: "&7T1" @69
+	string.bukkit_8: "&8]\"" @73
+	string: "\"" @88
+	string.bukkit_8: "&8Shop Item\"" @89
+	string: "\"\"" @103
+	string: "\"" @107
+	string.bukkit_7: "&7| " @108
+	string.bukkit_f: "&fBreak Chance" @112
+	string.bukkit_8: "&8: " @126
+	string.bukkit_f: "&f90%%\"" @130
+	string: "\"" @139
+	string.bukkit_7: "&7| " @140
+	string.bukkit_f: "&fCost" @144
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @150
+	expression: "500" @186
+	expression: "*" @189
+	variable: "_a" @191
+	string.bukkit_8: "%\"" @195
+	!hint 176-185 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 155-157 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 166-168 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-197 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-197 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+177| purchase(oak wood named "&fDefence Block &8[&7T1&8]" with lore "&8Defence", player, 500*{_a}, {_a})
+	function: "purchase" @4
+	expression: "oak wood" @13
+	expression: "named " @22
+	string: "\"" @28
+	string.bukkit_f: "&fDefence Block " @29
+	string.bukkit_8: "&8[" @45
+	string.bukkit_7: "&7T1" @48
+	string.bukkit_8: "&8]\"" @52
+	expression: "with lore " @57
+	string: "\"" @67
+	string.bukkit_8: "&8Defence\"" @68
+	expression: "player" @80
+	expression: "500" @88
+	expression: "*" @91
+	variable: "_a" @93
+	variable: "_a" @99
+178| format gui slot 1 with {_a} of diorite named "&fDefence Block &8[&7T2&8]" with lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f70%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(5000*{_a})%":
+	variable: "_a" @27
+	string: "\"" @48
+	string.bukkit_f: "&fDefence Block " @49
+	string.bukkit_8: "&8[" @65
+	string.bukkit_7: "&7T2" @68
+	string.bukkit_8: "&8]\"" @72
+	string: "\"" @87
+	string.bukkit_8: "&8Shop Item\"" @88
+	string: "\"\"" @102
+	string: "\"" @106
+	string.bukkit_7: "&7| " @107
+	string.bukkit_f: "&fBreak Chance" @111
+	string.bukkit_8: "&8: " @125
+	string.bukkit_f: "&f70%%\"" @129
+	string: "\"" @138
+	string.bukkit_7: "&7| " @139
+	string.bukkit_f: "&fCost" @143
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @149
+	expression: "5000" @185
+	expression: "*" @189
+	variable: "_a" @191
+	string.bukkit_8: "%\"" @195
+	!hint 175-184 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 154-156 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 165-167 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-197 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-197 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+179| purchase(diorite named "&fDefence Block &8[&7T2&8]" with lore "&8Defence", player, 5000*{_a}, {_a})
+	function: "purchase" @4
+	expression: "diorite" @13
+	expression: "named " @21
+	string: "\"" @27
+	string.bukkit_f: "&fDefence Block " @28
+	string.bukkit_8: "&8[" @44
+	string.bukkit_7: "&7T2" @47
+	string.bukkit_8: "&8]\"" @51
+	expression: "with lore " @56
+	string: "\"" @66
+	string.bukkit_8: "&8Defence\"" @67
+	expression: "player" @79
+	expression: "5000" @87
+	expression: "*" @91
+	variable: "_a" @93
+	variable: "_a" @99
+180| format gui slot 2 with {_a} of polished deepslate named "&fDefence Block &8[&7T3&8]" with lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f50%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(25000*{_a})%":
+	variable: "_a" @27
+	string: "\"" @59
+	string.bukkit_f: "&fDefence Block " @60
+	string.bukkit_8: "&8[" @76
+	string.bukkit_7: "&7T3" @79
+	string.bukkit_8: "&8]\"" @83
+	string: "\"" @98
+	string.bukkit_8: "&8Shop Item\"" @99
+	string: "\"\"" @113
+	string: "\"" @117
+	string.bukkit_7: "&7| " @118
+	string.bukkit_f: "&fBreak Chance" @122
+	string.bukkit_8: "&8: " @136
+	string.bukkit_f: "&f50%%\"" @140
+	string: "\"" @149
+	string.bukkit_7: "&7| " @150
+	string.bukkit_f: "&fCost" @154
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @160
+	expression: "25000" @196
+	expression: "*" @201
+	variable: "_a" @203
+	string.bukkit_8: "%\"" @207
+	!hint 186-195 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 165-167 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 176-178 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-209 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-209 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+181| purchase(polished deepslate named "&fDefence Block &8[&7T3&8]" with lore "&8Defence", player, 25000*{_a}, {_a})
+	function: "purchase" @4
+	expression: "polished deepslate" @13
+	expression: "named " @32
+	string: "\"" @38
+	string.bukkit_f: "&fDefence Block " @39
+	string.bukkit_8: "&8[" @55
+	string.bukkit_7: "&7T3" @58
+	string.bukkit_8: "&8]\"" @62
+	expression: "with lore " @67
+	string: "\"" @77
+	string.bukkit_8: "&8Defence\"" @78
+	expression: "player" @90
+	expression: "25000" @98
+	expression: "*" @103
+	variable: "_a" @105
+	variable: "_a" @111
+182| format gui slot 3 with {_a} of obsidian named "&fDefence Block &8[&7T4&8]" with lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f30%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(500000*{_a})%":
+	variable: "_a" @27
+	string: "\"" @49
+	string.bukkit_f: "&fDefence Block " @50
+	string.bukkit_8: "&8[" @66
+	string.bukkit_7: "&7T4" @69
+	string.bukkit_8: "&8]\"" @73
+	string: "\"" @88
+	string.bukkit_8: "&8Shop Item\"" @89
+	string: "\"\"" @103
+	string: "\"" @107
+	string.bukkit_7: "&7| " @108
+	string.bukkit_f: "&fBreak Chance" @112
+	string.bukkit_8: "&8: " @126
+	string.bukkit_f: "&f30%%\"" @130
+	string: "\"" @139
+	string.bukkit_7: "&7| " @140
+	string.bukkit_f: "&fCost" @144
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @150
+	expression: "500000" @186
+	expression: "*" @192
+	variable: "_a" @194
+	string.bukkit_8: "%\"" @198
+	!hint 176-185 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 155-157 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 166-168 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-200 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-200 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+183| purchase(obsidian named "&fDefence Block &8[&7T4&8]" with lore "&8Defence", player, 500000*{_a}, {_a})
+	function: "purchase" @4
+	expression: "obsidian" @13
+	expression: "named " @22
+	string: "\"" @28
+	string.bukkit_f: "&fDefence Block " @29
+	string.bukkit_8: "&8[" @45
+	string.bukkit_7: "&7T4" @48
+	string.bukkit_8: "&8]\"" @52
+	expression: "with lore " @57
+	string: "\"" @67
+	string.bukkit_8: "&8Defence\"" @68
+	expression: "player" @80
+	expression: "500000" @88
+	expression: "*" @94
+	variable: "_a" @96
+	variable: "_a" @102
+184| format gui slot 4 with {_a} of bedrock named "&fDefence Block &8[&7T5&8]" with lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f15%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(2500000*{_a})%":
+	variable: "_a" @27
+	string: "\"" @48
+	string.bukkit_f: "&fDefence Block " @49
+	string.bukkit_8: "&8[" @65
+	string.bukkit_7: "&7T5" @68
+	string.bukkit_8: "&8]\"" @72
+	string: "\"" @87
+	string.bukkit_8: "&8Shop Item\"" @88
+	string: "\"\"" @102
+	string: "\"" @106
+	string.bukkit_7: "&7| " @107
+	string.bukkit_f: "&fBreak Chance" @111
+	string.bukkit_8: "&8: " @125
+	string.bukkit_f: "&f15%%\"" @129
+	string: "\"" @138
+	string.bukkit_7: "&7| " @139
+	string.bukkit_f: "&fCost" @143
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @149
+	expression: "2500000" @185
+	expression: "*" @192
+	variable: "_a" @194
+	string.bukkit_8: "%\"" @198
+	!hint 175-184 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 154-156 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 165-167 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-200 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-200 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+185| purchase(bedrock named "&fDefence Block &8[&7T5&8]" with lore "&8Defence", player, 2500000*{_a}, {_a})
+	function: "purchase" @4
+	expression: "bedrock" @13
+	expression: "named " @21
+	string: "\"" @27
+	string.bukkit_f: "&fDefence Block " @28
+	string.bukkit_8: "&8[" @44
+	string.bukkit_7: "&7T5" @47
+	string.bukkit_8: "&8]\"" @51
+	expression: "with lore " @56
+	string: "\"" @66
+	string.bukkit_8: "&8Defence\"" @67
+	expression: "player" @79
+	expression: "2500000" @87
+	expression: "*" @94
+	variable: "_a" @96
+	variable: "_a" @102
+187| format gui slot 9 with {_a} of oak trapdoor named "&fTrapdoor &8[&7T1&8]" with lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f90%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(500*{_a})%":
+	variable: "_a" @27
+	string: "\"" @53
+	string.bukkit_f: "&fTrapdoor " @54
+	string.bukkit_8: "&8[" @65
+	string.bukkit_7: "&7T1" @68
+	string.bukkit_8: "&8]\"" @72
+	string: "\"" @87
+	string.bukkit_8: "&8Shop Item\"" @88
+	string: "\"\"" @102
+	string: "\"" @106
+	string.bukkit_7: "&7| " @107
+	string.bukkit_f: "&fBreak Chance" @111
+	string.bukkit_8: "&8: " @125
+	string.bukkit_f: "&f90%%\"" @129
+	string: "\"" @138
+	string.bukkit_7: "&7| " @139
+	string.bukkit_f: "&fCost" @143
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @149
+	expression: "500" @185
+	expression: "*" @188
+	variable: "_a" @190
+	string.bukkit_8: "%\"" @194
+	!hint 175-184 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 154-156 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 165-167 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-196 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-196 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+188| purchase(oak trapdoor named "&fTrapdoor &8[&7T1&8]" with lore "&8Defence", player, 500*{_a}, {_a})
+	function: "purchase" @4
+	expression: "oak trapdoor" @13
+	expression: "named " @26
+	string: "\"" @32
+	string.bukkit_f: "&fTrapdoor " @33
+	string.bukkit_8: "&8[" @44
+	string.bukkit_7: "&7T1" @47
+	string.bukkit_8: "&8]\"" @51
+	expression: "with lore " @56
+	string: "\"" @66
+	string.bukkit_8: "&8Defence\"" @67
+	expression: "player" @79
+	expression: "500" @87
+	expression: "*" @90
+	variable: "_a" @92
+	variable: "_a" @98
+189| format gui slot 11 with {_a} of warped trapdoor named "&fTrapdoor &8[&7T2&8]" with  lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f50%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(25000*{_a})%":
+	variable: "_a" @28
+	string: "\"" @57
+	string.bukkit_f: "&fTrapdoor " @58
+	string.bukkit_8: "&8[" @69
+	string.bukkit_7: "&7T2" @72
+	string.bukkit_8: "&8]\"" @76
+	string: "\"" @92
+	string.bukkit_8: "&8Shop Item\"" @93
+	string: "\"\"" @107
+	string: "\"" @111
+	string.bukkit_7: "&7| " @112
+	string.bukkit_f: "&fBreak Chance" @116
+	string.bukkit_8: "&8: " @130
+	string.bukkit_f: "&f50%%\"" @134
+	string: "\"" @143
+	string.bukkit_7: "&7| " @144
+	string.bukkit_f: "&fCost" @148
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @154
+	expression: "25000" @190
+	expression: "*" @195
+	variable: "_a" @197
+	string.bukkit_8: "%\"" @201
+	!hint 180-189 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 159-161 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 170-172 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 85-87 [IntelliSkript->Pattern->WhiteSpace] Expected a single space here
+	!hint 3-203 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-203 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+190| purchase(warped trapdoor named "&fTrapdoor &8[&7T2&8]" with lore "&8Defence", player, 10000*{_a}, {_a})
+	function: "purchase" @4
+	expression: "warped trapdoor" @13
+	expression: "named " @29
+	string: "\"" @35
+	string.bukkit_f: "&fTrapdoor " @36
+	string.bukkit_8: "&8[" @47
+	string.bukkit_7: "&7T2" @50
+	string.bukkit_8: "&8]\"" @54
+	expression: "with lore " @59
+	string: "\"" @69
+	string.bukkit_8: "&8Defence\"" @70
+	expression: "player" @82
+	expression: "10000" @90
+	expression: "*" @95
+	variable: "_a" @97
+	variable: "_a" @103
+191| format gui slot 13 with {_a} of iron trapdoor named "&fTrapdoor &8[&7T3&8]" with lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f30%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(100000*{_a})%":
+	variable: "_a" @28
+	string: "\"" @55
+	string.bukkit_f: "&fTrapdoor " @56
+	string.bukkit_8: "&8[" @67
+	string.bukkit_7: "&7T3" @70
+	string.bukkit_8: "&8]\"" @74
+	string: "\"" @89
+	string.bukkit_8: "&8Shop Item\"" @90
+	string: "\"\"" @104
+	string: "\"" @108
+	string.bukkit_7: "&7| " @109
+	string.bukkit_f: "&fBreak Chance" @113
+	string.bukkit_8: "&8: " @127
+	string.bukkit_f: "&f30%%\"" @131
+	string: "\"" @140
+	string.bukkit_7: "&7| " @141
+	string.bukkit_f: "&fCost" @145
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @151
+	expression: "100000" @187
+	expression: "*" @193
+	variable: "_a" @195
+	string.bukkit_8: "%\"" @199
+	!hint 177-186 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 156-158 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 167-169 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-201 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-201 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+192| purchase(iron trapdoor named "&fTrapdoor &8[&7T3&8]" with lore "&8Defence", player, 50000*{_a}, {_a})
+	function: "purchase" @4
+	expression: "iron trapdoor" @13
+	expression: "named " @27
+	string: "\"" @33
+	string.bukkit_f: "&fTrapdoor " @34
+	string.bukkit_8: "&8[" @45
+	string.bukkit_7: "&7T3" @48
+	string.bukkit_8: "&8]\"" @52
+	expression: "with lore " @57
+	string: "\"" @67
+	string.bukkit_8: "&8Defence\"" @68
+	expression: "player" @80
+	expression: "50000" @88
+	expression: "*" @93
+	variable: "_a" @95
+	variable: "_a" @101
+194| format gui slot 10 with {_a} of oak door named "&fDoor &8[&7T1&8]" with lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f90%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(1000*{_a})%":
+	variable: "_a" @28
+	string: "\"" @50
+	string.bukkit_f: "&fDoor " @51
+	string.bukkit_8: "&8[" @58
+	string.bukkit_7: "&7T1" @61
+	string.bukkit_8: "&8]\"" @65
+	string: "\"" @80
+	string.bukkit_8: "&8Shop Item\"" @81
+	string: "\"\"" @95
+	string: "\"" @99
+	string.bukkit_7: "&7| " @100
+	string.bukkit_f: "&fBreak Chance" @104
+	string.bukkit_8: "&8: " @118
+	string.bukkit_f: "&f90%%\"" @122
+	string: "\"" @131
+	string.bukkit_7: "&7| " @132
+	string.bukkit_f: "&fCost" @136
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @142
+	expression: "1000" @178
+	expression: "*" @182
+	variable: "_a" @184
+	string.bukkit_8: "%\"" @188
+	!hint 168-177 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 147-149 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 158-160 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-190 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-190 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+195| purchase(oak door named "&fDoor &8[&7T1&8]" with lore "&8Defence", player, 2000*{_a}, {_a})
+	function: "purchase" @4
+	expression: "oak door" @13
+	expression: "named " @22
+	string: "\"" @28
+	string.bukkit_f: "&fDoor " @29
+	string.bukkit_8: "&8[" @36
+	string.bukkit_7: "&7T1" @39
+	string.bukkit_8: "&8]\"" @43
+	expression: "with lore " @48
+	string: "\"" @58
+	string.bukkit_8: "&8Defence\"" @59
+	expression: "player" @71
+	expression: "2000" @79
+	expression: "*" @83
+	variable: "_a" @85
+	variable: "_a" @91
+196| format gui slot 12 with {_a} of warped door named "&fDoor &8[&7T2&8]" with lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f50%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(50000*{_a})%":
+	variable: "_a" @28
+	string: "\"" @53
+	string.bukkit_f: "&fDoor " @54
+	string.bukkit_8: "&8[" @61
+	string.bukkit_7: "&7T2" @64
+	string.bukkit_8: "&8]\"" @68
+	string: "\"" @83
+	string.bukkit_8: "&8Shop Item\"" @84
+	string: "\"\"" @98
+	string: "\"" @102
+	string.bukkit_7: "&7| " @103
+	string.bukkit_f: "&fBreak Chance" @107
+	string.bukkit_8: "&8: " @121
+	string.bukkit_f: "&f50%%\"" @125
+	string: "\"" @134
+	string.bukkit_7: "&7| " @135
+	string.bukkit_f: "&fCost" @139
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @145
+	expression: "50000" @181
+	expression: "*" @186
+	variable: "_a" @188
+	string.bukkit_8: "%\"" @192
+	!hint 171-180 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 150-152 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 161-163 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-194 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-194 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+197| purchase(warped door named "&fDoor &8[&7T2&8]" with lore "&8Defence", player, 20000*{_a}, {_a})
+	function: "purchase" @4
+	expression: "warped door" @13
+	expression: "named " @25
+	string: "\"" @31
+	string.bukkit_f: "&fDoor " @32
+	string.bukkit_8: "&8[" @39
+	string.bukkit_7: "&7T2" @42
+	string.bukkit_8: "&8]\"" @46
+	expression: "with lore " @51
+	string: "\"" @61
+	string.bukkit_8: "&8Defence\"" @62
+	expression: "player" @74
+	expression: "20000" @82
+	expression: "*" @87
+	variable: "_a" @89
+	variable: "_a" @95
+198| format gui slot 14 with {_a} of iron door named "&fDoor &8[&7T3&8]" with lore "&8Shop Item", "", "&7| &fBreak Chance&8: &f30%%", "&7| &fCost&8: <##17c628>$<##00ff1a>%formatNum(200000*{_a})%":
+	variable: "_a" @28
+	string: "\"" @51
+	string.bukkit_f: "&fDoor " @52
+	string.bukkit_8: "&8[" @59
+	string.bukkit_7: "&7T3" @62
+	string.bukkit_8: "&8]\"" @66
+	string: "\"" @81
+	string.bukkit_8: "&8Shop Item\"" @82
+	string: "\"\"" @96
+	string: "\"" @100
+	string.bukkit_7: "&7| " @101
+	string.bukkit_f: "&fBreak Chance" @105
+	string.bukkit_8: "&8: " @119
+	string.bukkit_f: "&f30%%\"" @123
+	string: "\"" @132
+	string.bukkit_7: "&7| " @133
+	string.bukkit_f: "&fCost" @137
+	string.bukkit_8: "&8: <##17c628>$<##00ff1a>%" @143
+	expression: "200000" @179
+	expression: "*" @185
+	variable: "_a" @187
+	string.bukkit_8: "%\"" @191
+	!hint 169-178 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 148-150 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 159-161 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-193 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-193 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+199| purchase(iron door named "&fDoor &8[&7T3&8]" with lore "&8Defence", player, 100000*{_a}, {_a})
+	function: "purchase" @4
+	expression: "iron door" @13
+	expression: "named " @23
+	string: "\"" @29
+	string.bukkit_f: "&fDoor " @30
+	string.bukkit_8: "&8[" @37
+	string.bukkit_7: "&7T3" @40
+	string.bukkit_8: "&8]\"" @44
+	expression: "with lore " @49
+	string: "\"" @59
+	string.bukkit_8: "&8Defence\"" @60
+	expression: "player" @72
+	expression: "100000" @80
+	expression: "*" @86
+	variable: "_a" @88
+	variable: "_a" @94
+201| format gui slot 18 with {_a} of tnt named "&fExplosive" with lore "&8Shop Item", "", "&7| &fCost&8: <##ffaa00>♦<##ffd900>%formatNum(200*{_a})%":
+	variable: "_a" @28
+	string: "\"" @45
+	string.bukkit_f: "&fExplosive\"" @46
+	string: "\"" @69
+	string.bukkit_8: "&8Shop Item\"" @70
+	string: "\"\"" @84
+	string: "\"" @88
+	string.bukkit_7: "&7| " @89
+	string.bukkit_f: "&fCost" @93
+	string.bukkit_8: "&8: <##ffaa00>♦<##ffd900>%" @99
+	expression: "200" @135
+	expression: "*" @138
+	variable: "_a" @140
+	string.bukkit_8: "%\"" @144
+	!hint 125-134 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 104-106 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 115-117 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-146 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-146 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+202| if {Gems::%{_p}%} >= 200*{_a}:
+	keyword: "if " @4
+	variable: "Gems::%" @8
+	variable: "_p" @16
+	variable: "%" @19
+	condition: " >=" @21
+	expression: "200" @25
+	expression: "*" @28
+	variable: "_a" @30
+203| give {_a} of tnt named "&fExplosive" with lore "&8Raiding Tool" to {_p}
+	effect: "give" @5
+	variable: "_a" @11
+	expression: "of" @15
+	expression: "tnt" @18
+	expression: "named " @22
+	string: "\"" @28
+	string.bukkit_f: "&fExplosive\"" @29
+	expression: "with lore " @42
+	string: "\"" @52
+	string.bukkit_8: "&8Raiding Tool\"" @53
+	effect: "to " @69
+	variable: "_p" @73
+204| send "&a&lSHOP&8: &7Purchased &f%{_a}%x &fExplosive&7!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_a: "&a" @11
+	string.bukkit_a.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7Purchased " @23
+	string.bukkit_f: "&f%" @35
+	variable: "_a" @39
+	string.bukkit_f: "%x " @42
+	string.bukkit_f: "&fExplosive" @45
+	string.bukkit_7: "&7!\"" @56
+	effect: " to " @60
+	variable: "_p" @65
+205| remove 200*{_a} from {Gems::%{_p}%}
+	effect: "remove" @5
+	expression: "200" @12
+	expression: "*" @15
+	variable: "_a" @17
+	effect: "from " @21
+	variable: "Gems::%" @27
+	variable: "_p" @35
+	variable: "%" @38
+206| else:
+	keyword: "else" @4
+207| send "&c&lSHOP&8: &7You need &c♦%formatNum(200)%&7 to buy this!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_c: "&c" @11
+	string.bukkit_c.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7You need " @23
+	string.bukkit_c: "&c♦%" @34
+	expression: "200" @48
+	string.bukkit_c: "%" @52
+	string.bukkit_7: "&7 to buy this!\"" @53
+	effect: " to " @69
+	variable: "_p" @74
+	!hint 38-47 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+209| format gui slot 35 with lime glass pane named "&aAdd blocks" with lore "&8Buy multiple", "", "&8| &fLeft-Click&8: &a+1", "&8| &fShift + Left-Click&8: &a+16", "&8| &fShift + Right-Click&8: &a+64":
+	string: "\"" @49
+	string.bukkit_a: "&aAdd blocks\"" @50
+	string: "\"" @74
+	string.bukkit_8: "&8Buy multiple\"" @75
+	string: "\"\"" @92
+	string: "\"" @96
+	string.bukkit_8: "&8| " @97
+	string.bukkit_f: "&fLeft-Click" @101
+	string.bukkit_8: "&8: " @113
+	string.bukkit_a: "&a+1\"" @117
+	string: "\"" @124
+	string.bukkit_8: "&8| " @125
+	string.bukkit_f: "&fShift + Left-Click" @129
+	string.bukkit_8: "&8: " @149
+	string.bukkit_a: "&a+16\"" @153
+	string: "\"" @161
+	string.bukkit_8: "&8| " @162
+	string.bukkit_f: "&fShift + Right-Click" @166
+	string.bukkit_8: "&8: " @187
+	string.bukkit_a: "&a+64\"" @191
+	!hint 3-197 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-197 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+210| if click type is shift+rmb:
+	keyword: "if " @4
+	type: "click type" @7
+	condition: "is" @18
+	expression: "shift+rmb" @21
+211| shop(player, "raid", {_a}+64)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"raid\"" @18
+	variable: "_a" @27
+	expression: "+" @30
+	expression: "64" @31
+212| else if click type is shift+lmb:
+	keyword: "else if " @4
+	type: "click type" @12
+	condition: "is" @23
+	expression: "shift+lmb" @26
+213| shop(player, "raid", {_a}+16)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"raid\"" @18
+	variable: "_a" @27
+	expression: "+" @30
+	expression: "16" @31
+214| else:
+	keyword: "else" @4
+215| shop(player, "raid", {_a}+1)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"raid\"" @18
+	variable: "_a" @27
+	expression: "+" @30
+	expression: "1" @31
+216| format gui slot 34 with RED glass pane named "&cRemove blocks" with lore "&8Buy multiple", "", "&8| &fLeft-Click&8: &c-1", "&8| &fShift + Left-Click&8: &c-16", "&8| &fShift + Right-Click&8: &c-64":
+	string: "\"" @48
+	string.bukkit_c: "&cRemove blocks\"" @49
+	string: "\"" @76
+	string.bukkit_8: "&8Buy multiple\"" @77
+	string: "\"\"" @94
+	string: "\"" @98
+	string.bukkit_8: "&8| " @99
+	string.bukkit_f: "&fLeft-Click" @103
+	string.bukkit_8: "&8: " @115
+	string.bukkit_c: "&c-1\"" @119
+	string: "\"" @126
+	string.bukkit_8: "&8| " @127
+	string.bukkit_f: "&fShift + Left-Click" @131
+	string.bukkit_8: "&8: " @151
+	string.bukkit_c: "&c-16\"" @155
+	string: "\"" @163
+	string.bukkit_8: "&8| " @164
+	string.bukkit_f: "&fShift + Right-Click" @168
+	string.bukkit_8: "&8: " @189
+	string.bukkit_c: "&c-64\"" @193
+	!hint 3-199 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-199 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+217| if click type is shift+rmb:
+	keyword: "if " @4
+	type: "click type" @7
+	condition: "is" @18
+	expression: "shift+rmb" @21
+218| shop(player, "raid", {_a}-64)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"raid\"" @18
+	variable: "_a" @27
+	expression: "-" @30
+	expression: "64" @31
+219| else if click type is shift+lmb:
+	keyword: "else if " @4
+	type: "click type" @12
+	condition: "is" @23
+	expression: "shift+lmb" @26
+220| shop(player, "raid", {_a}-16)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"raid\"" @18
+	variable: "_a" @27
+	expression: "-" @30
+	expression: "16" @31
+221| else:
+	keyword: "else" @4
+222| shop(player, "raid", {_a}-1)
+	function: "shop" @5
+	expression: "player" @10
+	string: "\"raid\"" @18
+	variable: "_a" @27
+	expression: "-" @30
+	expression: "1" @31
+223| format gui slot 19 with sea lantern named "&bRespawn Beacon" with lore "&8Shop Item", "&b| &fCost&8:<##17c628>$<##00ff1a>%formatNum(250)%":
+	string: "\"" @45
+	string.bukkit_b: "&bRespawn Beacon\"" @46
+	string: "\"" @74
+	string.bukkit_8: "&8Shop Item\"" @75
+	string: "\"" @89
+	string.bukkit_b: "&b| " @90
+	string.bukkit_f: "&fCost" @94
+	string.bukkit_8: "&8:<##17c628>$<##00ff1a>%" @100
+	expression: "250" @135
+	string.bukkit_8: "%\"" @139
+	!hint 125-134 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 104-106 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 115-117 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-141 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-141 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+224| purchase(sea lantern named "&bRespawn Beacon" with lore "&8Home", player, 250)
+	function: "purchase" @4
+	expression: "sea lantern" @13
+	expression: "named " @25
+	string: "\"" @31
+	string.bukkit_b: "&bRespawn Beacon\"" @32
+	expression: "with lore " @50
+	string: "\"" @60
+	string.bukkit_8: "&8Home\"" @61
+	expression: "player" @70
+	expression: "250" @78
+225| if {_u} = "Gem":
+	keyword: "if " @1
+	variable: "_u" @5
+	condition: " = " @8
+	string: "\"Gem\"" @11
+226| create gui with virtual chest inventory with size 4 named "Raiding & Defence":
+	string: "\"Raiding & Defence\"" @60
+	!hint 2-79 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 2-79 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+227| loop 27 times:
+	keyword: "loop " @3
+	expression: "27" @8
+	expression: "times" @11
+228| format gui slot {_n} ? 0 with stone button named "&r"
+	variable: "_n" @21
+	string: "\"" @53
+	string: "&r\"" @54
+	!hint 4-57 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+229| add 1 to {_n}
+	effect: "add" @4
+	expression: "1" @8
+	effect: "to " @10
+	variable: "_n" @14
+230| loop 9 times:
+	keyword: "loop " @3
+	expression: "9" @8
+	expression: "times" @10
+231| format gui slot {_n} ? 0 with gray glass pane named "&r"
+	variable: "_n" @21
+	string: "\"" @56
+	string: "&r\"" @57
+	!hint 4-60 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+232| add 1 to {_n}
+	effect: "add" @4
+	expression: "1" @8
+	effect: "to " @10
+	variable: "_n" @14
+233| format gui slot 27 with barrier named "&cBack" with lore "&8Back to Shop":
+	string: "\"" @41
+	string.bukkit_c: "&cBack\"" @42
+	string: "\"" @60
+	string.bukkit_8: "&8Back to Shop\"" @61
+	!hint 3-76 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-76 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+234| shop(player)
+	function: "shop" @4
+	expression: "player" @9
+235| format gui slot 0 with blaze rod named "&6Sellwand &8(&f1x&8)" with lore "&8Shop Item", "", "&7| &fCost&8: <##ffaa00>♦<##ffd900>%formatNum(250)%":
+	string: "\"" @42
+	string.bukkit_6: "&6Sellwand " @43
+	string.bukkit_8: "&8(" @54
+	string.bukkit_f: "&f1x" @57
+	string.bukkit_8: "&8)\"" @61
+	string: "\"" @76
+	string.bukkit_8: "&8Shop Item\"" @77
+	string: "\"\"" @91
+	string: "\"" @95
+	string.bukkit_7: "&7| " @96
+	string.bukkit_f: "&fCost" @100
+	string.bukkit_8: "&8: <##ffaa00>♦<##ffd900>%" @106
+	expression: "250" @142
+	string.bukkit_8: "%\"" @146
+	!hint 132-141 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 111-113 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 122-124 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-148 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-148 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+236| if {Gems::%{_p}%} >= 250:
+	keyword: "if " @4
+	variable: "Gems::%" @8
+	variable: "_p" @16
+	variable: "%" @19
+	condition: " >=" @21
+	expression: "250" @25
+237| send "&a&lSHOP&8: &7Purchased &f1x Sellwand (1x)&7!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_a: "&a" @11
+	string.bukkit_a.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7Purchased " @23
+	string.bukkit_f: "&f1x Sellwand (1x)" @35
+	string.bukkit_7: "&7!\"" @53
+	effect: " to " @57
+	variable: "_p" @62
+238| remove 250 from {Gems::%{_p}%}
+	effect: "remove" @5
+	expression: "250" @12
+	effect: "from " @16
+	variable: "Gems::%" @22
+	variable: "_p" @30
+	variable: "%" @33
+239| console command "givesellwand 1 %{_p}%"
+	expression: "console" @5
+	effect: "command " @13
+	string: "\"givesellwand 1 %" @21
+	variable: "_p" @39
+	string: "%\"" @42
+240| else:
+	keyword: "else" @4
+241| send "&c&lSHOP&8: &7You need &c♦%formatNum(500)%&7 to buy this!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_c: "&c" @11
+	string.bukkit_c.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7You need " @23
+	string.bukkit_c: "&c♦%" @34
+	expression: "500" @48
+	string.bukkit_c: "%" @52
+	string.bukkit_7: "&7 to buy this!\"" @53
+	effect: " to " @69
+	variable: "_p" @74
+	!hint 38-47 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+243| format gui slot 1 with blaze rod named "&6Sellwand &8(&f1.1x&8)" with lore "&8Shop Item", "", "&7| &fCost&8: <##ffaa00>♦<##ffd900>%formatNum(500)%":
+	string: "\"" @42
+	string.bukkit_6: "&6Sellwand " @43
+	string.bukkit_8: "&8(" @54
+	string.bukkit_f: "&f1.1x" @57
+	string.bukkit_8: "&8)\"" @63
+	string: "\"" @78
+	string.bukkit_8: "&8Shop Item\"" @79
+	string: "\"\"" @93
+	string: "\"" @97
+	string.bukkit_7: "&7| " @98
+	string.bukkit_f: "&fCost" @102
+	string.bukkit_8: "&8: <##ffaa00>♦<##ffd900>%" @108
+	expression: "500" @144
+	string.bukkit_8: "%\"" @148
+	!hint 134-143 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 113-115 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 124-126 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-150 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-150 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+244| if {Gems::%{_p}%} >= 500:
+	keyword: "if " @4
+	variable: "Gems::%" @8
+	variable: "_p" @16
+	variable: "%" @19
+	condition: " >=" @21
+	expression: "500" @25
+245| send "&a&lSHOP&8: &7Purchased &f1x Sellwand (1.1x)&7!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_a: "&a" @11
+	string.bukkit_a.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7Purchased " @23
+	string.bukkit_f: "&f1x Sellwand (1.1x)" @35
+	string.bukkit_7: "&7!\"" @55
+	effect: " to " @59
+	variable: "_p" @64
+246| remove 500 from {Gems::%{_p}%}
+	effect: "remove" @5
+	expression: "500" @12
+	effect: "from " @16
+	variable: "Gems::%" @22
+	variable: "_p" @30
+	variable: "%" @33
+247| console command "givesellwand 1.1 %{_p}%"
+	expression: "console" @5
+	effect: "command " @13
+	string: "\"givesellwand 1.1 %" @21
+	variable: "_p" @41
+	string: "%\"" @44
+248| else:
+	keyword: "else" @4
+249| send "&c&lSHOP&8: &7You need &c♦%formatNum(750)%&7 to buy this!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_c: "&c" @11
+	string.bukkit_c.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7You need " @23
+	string.bukkit_c: "&c♦%" @34
+	expression: "750" @48
+	string.bukkit_c: "%" @52
+	string.bukkit_7: "&7 to buy this!\"" @53
+	effect: " to " @69
+	variable: "_p" @74
+	!hint 38-47 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+250| format gui slot 2 with blaze rod named "&6Sellwand &8(&f1.2x&8)" with lore "&8Shop Item", "", "&7| &fCost&8: <##ffaa00>♦<##ffd900>%formatNum(750)%":
+	string: "\"" @42
+	string.bukkit_6: "&6Sellwand " @43
+	string.bukkit_8: "&8(" @54
+	string.bukkit_f: "&f1.2x" @57
+	string.bukkit_8: "&8)\"" @63
+	string: "\"" @78
+	string.bukkit_8: "&8Shop Item\"" @79
+	string: "\"\"" @93
+	string: "\"" @97
+	string.bukkit_7: "&7| " @98
+	string.bukkit_f: "&fCost" @102
+	string.bukkit_8: "&8: <##ffaa00>♦<##ffd900>%" @108
+	expression: "750" @144
+	string.bukkit_8: "%\"" @148
+	!hint 134-143 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+	!warning 113-115 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!warning 124-126 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 3-150 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 3-150 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+251| if {Gems::%{_p}%} >= 750:
+	keyword: "if " @4
+	variable: "Gems::%" @8
+	variable: "_p" @16
+	variable: "%" @19
+	condition: " >=" @21
+	expression: "750" @25
+252| send "&a&lSHOP&8: &7Purchased &f1x Sellwand (1.2x)&7!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_a: "&a" @11
+	string.bukkit_a.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7Purchased " @23
+	string.bukkit_f: "&f1x Sellwand (1.2x)" @35
+	string.bukkit_7: "&7!\"" @55
+	effect: " to " @59
+	variable: "_p" @64
+253| remove 750 from {Gems::%{_p}%}
+	effect: "remove" @5
+	expression: "750" @12
+	effect: "from " @16
+	variable: "Gems::%" @22
+	variable: "_p" @30
+	variable: "%" @33
+254| console command "givesellwand 1.2 %{_p}%"
+	expression: "console" @5
+	effect: "command " @13
+	string: "\"givesellwand 1.2 %" @21
+	variable: "_p" @41
+	string: "%\"" @44
+255| else:
+	keyword: "else" @4
+256| send "&c&lSHOP&8: &7You need &c♦%formatNum(750)%&7 to buy this!" to {_p}
+	effect: "send " @5
+	string: "\"" @10
+	string.bukkit_c: "&c" @11
+	string.bukkit_c.bukkit_l: "&lSHOP" @13
+	string.bukkit_8: "&8: " @19
+	string.bukkit_7: "&7You need " @23
+	string.bukkit_c: "&c♦%" @34
+	expression: "750" @48
+	string.bukkit_c: "%" @52
+	string.bukkit_7: "&7 to buy this!\"" @53
+	effect: " to " @69
+	variable: "_p" @74
+	!hint 38-47 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+257| open last gui to {_p}
+	variable: "_p" @19
+	!hint 1-22 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+259| function purchase(i: item, p: player, pr: number, a: integer=1):
+	keyword: "function" @0
+	function.definition: "purchase" @9
+	parameter: "i" @18
+	type: "item" @21
+	parameter: "p" @27
+	type: "player" @30
+	parameter: "pr" @38
+	type: "number" @42
+	parameter: "a" @50
+	type.deprecated: "integer=1" @53
+260| if {bal::%{_p}%} >= {_pr}:
+	keyword: "if " @1
+	variable: "bal::%" @5
+	variable: "_p" @12
+	variable: "%" @15
+	condition: " >= " @17
+	variable: "_pr" @22
+261| give {_a} of {_i} to {_p}
+	effect: "give" @2
+	variable: "_a" @8
+	expression: "of " @12
+	variable: "_i" @16
+	effect: "to " @20
+	variable: "_p" @24
+262| send "&a&lSHOP&8: &7Purchased &f%{_a}%x %name of {_i} ? type of {_i}%&7!" to {_p}
+	effect: "send " @2
+	string: "\"" @7
+	string.bukkit_a: "&a" @8
+	string.bukkit_a.bukkit_l: "&lSHOP" @10
+	string.bukkit_8: "&8: " @16
+	string.bukkit_7: "&7Purchased " @20
+	string.bukkit_f: "&f%" @32
+	variable: "_a" @36
+	string.bukkit_f: "%x %" @39
+	expression: "name of " @43
+	variable: "_i" @52
+	expression: "?" @56
+	type: "type" @58
+	expression: "of " @63
+	variable: "_i" @67
+	string.bukkit_f: "%" @70
+	string.bukkit_7: "&7!\"" @71
+	effect: " to " @75
+	variable: "_p" @80
+263| remove {_pr} from {bal::%{_p}%}
+	effect: "remove " @2
+	variable: "_pr" @10
+	effect: " from " @14
+	variable: "bal::%" @21
+	variable: "_p" @28
+	variable: "%" @31
+264| else:
+	keyword: "else" @1
+265| send "&c&lSHOP&8: &7You need &c$%formatNum({_pr})%&7 to buy this!" to {_p}
+	effect: "send " @2
+	string: "\"" @7
+	string.bukkit_c: "&c" @8
+	string.bukkit_c.bukkit_l: "&lSHOP" @10
+	string.bukkit_8: "&8: " @16
+	string.bukkit_7: "&7You need " @20
+	string.bukkit_c: "&c$%" @31
+	variable: "_pr" @46
+	string.bukkit_c: "%" @51
+	string.bukkit_7: "&7 to buy this!\"" @52
+	effect: " to " @68
+	variable: "_p" @73
+	!hint 35-44 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+266| function gempurchase(i: item, p: player, pr: number, a: integer=1):
+	keyword: "function" @0
+	function.definition: "gempurchase" @9
+	parameter: "i" @21
+	type: "item" @24
+	parameter: "p" @30
+	type: "player" @33
+	parameter: "pr" @41
+	type: "number" @45
+	parameter: "a" @53
+	type.deprecated: "integer=1" @56
+267| if {Gems::%{_p}%} >= {_pr}:
+	keyword: "if " @1
+	variable: "Gems::%" @5
+	variable: "_p" @13
+	variable: "%" @16
+	condition: " >= " @18
+	variable: "_pr" @23
+268| give {_a} of {_i} to {_p}
+	effect: "give" @2
+	variable: "_a" @8
+	expression: "of " @12
+	variable: "_i" @16
+	effect: "to " @20
+	variable: "_p" @24
+269| send "&a&lSHOP&8: &7Purchased &f%{_a}%x %name of {_i} ? type of {_i}%&7!" to {_p}
+	effect: "send " @2
+	string: "\"" @7
+	string.bukkit_a: "&a" @8
+	string.bukkit_a.bukkit_l: "&lSHOP" @10
+	string.bukkit_8: "&8: " @16
+	string.bukkit_7: "&7Purchased " @20
+	string.bukkit_f: "&f%" @32
+	variable: "_a" @36
+	string.bukkit_f: "%x %" @39
+	expression: "name of " @43
+	variable: "_i" @52
+	expression: "?" @56
+	type: "type" @58
+	expression: "of " @63
+	variable: "_i" @67
+	string.bukkit_f: "%" @70
+	string.bukkit_7: "&7!\"" @71
+	effect: " to " @75
+	variable: "_p" @80
+270| remove {_pr} from {Gems::%{_p}%}
+	effect: "remove " @2
+	variable: "_pr" @10
+	effect: " from " @14
+	variable: "Gems::%" @21
+	variable: "_p" @29
+	variable: "%" @32
+271| else:
+	keyword: "else" @1
+272| send "&c&lSHOP&8: &7You need &c♦%formatNum({_pr})%&7 to buy this!" to {_p}
+	effect: "send " @2
+	string: "\"" @7
+	string.bukkit_c: "&c" @8
+	string.bukkit_c.bukkit_l: "&lSHOP" @10
+	string.bukkit_8: "&8: " @16
+	string.bukkit_7: "&7You need " @20
+	string.bukkit_c: "&c♦%" @31
+	variable: "_pr" @46
+	string.bukkit_c: "%" @51
+	string.bukkit_7: "&7 to buy this!\"" @52
+	effect: " to " @68
+	variable: "_p" @73
+	!hint 35-44 [IntelliSkript->Function->Not Found] can't find a function named 'formatNum'
+273| command shop:
+	keyword: "command" @0
+	pattern: "shop" @8
+274| trigger:
+	keyword: "trigger" @1
+275| shop(player)
+	function: "shop" @2
+	expression: "player" @7
+277| on npc right click:
+	event: "on npc right click" @0
+278| npc is 2:
+	condition: "npc is" @1
+	expression: "2" @8
+279| shop(player)
+	function: "shop" @2
+	expression: "player" @7

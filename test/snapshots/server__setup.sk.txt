@@ -1,0 +1,354 @@
+2| command /setup server:
+	keyword: "command" @0
+	pattern: "/setup server" @8
+3| permission: johnsserver.setup
+	keyword: "permission" @4
+4| trigger:
+	keyword: "trigger" @4
+5| set line 18 in file "server.properties" to "online-mode=false"
+	effect: "set" @8
+	expression: "line" @12
+	expression: "18" @17
+	expression: "in file " @20
+	string: "\"server.properties\"" @28
+	effect: "to " @48
+	string: "\"online-mode=false\"" @51
+6| set {_propertiesfile::*} to file contents of "server.properties"
+	effect: "set " @8
+	variable: "_propertiesfile::*" @13
+	effect: " to" @32
+	expression: "file contents of " @36
+	string: "\"server.properties\"" @53
+7| set line 22 in file "server.properties" to "view-distance=6"
+	effect: "set" @8
+	expression: "line" @12
+	expression: "22" @17
+	expression: "in file " @20
+	string: "\"server.properties\"" @28
+	effect: "to " @48
+	string: "\"view-distance=6\"" @51
+8| #set line 18 in file "server.properties" to "online-mode=false"
+	comment: "#set line 18 in file \"server.properties\" to \"online-mode=false\"" @8
+10| #set line 10 in file "plugins/GlobalExecute/config.yml" to "PORT: 41006"
+	comment: "#set line 10 in file \"plugins/GlobalExecute/config.yml\" to \"PORT: 41006\" " @8
+11| #set line 13 in file "plugins/GlobalExecute/config.yml" to "PASSWORD: xwyRpaPzZL"
+	comment: "#set line 13 in file \"plugins/GlobalExecute/config.yml\" to \"PASSWORD: xwyRpaPzZL\"" @8
+12| #set line 20 in file "plugins/GlobalExecute/config.yml" to "NAME: %{-servername}%"
+	comment: "#set line 20 in file \"plugins/GlobalExecute/config.yml\" to \"NAME: %{-servername}%\"" @8
+13| #set line 29 in file "plugins/GlobalExecute/config.yml" to "    enabled: true"
+	comment: "#set line 29 in file \"plugins/GlobalExecute/config.yml\" to \"    enabled: true\"" @8
+14| #set line 30 in file "plugins/GlobalExecute/config.yml" to "    interval: 60"
+	comment: "#set line 30 in file \"plugins/GlobalExecute/config.yml\" to \"    interval: 60\"" @8
+15| #set line 31 in file "plugins/GlobalExecute/config.yml" to "    attempts: -1"
+	comment: "#set line 31 in file \"plugins/GlobalExecute/config.yml\" to \"    attempts: -1\"" @8
+16| #send "%{-port}%" to player
+	comment: "#send \"%{-port}%\" to player" @8
+17| #set yml value "PORT" from file "plugins/GlobalExecute/config.yml" to 41006
+	comment: "#set yml value \"PORT\" from file \"plugins/GlobalExecute/config.yml\" to 41006" @8
+18| #set yml value "PASSWORD" from file "plugins/GlobalExecute/config.yml" to "xwyRpaPzZL"
+	comment: "#set yml value \"PASSWORD\" from file \"plugins/GlobalExecute/config.yml\" to \"xwyRpaPzZL\"" @8
+19| #set yml value "NAME" from file "plugins/GlobalExecute/config.yml" to {-servername}
+	comment: "#set yml value \"NAME\" from file \"plugins/GlobalExecute/config.yml\" to {-servername}" @8
+20| #set yml value "auto-reconnect.enabled" from file "plugins/GlobalExecute/config.yml" to true
+	comment: "#set yml value \"auto-reconnect.enabled\" from file \"plugins/GlobalExecute/config.yml\" to true" @8
+21| #set yml value "auto-reconnect.interval" from file "plugins/GlobalExecute/config.yml" to 60
+	comment: "#set yml value \"auto-reconnect.interval\" from file \"plugins/GlobalExecute/config.yml\" to 60" @8
+22| #set yml value "auto-reconnect.attempts" from file "plugins/GlobalExecute/config.yml" to -1
+	comment: "#set yml value \"auto-reconnect.attempts\" from file \"plugins/GlobalExecute/config.yml\" to -1" @8
+24| #replace lines matching "port:.*" with "port: 41008" in file "plugins/Skungee/config.yml"
+	comment: "#replace lines matching \"port:.*\" with \"port: 41008\" in file \"plugins/Skungee/config.yml\"" @8
+26| replace lines matching "  Password: .*" with "  Password: ""lX0zR122NdgIZfIhhqmau0xgKSce9YFOtV2CgREeoOHkLqQxSA906We6JlAflUj9EXqB3yDyfLnIvk7""" in file "plugins/RediSkript/config.yml"
+	string: "\"  Password: .*\"" @31
+	string: "\"  Password: \"\"lX0zR122NdgIZfIhhqmau0xgKSce9YFOtV2CgREeoOHkLqQxSA906We6JlAflUj9EXqB3yDyfLnIvk7\"\"\"" @53
+	string: "\"plugins/RediSkript/config.yml\"" @159
+	!hint 8-190 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+27| replace lines matching " - ""server.*" with " - ""server%{-servername}%""" in file "plugins/RediSkript/config.yml"
+	string: "\" - \"\"server.*\"" @31
+	string: "\" - \"\"server%" @52
+	variable: "-servername" @66
+	string: "%\"\"\"" @78
+	string: "\"plugins/RediSkript/config.yml\"" @91
+	!hint 8-122 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+29| set yml value "Experiment_WebhookChatMessageDelivery" from file "plugins/DiscordSRV/config.yml" to true
+	effect: "set" @8
+	expression: "yml value " @12
+	string: "\"Experiment_WebhookChatMessageDelivery\"" @22
+	expression: " from file " @61
+	string: "\"plugins/DiscordSRV/config.yml\"" @72
+	effect: "to" @104
+	expression: "true" @107
+31| set yml value "server" from file "plugins/LuckPerms/config.yml" to {-servername}
+	effect: "set" @8
+	expression: "yml value " @12
+	string: "\"server\"" @22
+	expression: " from file " @30
+	string: "\"plugins/LuckPerms/config.yml\"" @41
+	effect: "to " @72
+	variable: "-servername" @76
+32| set yml value "data.username" from file "plugins/LuckPerms/config.yml" to "luckperms"
+	effect: "set" @8
+	expression: "yml value " @12
+	string: "\"data.username\"" @22
+	expression: " from file " @37
+	string: "\"plugins/LuckPerms/config.yml\"" @48
+	effect: "to " @79
+	string: "\"luckperms\"" @82
+33| set yml value "data.password" from file "plugins/LuckPerms/config.yml" to "lp69mdbadm"
+	effect: "set" @8
+	expression: "yml value " @12
+	string: "\"data.password\"" @22
+	expression: " from file " @37
+	string: "\"plugins/LuckPerms/config.yml\"" @48
+	effect: "to " @79
+	string: "\"lp69mdbadm\"" @82
+34| set yml value "storage-method" from file "plugins/LuckPerms/config.yml" to "mariadb"
+	effect: "set" @8
+	expression: "yml value " @12
+	string: "\"storage-method\"" @22
+	expression: " from file " @38
+	string: "\"plugins/LuckPerms/config.yml\"" @49
+	effect: "to " @80
+	string: "\"mariadb\"" @83
+36| run bash lines "cp ""/home/shared files/paper/targets/server/plugins/DiscordSRV/config.yml"" ""plugins/DiscordSRV/config.yml"""
+	string: "\"cp \"\"/home/shared files/paper/targets/server/plugins/DiscordSRV/config.yml\"\" \"\"plugins/DiscordSRV/config.yml\"\"\"" @23
+	!hint 8-135 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+37| #Files.copy("/home/shared files/paper/targets/server/plugins/DiscordSRV/config.yml", "plugins/DiscordSRV/config.yml", StandardCopyOption.REPLACE_EXISTING)
+	comment: "#Files.copy(\"/home/shared files/paper/targets/server/plugins/DiscordSRV/config.yml\", \"plugins/DiscordSRV/config.yml\", StandardCopyOption.REPLACE_EXISTING)" @8
+38| #copy file "../../shared files/paper/targets/server/plugins/DiscordSRV/config.yml" to "plugins/DiscordSRV/config.yml"
+	comment: "#copy file \"../../shared files/paper/targets/server/plugins/DiscordSRV/config.yml\" to \"plugins/DiscordSRV/config.yml\"" @8
+39| set yml value "BotToken" from file "plugins/DiscordSRV/config.yml" to {-bottoken}
+	effect: "set" @8
+	expression: "yml value " @12
+	string: "\"BotToken\"" @22
+	expression: " from file " @32
+	string: "\"plugins/DiscordSRV/config.yml\"" @43
+	effect: "to " @75
+	variable: "-bottoken" @79
+40| set yml value "Channels.global" from file "plugins/DiscordSRV/config.yml" to "%{-globalchannelid}%"
+	effect: "set" @8
+	expression: "yml value " @12
+	string: "\"Channels.global\"" @22
+	expression: " from file " @39
+	string: "\"plugins/DiscordSRV/config.yml\"" @50
+	effect: "to " @82
+	string: "\"%" @85
+	variable: "-globalchannelid" @88
+	string: "%\"" @105
+41| set yml value "Channels.network" from file "plugins/DiscordSRV/config.yml" to "%{-networkchannelid}%"
+	effect: "set" @8
+	expression: "yml value " @12
+	string: "\"Channels.network\"" @22
+	expression: " from file " @40
+	string: "\"plugins/DiscordSRV/config.yml\"" @51
+	effect: "to " @83
+	string: "\"%" @86
+	variable: "-networkchannelid" @89
+	string: "%\"" @107
+42| senddebug "%{-globalchannelid}%"
+	string: "\"%" @18
+	variable: "-globalchannelid" @21
+	string: "%\"" @38
+	!hint 8-40 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+43| set yml value "DiscordConsoleChannelId" from file "plugins/DiscordSRV/config.yml" to {-consolechannelid}
+	effect: "set" @8
+	expression: "yml value " @12
+	string: "\"DiscordConsoleChannelId\"" @22
+	expression: " from file " @47
+	string: "\"plugins/DiscordSRV/config.yml\"" @58
+	effect: "to " @90
+	variable: "-consolechannelid" @94
+45| if {-servername} is "hub":
+	keyword: "if " @8
+	variable: "-servername" @12
+	condition: " is " @24
+	string: "\"hub\"" @28
+46| replace lines matching "GroupRoleSynchronizationGroupsAndRolesToSync:.*" with "GroupRoleSynchronizationGroupsAndRolesToSync: {""banned"": ""882154003822166098"", ""novice"": ""1021359477540266016"", ""member"": ""1021872238489772033"", ""trusted"": ""1021352289518243891"", ""storyteller"": ""1021699522398797824"", ""elite"": ""1021339975406587964"", ""builder"": ""1021346538338930729"", ""veteran"": ""1021345466396442727"", ""staff"": ""1021340439481171978"", ""dev"": ""1021363037887791144"", ""admin"": ""1021338241594576917"",""donor"":""1021340074337652746"",""booster"":""881933151490941069"", ""vip"": ""1021345887022231583"", ""hero"": ""1021873408885149747"", ""legend"": ""1021352172593627136""}" in file "plugins/DiscordSRV/synchronization.yml"
+	string: "\"GroupRoleSynchronizationGroupsAndRolesToSync:.*\"" @35
+	string: "\"GroupRoleSynchronizationGroupsAndRolesToSync: {\"\"banned\"\": \"\"882154003822166098\"\", \"\"novice\"\": \"\"1021359477540266016\"\", \"\"member\"\": \"\"1021872238489772033\"\", \"\"trusted\"\": \"\"1021352289518243891\"\", \"\"storyteller\"\": \"\"1021699522398797824\"\", \"\"elite\"\": \"\"1021339975406587964\"\", \"\"builder\"\": \"\"1021346538338930729\"\", \"\"veteran\"\": \"\"1021345466396442727\"\", \"\"staff\"\": \"\"1021340439481171978\"\", \"\"dev\"\": \"\"1021363037887791144\"\", \"\"admin\"\": \"\"1021338241594576917\"\",\"\"donor\"\":\"\"1021340074337652746\"\",\"\"booster\"\":\"\"881933151490941069\"\", \"\"vip\"\": \"\"1021345887022231583\"\", \"\"hero\"\": \"\"1021873408885149747\"\", \"\"legend\"\": \"\"1021352172593627136\"\"}\"" @90
+	string: "\"plugins/DiscordSRV/synchronization.yml\"" @730
+	!hint 12-770 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+47| replace lines matching "NicknameSynchronizationEnabled:.*" with "NicknameSynchronizationEnabled: true" in file "plugins/DiscordSRV/synchronization.yml"
+	string: "\"NicknameSynchronizationEnabled:.*\"" @35
+	string: "\"NicknameSynchronizationEnabled: true\"" @76
+	string: "\"plugins/DiscordSRV/synchronization.yml\"" @123
+	!hint 12-163 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+48| else:
+	keyword: "else" @8
+49| replace lines matching "GroupRoleSynchronizationGroupsAndRolesToSync:.*" with "GroupRoleSynchronizationGroupsAndRolesToSync: {}" in file "plugins/DiscordSRV/synchronization.yml"
+	string: "\"GroupRoleSynchronizationGroupsAndRolesToSync:.*\"" @35
+	string: "\"GroupRoleSynchronizationGroupsAndRolesToSync: {}\"" @90
+	string: "\"plugins/DiscordSRV/synchronization.yml\"" @149
+	!hint 12-189 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+50| replace lines matching "NicknameSynchronizationEnabled:.*" with "NicknameSynchronizationEnabled: false" in file "plugins/DiscordSRV/synchronization.yml"
+	string: "\"NicknameSynchronizationEnabled:.*\"" @35
+	string: "\"NicknameSynchronizationEnabled: false\"" @76
+	string: "\"plugins/DiscordSRV/synchronization.yml\"" @124
+	!hint 12-164 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+52| #send "%yml value "Database.Type" from file "plugins/Plan/config.yml"%"
+	comment: "#send \"%yml value \"Database.Type\" from file \"plugins/Plan/config.yml\"%\"" @8
+54| #the plan yaml files aren't able to be read by skutilities
+	comment: "#the plan yaml files aren't able to be read by skutilities" @8
+55| replace lines matching ".*Type:.*" with "    Type: MySQL" in file "plugins/Plan/config.yml"
+	string: "\".*Type:.*\"" @31
+	string: "\"    Type: MySQL\"" @48
+	string: "\"plugins/Plan/config.yml\"" @74
+	!hint 8-99 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+56| replace lines matching ".*User:.*" with "        User: serverproxy_plan" in file "plugins/Plan/config.yml"
+	string: "\".*User:.*\"" @31
+	string: "\"        User: serverproxy_plan\"" @48
+	string: "\"plugins/Plan/config.yml\"" @89
+	!hint 8-114 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+57| replace lines matching ".*Password:.*" with "        Password: M7tp6eB3Z" in file "plugins/Plan/config.yml"
+	string: "\".*Password:.*\"" @31
+	string: "\"        Password: M7tp6eB3Z\"" @52
+	string: "\"plugins/Plan/config.yml\"" @90
+	!hint 8-115 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+58| replace lines matching "        Database:.*" with "        Database: serverproxy_plan" in file "plugins/Plan/config.yml"
+	string: "\"        Database:.*\"" @31
+	string: "\"        Database: serverproxy_plan\"" @58
+	string: "\"plugins/Plan/config.yml\"" @103
+	!hint 8-128 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+59| replace lines matching ".*ServerName:.*" with "    ServerName: %{-servername}%" in file "plugins/Plan/config.yml"
+	string: "\".*ServerName:.*\"" @31
+	string: "\"    ServerName: %" @54
+	variable: "-servername" @73
+	string: "%\"" @85
+	string: "\"plugins/Plan/config.yml\"" @96
+	!hint 8-121 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+60| replace lines matching ".*Accept_GeoLite2_EULA:.*" with "    Accept_GeoLite2_EULA: true" in file "plugins/Plan/config.yml"
+	string: "\".*Accept_GeoLite2_EULA:.*\"" @31
+	string: "\"    Accept_GeoLite2_EULA: true\"" @64
+	string: "\"plugins/Plan/config.yml\"" @105
+	!hint 8-130 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+62| if {-servername} matches "minigames|anarchy|survival":
+	keyword: "if " @8
+	variable: "-servername" @12
+	condition: " matches " @24
+	string: "\"minigames|anarchy|survival\"" @33
+63| set {_memoryneeded} to 5
+	effect: "set " @12
+	variable: "_memoryneeded" @17
+	effect: " to" @31
+	expression: "5" @35
+64| else:
+	keyword: "else" @8
+65| set {_memoryneeded} to 3
+	effect: "set " @12
+	variable: "_memoryneeded" @17
+	effect: " to" @31
+	expression: "3" @35
+66| delete file "start.sh"
+	effect: "delete file " @8
+	string: "\"start.sh\"" @20
+67| create file "start.sh"
+	effect: "create file " @8
+	string: "\"start.sh\"" @20
+69| write "java -Xms%{_memoryneeded}%G -Xmx%{_memoryneeded}%G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs -Daikars.new.flags=true -jar paper.jar nogui" at line 1 to file "start.sh"
+	effect: "write " @8
+	string: "\"java -Xms%" @14
+	variable: "_memoryneeded" @26
+	string: "%G -Xmx%" @40
+	variable: "_memoryneeded" @49
+	string: "%G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs -Daikars.new.flags=true -jar paper.jar nogui\"" @63
+	effect: " at line" @634
+	expression: "1" @643
+	effect: "to file " @645
+	string: "\"start.sh\"" @653
+70| if {-servername} is "manhunt":
+	keyword: "if " @8
+	variable: "-servername" @12
+	condition: " is " @24
+	string: "\"manhunt\"" @28
+71| senddebug "checking"
+	string: "\"checking\"" @22
+	!hint 12-32 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+73| write "rm -r world" at line 2 to file "start.sh"
+	effect: "write " @12
+	string: "\"rm -r world\"" @18
+	effect: " at line" @31
+	expression: "2" @40
+	effect: "to file " @42
+	string: "\"start.sh\"" @50
+74| write "rm -r world_nether" at line 3 to file "start.sh"
+	effect: "write " @12
+	string: "\"rm -r world_nether\"" @18
+	effect: " at line" @38
+	expression: "3" @47
+	effect: "to file " @49
+	string: "\"start.sh\"" @57
+75| write "rm -r world_the_end" at line 4 to file "start.sh"
+	effect: "write " @12
+	string: "\"rm -r world_the_end\"" @18
+	effect: " at line" @39
+	expression: "4" @48
+	effect: "to file " @50
+	string: "\"start.sh\"" @58
+76| #set {_currentline} to 4
+	comment: "#set {_currentline} to 4" @12
+77| #else:
+	comment: "#else:" @8
+78| #    set {_currentline} to 1
+	comment: "#    set {_currentline} to 1" @8
+79| #write "java -Xms%{_memoryneeded}%G -Xmx%{_memoryneeded}%G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:MaxGCPauseMillis=50 -XX:+DisableExplicitGC -XX:TargetSurvivorRatio=90 -XX:G1NewSizePercent=50 -XX:G1MaxNewSizePercent=80 -XX:InitiatingHeapOccupancyPercent=10 -XX:G1MixedGCLiveThresholdPercent=50 -jar paper.jar" at line 1 to file "start.sh"
+	comment: "#write \"java -Xms%{_memoryneeded}%G -Xmx%{_memoryneeded}%G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:MaxGCPauseMillis=50 -XX:+DisableExplicitGC -XX:TargetSurvivorRatio=90 -XX:G1NewSizePercent=50 -XX:G1MaxNewSizePercent=80 -XX:InitiatingHeapOccupancyPercent=10 -XX:G1MixedGCLiveThresholdPercent=50 -jar paper.jar\" at line 1 to file \"start.sh\"" @8
+80| run bash command "chmod u+x start.sh"
+	effect: "run bash command " @8
+	string: "\"chmod u+x start.sh\"" @25
+81| send "&6gave your server &b%{_memoryneeded}% &6gigs of RAM"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_6: "&6gave your server " @14
+	string.bukkit_b: "&b%" @33
+	variable: "_memoryneeded" @37
+	string.bukkit_b: "% " @51
+	string.bukkit_6: "&6gigs of RAM\"" @53
+82| send "&6set view distance to &b6"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_6: "&6set view distance to " @14
+	string.bukkit_b: "&b6\"" @37
+84| #replace lines matching ".*servername.*" with "  - ""server%{-servername}%""" in file "plugins/RediSkript/config.yml"
+	comment: "#replace lines matching \".*servername.*\" with \"  - \"\"server%{-servername}%\"\"\" in file \"plugins/RediSkript/config.yml\"" @8
+86| command /findinvite:
+	keyword: "command" @0
+	pattern: "/findinvite" @8
+87| trigger:
+	keyword: "trigger" @4
+88| #create new invite in (channel with id "867887258903248909") and store it in {-invite}
+	comment: "#create new invite in (channel with id \"867887258903248909\") and store it in {-invite}" @8
+89| #senddebug "invite: %{-invite}%"
+	comment: "#senddebug \"invite: %{-invite}%\"" @8
+90| #retrieve last 50 messages from (channel with id "867887258903248909") and store them in {-msg::*}
+	comment: "#retrieve last 50 messages from (channel with id \"867887258903248909\") and store them in {-msg::*}" @8
+91| #senddebug "messages: %{-msg::*}%"
+	comment: "#senddebug \"messages: %{-msg::*}%\"" @8
+92| #purge {-msg::*}
+	comment: "#purge {-msg::*}" @8
+94| set {_guild} to guild with id "1234567"
+	effect: "set " @8
+	variable: "_guild" @13
+	effect: " to" @20
+	expression: "guild with id " @24
+	string: "\"1234567\"" @38
+95| {_guild}.leave().queue()
+	variable: "_guild" @9
+	function: "leave" @17
+	function: "queue" @25
+	!hint 8-32 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+96| set {_member} to member with id "881885721391140876" in {_guild}
+	effect: "set " @8
+	variable: "_member" @13
+	effect: " to" @21
+	expression: "member with id " @25
+	string: "\"881885721391140876\"" @40
+	expression: " in " @60
+	variable: "_guild" @65
+97| senddebug "guild: %{_guild}% member: %{-member}%"
+	string: "\"guild: %" @18
+	variable: "_guild" @28
+	string: "% member: %" @35
+	variable: "-member" @47
+	string: "%\"" @55
+	!hint 8-57 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+98| #kick discord {_member} due to "you were not allowed to invite me."
+	comment: "#kick discord {_member} due to \"you were not allowed to invite me.\"" @8

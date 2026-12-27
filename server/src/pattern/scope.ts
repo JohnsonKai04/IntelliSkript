@@ -304,9 +304,10 @@ export class Scope {
 	 * @param index
 	 * @param argumentIndex
 	 * @param parentMatchNode
+	 * @param isRequiredMatch when passed, only results which contain a submatch that passes this test are accepted
 	 * @returns
 	 */
-	getMatchingPatternPart(startNodes: MatchProgress[], maxSteps = maxMatchSteps): MatchResult | undefined {
+	getMatchingPatternPart(startNodes: MatchProgress[], maxSteps = maxMatchSteps, isRequiredMatch?: (match: PatternMatch) => boolean): MatchResult | undefined {
 		interface richProgress {
 			progress: MatchProgress, previous?: richProgress
 		};
@@ -315,7 +316,9 @@ export class Scope {
 		const getStateKey = (progress: MatchProgress): string => {
 			let id = nodeIds.get(progress.currentNode);
 			if (id === undefined) nodeIds.set(progress.currentNode, id = nodeIds.size);
-			const key = id + (progress.currentNode === progress.rootNode ? 'r' : '') + ',' + progress.patternType;
+			const key = id + (progress.currentNode === progress.rootNode ? 'r' : '') + ',' + progress.patternType +
+				//the same text can be matched with and without the required submatch
+				(isRequiredMatch && progress.subMatches.some(isRequiredMatch) ? '!' : '');
 			return progress.parent ? key + '|' + getStateKey(progress.parent) : key;
 		};
 		/**the steps which have been taken already. the same step can be reached in a lot of ways: (a + b) + c and a + (b + c) for example.
@@ -330,7 +333,7 @@ export class Scope {
 			visitedStates.add(state);
 			if (maxSteps-- <= 0) return undefined;
 			const nextSteps = this.stepTreeNode(currentProgress.progress);
-			if (currentProgress.progress.result) {
+			if (currentProgress.progress.result && (!isRequiredMatch || isRequiredMatch(currentProgress.progress.result.fullMatch))) {
 				const result = currentProgress.progress.result;
 				for (let step: richProgress | undefined = currentProgress; step; step = step.previous)
 					result.nodesPassed.push(step.progress.currentNode);
@@ -368,11 +371,11 @@ export class Scope {
 		return startNodes;
 	}
 	//the tree should be compiled before this method is called
-	getPatternMatch(testPattern: SkriptPatternCall): MatchResult | undefined {
-		const match = this.getMatchingPatternPart(this.getStartNodes(testPattern));
+	getPatternMatch(testPattern: SkriptPatternCall, isRequiredMatch?: (match: PatternMatch) => boolean): MatchResult | undefined {
+		const match = this.getMatchingPatternPart(this.getStartNodes(testPattern), maxMatchSteps, isRequiredMatch);
 		//'and' and commas can be a part of a pattern too. so only try lists when there's no pattern which matches the text as is.
 		if (!match && /, ?| (?:and|or|nor) /.test(testPattern.pattern))
-			return this.getMatchingPatternPart(this.getStartNodes(testPattern, true));
+			return this.getMatchingPatternPart(this.getStartNodes(testPattern, true), maxMatchSteps, isRequiredMatch);
 		return match;
 	}
 

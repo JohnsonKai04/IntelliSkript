@@ -41,5 +41,12 @@ export default tseslint.config(
 				}
 			]
 		}
+	},
+	{
+		//the tests run in node
+		files: ['test/**/*.mjs'],
+		languageOptions: {
+			globals: { clearTimeout: 'readonly', console: 'readonly', performance: 'readonly', process: 'readonly', setTimeout: 'readonly' }
+		}
 	}
 );

@@ -1,0 +1,1054 @@
+1| offline player property profile %string%:
+	type: "offline player" @0
+	keyword: " property " @14
+	pattern.definition: "profile %" @24
+	type: "string" @33
+	pattern.definition: "%" @39
+2| get:
+	keyword: "get" @4
+3| return {db1_profile::%uuid of expr-1%::%expr-2%}
+	effect: "return " @8
+	variable: "db1_profile::%" @16
+	variable: "%::%" @44
+	variable: "%" @54
+4| set:
+	keyword: "set" @4
+5| set network wide variable "profile::%uuid of expr-1%::%expr-2%" to the change value
+	string: "\"profile::%" @34
+	string: "%::%" @59
+	string: "%\"" @69
+	!hint 8-91 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+7| command /profile [<offline player>]:
+	keyword: "command" @0
+	pattern: "/profile [<" @8
+	type: "offline player" @19
+	pattern: ">]" @33
+8| trigger:
+	keyword: "trigger" @4
+9| if arg 1 is set:
+	keyword: "if " @8
+	expression: "arg 1" @11
+	condition: "is" @17
+	expression: "set" @20
+10| set {_profileplayer} to arg 1
+	effect: "set " @12
+	variable: "_profileplayer" @17
+	effect: " to" @32
+	expression: "arg 1" @36
+11| else:
+	keyword: "else" @8
+12| set {_profileplayer} to player
+	effect: "set " @12
+	variable: "_profileplayer" @17
+	effect: " to" @32
+	type: "player" @36
+13| #set {_profile::*} to {_profileplayer}'s profile
+	comment: "#set {_profile::*} to {_profileplayer}'s profile" @8
+14| #senddebug "%arg 1's profile "pronouns"%"
+	comment: "#senddebug \"%arg 1's profile \"pronouns\"%\"" @8
+15| #set {_pronouns} to {db1_profile::%uuid of arg 1%::pronouns}
+	comment: "#set {_pronouns} to {db1_profile::%uuid of arg 1%::pronouns}" @8
+16| send {db1_separator}
+	effect: "send " @8
+	variable: "db1_separator" @14
+17| send "&dprofile of %{_profileplayer}'s full axo name%"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_d: "&dprofile of %" @14
+	variable: "_profileplayer" @29
+	string.bukkit_d: "%\"" @60
+18| send formatted "&cI&dG&6N&f: &b&l%{_profileplayer}%"
+	effect: "send" @8
+	expression: "formatted " @13
+	string: "\"" @23
+	string.bukkit_c: "&cI" @24
+	string.bukkit_d: "&dG" @27
+	string.bukkit_6: "&6N" @30
+	string.bukkit_f: "&f: " @33
+	string.bukkit_b: "&b" @37
+	string.bukkit_b.bukkit_l: "&l%" @39
+	variable: "_profileplayer" @43
+	string.bukkit_b.bukkit_l: "%\"" @58
+19| set {_pronouns} to {_profileplayer}'s profile "pronouns"
+	variable: "_pronouns" @13
+	variable: "_profileplayer" @28
+	string: "\"pronouns\"" @54
+	!hint 8-64 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+20| if {_pronouns} is set:
+	keyword: "if " @8
+	variable: "_pronouns" @12
+	condition: " is set" @22
+21| send "&5pro&dnouns&f: &b&l%{_pronouns}%"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_5: "&5pro" @18
+	string.bukkit_d: "&dnouns" @23
+	string.bukkit_f: "&f: " @30
+	string.bukkit_b: "&b" @34
+	string.bukkit_b.bukkit_l: "&l%" @36
+	variable: "_pronouns" @40
+	string.bukkit_b.bukkit_l: "%\"" @50
+22| set {_about} to {_profileplayer}'s profile "about"
+	variable: "_about" @13
+	variable: "_profileplayer" @25
+	string: "\"about\"" @51
+	!hint 8-58 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+23| if {_about} is set:
+	keyword: "if " @8
+	variable: "_about" @12
+	condition: " is set" @19
+24| send "&3ab&bout&f: &b&l%{_profileplayer}'s profile "about"%"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_3: "&3ab" @18
+	string.bukkit_b: "&bout" @22
+	string.bukkit_f: "&f: " @27
+	string.bukkit_b: "&b" @31
+	string.bukkit_b.bukkit_l: "&l%" @33
+	variable: "_profileplayer" @37
+	string: "\"about\"" @63
+	string.bukkit_b.bukkit_l: "%\"" @70
+25| send "&ea&6x&cp: &b&l%({_profileplayer}'s axp) axp as levels%&d levels"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_e: "&ea" @14
+	string.bukkit_6: "&6x" @17
+	string.bukkit_c: "&cp: " @20
+	string.bukkit_b: "&b" @25
+	string.bukkit_b.bukkit_l: "&l%" @27
+	variable: "_profileplayer" @32
+	string.bukkit_b.bukkit_l: "%" @68
+	string.bukkit_d: "&d levels\"" @69
+27| set {_servers::*} to network wide list "profile::%uuid of {_profileplayer}%::smps"
+	variable: "_servers::*" @13
+	string: "\"profile::%" @47
+	expression: "uuid of " @58
+	variable: "_profileplayer" @67
+	string: "%::smps\"" @82
+	!hint 8-90 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+28| size of {_servers::*} > 0:
+	expression: "size of " @8
+	variable: "_servers::*" @17
+	expression: ">" @30
+	expression: "0" @32
+29| send formatted "<run command:/server %{_servers::1}%>&eowner of %{_servers::*}% [JOIN]"
+	effect: "send" @12
+	expression: "formatted " @17
+	string: "\"<run command:/server %" @27
+	variable: "_servers::1" @51
+	string: "%>" @63
+	string.bukkit_e: "&eowner of %" @65
+	variable: "_servers::*" @78
+	string.bukkit_e: "% [JOIN]\"" @90
+31| loop {db1_profile::%uuid of {_profileplayer}%::friends::*}:
+	keyword: "loop " @8
+	variable: "db1_profile::%" @14
+	expression: "uuid of " @28
+	variable: "_profileplayer" @37
+	variable: "%::friends::*" @52
+32| set {_currentfriend} to loop-value parsed as offline player
+	effect: "set " @12
+	variable: "_currentfriend" @17
+	effect: " to" @32
+	expression: "loop-value" @36
+	expression: "parsed as" @47
+	type: "offline player" @57
+33| add {_currentfriend}'s profile name to {_friendentries::*}
+	variable: "_currentfriend" @17
+	variable: "_friendentries::*" @52
+	!hint 12-70 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+34| #add "<tooltip:&dprofile of %{_currentfriend}'s full axo name%><run command:/profile %{_currentfriend}%>%{_currentfriend}'s full axo name%" to {_friendentries::*}
+	comment: "#add \"<tooltip:&dprofile of %{_currentfriend}'s full axo name%><run command:/profile %{_currentfriend}%>%{_currentfriend}'s full axo name%\" to {_friendentries::*}" @12
+36| send formatted "&df&cr&6i&ee&an&bd&3s&f: %join {_friendentries::*} by ", "%"
+	effect: "send" @8
+	expression: "formatted " @13
+	string: "\"" @23
+	string.bukkit_d: "&df" @24
+	string.bukkit_c: "&cr" @27
+	string.bukkit_6: "&6i" @30
+	string.bukkit_e: "&ee" @33
+	string.bukkit_a: "&an" @36
+	string.bukkit_b: "&bd" @39
+	string.bukkit_3: "&3s" @42
+	string.bukkit_f: "&f: %" @45
+	expression: "join " @50
+	variable: "_friendentries::*" @56
+	expression: " by " @74
+	string: "\", \"" @78
+	string.bukkit_f: "%\"" @82
+37| send {db1_separator}
+	effect: "send " @8
+	variable: "db1_separator" @14
+40| command /setprofile <string> <string>:
+	keyword: "command" @0
+	pattern: "/setprofile <" @8
+	type: "string" @21
+	pattern: "> <" @27
+	type: "string" @30
+	pattern: ">" @36
+41| usage: /setprofile [about|pronouns] <value>
+	keyword: "usage" @4
+42| trigger:
+	keyword: "trigger" @4
+43| if arg 1 matches "about|pronouns":
+	keyword: "if " @8
+	expression: "arg 1" @11
+	condition: "matches " @17
+	string: "\"about|pronouns\"" @25
+44| set player's profile arg 1 to arg 2
+	!hint 12-47 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+45| send "&ayour %arg 1% has/have been set to &b%arg 2%"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_a: "&ayour %" @18
+	expression: "arg 1" @26
+	string.bukkit_a: "% has/have been set to " @31
+	string.bukkit_b: "&b%" @54
+	expression: "arg 2" @57
+	string.bukkit_b: "%\"" @62
+46| else:
+	keyword: "else" @8
+47| send "&cprofile value not recognized"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_c: "&cprofile value not recognized\"" @18
+49| command /nickname <string>:
+	keyword: "command" @0
+	pattern: "/nickname <" @8
+	type: "string" @19
+	pattern: ">" @25
+50| trigger:
+	keyword: "trigger" @4
+51| #senddebug "test"
+	comment: "#senddebug \"test\"" @8
+52| make player execute command "/essentials:nick %arg 1%"
+	effect: "make" @8
+	type: "player" @13
+	effect: "execute command " @20
+	string: "\"/essentials:nick %" @36
+	expression: "arg 1" @55
+	string: "%\"" @60
+53| #set player's displayname to arg 1
+	comment: "#set player's displayname to arg 1" @8
+55| #if the nick command doesn't work (because of invalid charachters) then essentials will take care of it
+	comment: "#if the nick command doesn't work (because of invalid charachters) then essentials will take care of it" @8
+56| set network wide variable "profile::%uuid of player%::nickname" to player's nickname
+	string: "\"profile::%" @34
+	expression: "uuid of" @45
+	type: "player" @53
+	string: "%::nickname\"" @59
+	!hint 8-92 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+57| aliases: /nick, /nicktest
+	keyword: "aliases" @4
+59| command /nick <string>:
+	keyword: "command" @0
+	pattern: "/nick <" @8
+	type: "string" @15
+	pattern: ">" @21
+60| trigger:
+	keyword: "trigger" @4
+61| make player execute command "/nickname %arg 1%"
+	effect: "make" @8
+	type: "player" @13
+	effect: "execute command " @20
+	string: "\"/nickname %" @36
+	expression: "arg 1" @48
+	string: "%\"" @53
+63| command /friend [<string>] [<offline player>]:
+	keyword: "command" @0
+	pattern: "/friend [<" @8
+	type: "string" @18
+	pattern: ">] [<" @24
+	type: "offline player" @29
+	pattern: ">]" @43
+64| permission: johnsserver.friend
+	keyword: "permission" @4
+65| usage: /friend <request|accept|remove|list> <offline player>
+	keyword: "usage" @4
+66| trigger:
+	keyword: "trigger" @4
+67| set {_action} to arg 1
+	effect: "set " @8
+	variable: "_action" @13
+	effect: " to" @21
+	expression: "arg 1" @25
+68| set {_friend} to arg 2
+	effect: "set " @8
+	variable: "_friend" @13
+	effect: " to" @21
+	expression: "arg 2" @25
+70| if arg 2 isn't set:
+	keyword: "if " @8
+	expression: "arg 2" @11
+	condition: "isn't set" @17
+71| if arg 1 doesn't match "accept|request|remove|cancel|list":
+	keyword: "if " @12
+	expression: "arg 1" @15
+	condition: "doesn't match " @21
+	string: "\"accept|request|remove|cancel|list\"" @35
+72| set {_friend} to arg 1 parsed as offline player
+	effect: "set " @16
+	variable: "_friend" @21
+	effect: " to" @29
+	expression: "arg 1" @33
+	expression: "parsed as" @39
+	type: "offline player" @49
+73| axp of {_friend} is not set:
+	variable: "_friend" @24
+	!hint 16-43 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 16-43 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+74| send formatted "&dunknown command. do &b&l<command:/friend>/friend&d for a list of available commands"
+	effect: "send" @20
+	expression: "formatted " @25
+	string: "\"" @35
+	string.bukkit_d: "&dunknown command. do " @36
+	string.bukkit_b: "&b" @58
+	string.bukkit_b.bukkit_l: "&l<command:/friend>/friend" @60
+	string.bukkit_d: "&d for a list of available commands\"" @86
+75| exit
+	effect: "exit" @20
+76| set {_action} to "request"
+	effect: "set " @16
+	variable: "_action" @21
+	effect: " to " @29
+	string: "\"request\"" @33
+78| #end a friend request
+	comment: "#end a friend request" @8
+79| if {_action} is "request":
+	keyword: "if " @8
+	variable: "_action" @12
+	condition: " is " @20
+	string: "\"request\"" @24
+80| if {_friend} is set:
+	keyword: "if " @12
+	variable: "_friend" @16
+	condition: " is set" @24
+81| if {_friend} is player:
+	keyword: "if " @16
+	variable: "_friend" @20
+	condition: " is" @28
+	type: "player" @32
+82| send "&cyou can't send a friend request to yourself. make sure to specify the IGN of your friend"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_c: "&cyou can't send a friend request to yourself. make sure to specify the IGN of your friend\"" @26
+83| else:
+	keyword: "else" @16
+84| if {db1_profile::%uuid of player%::friendrequests::outgoing::*} contains uuid of {_friend}:
+	keyword: "if " @20
+	variable: "db1_profile::%" @24
+	expression: "uuid of" @38
+	type: "player" @46
+	variable: "%::friendrequests::outgoing::*" @52
+	condition: " contains" @83
+	expression: "uuid of " @93
+	variable: "_friend" @102
+85| #loop {db1_profile::%uuid of player%::friendrequests::outgoing::*}:
+	comment: "#loop {db1_profile::%uuid of player%::friendrequests::outgoing::*}:" @24
+86| #send "index: %loop-index%"
+	comment: "#send \"index: %loop-index%\"" @28
+87| #delete network wide variable "profile::%uuid of player%::friendrequests::outgoing::%loop-index%"
+	comment: "#delete network wide variable \"profile::%uuid of player%::friendrequests::outgoing::%loop-index%\"" @28
+88| send formatted "&dyou already sent %{_friend}'s profile name% a friend request. do <run command:/friend cancel %{_friend}%>&c&n&l/friend cancel %{_friend}%&d to cancel your friend request"
+	effect: "send" @24
+	expression: "formatted " @29
+	string: "\"" @39
+	string.bukkit_d: "&dyou already sent %" @40
+	variable: "_friend" @61
+	string.bukkit_d: "% a friend request. do <run command:/friend cancel %" @84
+	variable: "_friend" @137
+	string.bukkit_d: "%>" @145
+	string.bukkit_c: "&c" @147
+	string.bukkit_c.bukkit_n: "&n" @149
+	string.bukkit_c.bukkit_l.bukkit_n: "&l/friend cancel %" @151
+	variable: "_friend" @170
+	string.bukkit_c.bukkit_l.bukkit_n: "%" @178
+	string.bukkit_d: "&d to cancel your friend request\"" @179
+89| else if {db1_profile::%uuid of player%::friendrequests::incoming::*} contains uuid of {_friend}:
+	keyword: "else if " @20
+	variable: "db1_profile::%" @29
+	expression: "uuid of" @43
+	type: "player" @51
+	variable: "%::friendrequests::incoming::*" @57
+	condition: " contains" @88
+	expression: "uuid of " @98
+	variable: "_friend" @107
+90| send formatted "%{_friend}'s profile name%&d already sent you a friend request. do <run command:/friend accept %{_friend}%>&c&n&l/friend accept %{_friend}%&d to accept their friend request"
+	effect: "send" @24
+	expression: "formatted " @29
+	string: "\"%" @39
+	variable: "_friend" @42
+	string: "%" @65
+	string.bukkit_d: "&d already sent you a friend request. do <run command:/friend accept %" @66
+	variable: "_friend" @137
+	string.bukkit_d: "%>" @145
+	string.bukkit_c: "&c" @147
+	string.bukkit_c.bukkit_n: "&n" @149
+	string.bukkit_c.bukkit_l.bukkit_n: "&l/friend accept %" @151
+	variable: "_friend" @170
+	string.bukkit_c.bukkit_l.bukkit_n: "%" @178
+	string.bukkit_d: "&d to accept their friend request\"" @179
+91| else if {db1_profile::%uuid of player%::friends::*} contains uuid of {_friend}:
+	keyword: "else if " @20
+	variable: "db1_profile::%" @29
+	expression: "uuid of" @43
+	type: "player" @51
+	variable: "%::friends::*" @57
+	condition: " contains" @71
+	expression: "uuid of " @81
+	variable: "_friend" @90
+92| send formatted "%{_friend}'s profile name%&d is already your friend. do <run command:/friend remove %{_friend}%>&c&n&l/friend remove %{_friend}%&d to remove them from your friend list"
+	effect: "send" @24
+	expression: "formatted " @29
+	string: "\"%" @39
+	variable: "_friend" @42
+	string: "%" @65
+	string.bukkit_d: "&d is already your friend. do <run command:/friend remove %" @66
+	variable: "_friend" @126
+	string.bukkit_d: "%>" @134
+	string.bukkit_c: "&c" @136
+	string.bukkit_c.bukkit_n: "&n" @138
+	string.bukkit_c.bukkit_l.bukkit_n: "&l/friend remove %" @140
+	variable: "_friend" @159
+	string.bukkit_c.bukkit_l.bukkit_n: "%" @167
+	string.bukkit_d: "&d to remove them from your friend list\"" @168
+93| else:
+	keyword: "else" @20
+94| set network wide variable "profile::%uuid of {_friend}%::friendrequests::incoming::%uuid of player%" to uuid of player
+	string: "\"profile::%" @50
+	expression: "uuid of " @61
+	variable: "_friend" @70
+	string: "%::friendrequests::incoming::%" @78
+	expression: "uuid of" @108
+	type: "player" @116
+	string: "%\"" @122
+	!hint 24-142 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+95| set network wide variable "profile::%uuid of player%::friendrequests::outgoing::%uuid of {_friend}%" to uuid of {_friend}
+	string: "\"profile::%" @50
+	expression: "uuid of" @61
+	type: "player" @69
+	string: "%::friendrequests::outgoing::%" @75
+	expression: "uuid of " @105
+	variable: "_friend" @114
+	string: "%\"" @122
+	variable: "_friend" @137
+	!hint 24-145 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+97| send formatted "&dyou sent a friend request to %{_friend}%. do <run command:/friend cancel %{_friend}%>&c&n&l/friend cancel %{_friend}%&d to cancel your friend request"
+	effect: "send" @24
+	expression: "formatted " @29
+	string: "\"" @39
+	string.bukkit_d: "&dyou sent a friend request to %" @40
+	variable: "_friend" @73
+	string.bukkit_d: "%. do <run command:/friend cancel %" @81
+	variable: "_friend" @117
+	string.bukkit_d: "%>" @125
+	string.bukkit_c: "&c" @127
+	string.bukkit_c.bukkit_n: "&n" @129
+	string.bukkit_c.bukkit_l.bukkit_n: "&l/friend cancel %" @131
+	variable: "_friend" @150
+	string.bukkit_c.bukkit_l.bukkit_n: "%" @158
+	string.bukkit_d: "&d to cancel your friend request\"" @159
+98| senddebug "friend: %{_friend}%"
+	string: "\"friend: %" @34
+	variable: "_friend" @45
+	string: "%\"" @53
+	!hint 24-55 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+99| if {_friend} is on the network:
+	keyword: "if " @24
+	variable: "_friend" @28
+	!hint 27-54 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+100| axosend formatted "%player's profile name%&d sent you a friend request. do <run command:/friend accept %player%>&b&n&l/friend accept %player%&d to accept it or click here" to {_friend}
+	string: "\"%" @46
+	string: "%" @69
+	string.bukkit_d: "&d sent you a friend request. do <run command:/friend accept %" @70
+	expression: "player" @132
+	string.bukkit_d: "%>" @138
+	string.bukkit_b: "&b" @140
+	string.bukkit_b.bukkit_n: "&n" @142
+	string.bukkit_b.bukkit_l.bukkit_n: "&l/friend accept %" @144
+	expression: "player" @162
+	string.bukkit_b.bukkit_l.bukkit_n: "%" @168
+	string.bukkit_d: "&d to accept it or click here\"" @169
+	variable: "_friend" @204
+	!hint 28-212 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+101| else:
+	keyword: "else" @12
+102| send "&dmake sure to specify a the IGN of your friend"
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_d: "&dmake sure to specify a the IGN of your friend\"" @22
+103| else if {_action} is "accept":
+	keyword: "else if " @8
+	variable: "_action" @17
+	condition: " is " @25
+	string: "\"accept\"" @29
+104| if {_friend} isn't set:
+	keyword: "if " @12
+	variable: "_friend" @16
+	condition: " isn't set" @24
+105| set {_size} to size of {db1_profile::%uuid of player%::friendrequests::incoming::*}
+	effect: "set " @16
+	variable: "_size" @21
+	effect: " to" @27
+	expression: "size of " @31
+	variable: "db1_profile::%" @40
+	expression: "uuid of" @54
+	type: "player" @62
+	variable: "%::friendrequests::incoming::*" @68
+106| if {_size} is 1:
+	keyword: "if " @16
+	variable: "_size" @20
+	condition: " is" @26
+	expression: "1" @30
+107| set {_friend} to (first element of {db1_profile::%uuid of player%::friendrequests::incoming::*}) parsed as offline player
+	effect: "set " @20
+	variable: "_friend" @25
+	effect: " to" @33
+	expression: "first element of " @38
+	variable: "db1_profile::%" @56
+	expression: "uuid of" @70
+	type: "player" @78
+	variable: "%::friendrequests::incoming::*" @84
+	expression: "parsed as" @117
+	type: "offline player" @127
+108| else if {_size} is 0:
+	keyword: "else if " @16
+	variable: "_size" @25
+	condition: " is" @31
+	expression: "0" @35
+109| send formatted "&d<suggest command:/friend request >you have no friend requests to accept. do /friend request <playername> to send them a friend request"
+	effect: "send" @20
+	expression: "formatted " @25
+	string: "\"" @35
+	string.bukkit_d: "&d<suggest command:/friend request >you have no friend requests to accept. do /friend request <playername> to send them a friend request\"" @36
+110| exit
+	effect: "exit" @20
+111| if {_friend} is set:
+	keyword: "if " @12
+	variable: "_friend" @16
+	condition: " is set" @24
+112| if {db1_profile::%uuid of player%::friendrequests::incoming::*} contains (uuid of {_friend}):
+	keyword: "if " @16
+	variable: "db1_profile::%" @20
+	expression: "uuid of" @34
+	type: "player" @42
+	variable: "%::friendrequests::incoming::*" @48
+	condition: " contains " @79
+	expression: "uuid of " @90
+	variable: "_friend" @99
+114| delete network wide variable "profile::%uuid of player%::friendrequests::incoming::%uuid of {_friend}%"
+	string: "\"profile::%" @49
+	expression: "uuid of" @60
+	type: "player" @68
+	string: "%::friendrequests::incoming::%" @74
+	expression: "uuid of " @104
+	variable: "_friend" @113
+	string: "%\"" @121
+	!hint 20-123 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+115| delete network wide variable "profile::%uuid of {_friend}%::friendrequests::outgoing::%uuid of player%"
+	string: "\"profile::%" @49
+	expression: "uuid of " @60
+	variable: "_friend" @69
+	string: "%::friendrequests::outgoing::%" @77
+	expression: "uuid of" @107
+	type: "player" @115
+	string: "%\"" @121
+	!hint 20-123 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+117| set network wide variable "profile::%uuid of player%::friends::%uuid of {_friend}%" to uuid of {_friend}
+	string: "\"profile::%" @46
+	expression: "uuid of" @57
+	type: "player" @65
+	string: "%::friends::%" @71
+	expression: "uuid of " @84
+	variable: "_friend" @93
+	string: "%\"" @101
+	variable: "_friend" @116
+	!hint 20-124 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+118| set network wide variable "profile::%uuid of {_friend}%::friends::%uuid of player%" to uuid of player
+	string: "\"profile::%" @46
+	expression: "uuid of " @57
+	variable: "_friend" @66
+	string: "%::friends::%" @74
+	expression: "uuid of" @87
+	type: "player" @95
+	string: "%\"" @101
+	!hint 20-121 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+120| send formatted "&dyou accepted %{_friend}'s profile name%&d's friend request. do <run command: /friend remove %{_friend}%>&c&n&l/friend remove %{_friend}%&d to remove them from your friend list"
+	effect: "send" @20
+	expression: "formatted " @25
+	string: "\"" @35
+	string.bukkit_d: "&dyou accepted %" @36
+	variable: "_friend" @53
+	string.bukkit_d: "%" @76
+	string.bukkit_d: "&d's friend request. do <run command: /friend remove %" @77
+	variable: "_friend" @132
+	string.bukkit_d: "%>" @140
+	string.bukkit_c: "&c" @142
+	string.bukkit_c.bukkit_n: "&n" @144
+	string.bukkit_c.bukkit_l.bukkit_n: "&l/friend remove %" @146
+	variable: "_friend" @165
+	string.bukkit_c.bukkit_l.bukkit_n: "%" @173
+	string.bukkit_d: "&d to remove them from your friend list\"" @174
+121| axosend "%player's profile name%&d accepted your friend request" to {_friend}
+	string: "\"%" @28
+	string: "%" @51
+	string.bukkit_d: "&d accepted your friend request\"" @52
+	variable: "_friend" @89
+	!hint 20-97 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+122| else:
+	keyword: "else" @16
+123| send formatted "%{_friend}'s profile name%&d has not sent you a friend request. do <run command:/friend request %{_friend}%>&b&n&l/friend request %{_friend}% to send them a friend request or click here"
+	effect: "send" @20
+	expression: "formatted " @25
+	string: "\"%" @35
+	variable: "_friend" @38
+	string: "%" @61
+	string.bukkit_d: "&d has not sent you a friend request. do <run command:/friend request %" @62
+	variable: "_friend" @134
+	string.bukkit_d: "%>" @142
+	string.bukkit_b: "&b" @144
+	string.bukkit_b.bukkit_n: "&n" @146
+	string.bukkit_b.bukkit_l.bukkit_n: "&l/friend request %" @148
+	variable: "_friend" @168
+	string.bukkit_b.bukkit_l.bukkit_n: "% to send them a friend request or click here\"" @176
+124| else:
+	keyword: "else" @12
+125| send "&dall incoming friend requests: (click to accept)"
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_d: "&dall incoming friend requests: (click to accept)\"" @22
+126| loop {db1_profile::%uuid of player%::friendrequests::incoming::*}:
+	keyword: "loop " @16
+	variable: "db1_profile::%" @22
+	expression: "uuid of" @36
+	type: "player" @44
+	variable: "%::friendrequests::incoming::*" @50
+127| set {_currentfriend} to loop-value parsed as offline player
+	effect: "set " @20
+	variable: "_currentfriend" @25
+	effect: " to" @40
+	expression: "loop-value" @44
+	expression: "parsed as" @55
+	type: "offline player" @65
+128| send formatted "<run command:/friend accept %{_currentfriend}%>%{_currentfriend}'s full axo name%"
+	effect: "send" @20
+	expression: "formatted " @25
+	string: "\"<run command:/friend accept %" @35
+	variable: "_currentfriend" @66
+	string: "%>%" @81
+	variable: "_currentfriend" @85
+	string: "%\"" @116
+129| else if {_action} is "remove":
+	keyword: "else if " @8
+	variable: "_action" @17
+	condition: " is " @25
+	string: "\"remove\"" @29
+130| if {_friend} isn't set:
+	keyword: "if " @12
+	variable: "_friend" @16
+	condition: " isn't set" @24
+131| set {_size} to size of {db1_profile::%uuid of player%::friends::*}
+	effect: "set " @16
+	variable: "_size" @21
+	effect: " to" @27
+	expression: "size of " @31
+	variable: "db1_profile::%" @40
+	expression: "uuid of" @54
+	type: "player" @62
+	variable: "%::friends::*" @68
+132| if {_size} is 1:
+	keyword: "if " @16
+	variable: "_size" @20
+	condition: " is" @26
+	expression: "1" @30
+133| set {_friend} to (first element of {db1_profile::%uuid of player%::friends::*}) parsed as offline player
+	effect: "set " @20
+	variable: "_friend" @25
+	effect: " to" @33
+	expression: "first element of " @38
+	variable: "db1_profile::%" @56
+	expression: "uuid of" @70
+	type: "player" @78
+	variable: "%::friends::*" @84
+	expression: "parsed as" @100
+	type: "offline player" @110
+134| else if {_size} is 0:
+	keyword: "else if " @16
+	variable: "_size" @25
+	condition: " is" @31
+	expression: "0" @35
+135| send "&cyou have no friends to remove"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_c: "&cyou have no friends to remove\"" @26
+136| else:
+	keyword: "else" @16
+137| send "&dwhich friends do you want to remove?"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_d: "&dwhich friends do you want to remove?\"" @26
+138| loop {db1_profile::%uuid of player%::friends::*}:
+	keyword: "loop " @20
+	variable: "db1_profile::%" @26
+	expression: "uuid of" @40
+	type: "player" @48
+	variable: "%::friends::*" @54
+139| set {_currentfriend} to loop-value parsed as offline player
+	effect: "set " @24
+	variable: "_currentfriend" @29
+	effect: " to" @44
+	expression: "loop-value" @48
+	expression: "parsed as" @59
+	type: "offline player" @69
+140| send formatted "<run command:/friend remove %{_currentfriend}%>%{_currentfriend}%"
+	effect: "send" @24
+	expression: "formatted " @29
+	string: "\"<run command:/friend remove %" @39
+	variable: "_currentfriend" @70
+	string: "%>%" @85
+	variable: "_currentfriend" @89
+	string: "%\"" @104
+141| if {_friend} is set:
+	keyword: "if " @12
+	variable: "_friend" @16
+	condition: " is set" @24
+142| delete network wide variable "profile::%uuid of player%::friends::%uuid of {_friend}%"
+	string: "\"profile::%" @45
+	expression: "uuid of" @56
+	type: "player" @64
+	string: "%::friends::%" @70
+	expression: "uuid of " @83
+	variable: "_friend" @92
+	string: "%\"" @100
+	!hint 16-102 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+143| delete network wide variable "profile::%uuid of {_friend}%::friends::%uuid of player%"
+	string: "\"profile::%" @45
+	expression: "uuid of " @56
+	variable: "_friend" @65
+	string: "%::friends::%" @73
+	expression: "uuid of" @86
+	type: "player" @94
+	string: "%\"" @100
+	!hint 16-102 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+144| send "&dyou removed %{_friend}'s profile name%&d from your friend list. do <run command:/friend request %player%>&b&n&l/friend request %player% to send them a friend request or click here"
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_d: "&dyou removed %" @22
+	variable: "_friend" @38
+	string.bukkit_d: "%" @61
+	string.bukkit_d: "&d from your friend list. do <run command:/friend request %" @62
+	expression: "player" @121
+	string.bukkit_d: "%>" @127
+	string.bukkit_b: "&b" @129
+	string.bukkit_b.bukkit_n: "&n" @131
+	string.bukkit_b.bukkit_l.bukkit_n: "&l/friend request %" @133
+	expression: "player" @152
+	string.bukkit_b.bukkit_l.bukkit_n: "% to send them a friend request or click here\"" @158
+145| else if {_action} is "cancel":
+	keyword: "else if " @8
+	variable: "_action" @17
+	condition: " is " @25
+	string: "\"cancel\"" @29
+146| if {_friend} isn't set:
+	keyword: "if " @12
+	variable: "_friend" @16
+	condition: " isn't set" @24
+147| set {_size} to size of {db1_profile::%uuid of player%::friendrequests::outgoing::*}
+	effect: "set " @16
+	variable: "_size" @21
+	effect: " to" @27
+	expression: "size of " @31
+	variable: "db1_profile::%" @40
+	expression: "uuid of" @54
+	type: "player" @62
+	variable: "%::friendrequests::outgoing::*" @68
+148| if {_size} is 1:
+	keyword: "if " @16
+	variable: "_size" @20
+	condition: " is" @26
+	expression: "1" @30
+149| set {_friend} to (first element of {db1_profile::%uuid of player%::friendrequests::outgoing::*}) parsed as offline player
+	effect: "set " @20
+	variable: "_friend" @25
+	effect: " to" @33
+	expression: "first element of " @38
+	variable: "db1_profile::%" @56
+	expression: "uuid of" @70
+	type: "player" @78
+	variable: "%::friendrequests::outgoing::*" @84
+	expression: "parsed as" @117
+	type: "offline player" @127
+150| else if {_size} is 0:
+	keyword: "else if " @16
+	variable: "_size" @25
+	condition: " is" @31
+	expression: "0" @35
+151| send "&dyou have no friend requests to cancel"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_d: "&dyou have no friend requests to cancel\"" @26
+152| else:
+	keyword: "else" @16
+153| send "&dwhich friend requests do you want to cancel?"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_d: "&dwhich friend requests do you want to cancel?\"" @26
+154| loop {db1_profile::%uuid of player%::outgoing::friendrequests::*}:
+	keyword: "loop " @20
+	variable: "db1_profile::%" @26
+	expression: "uuid of" @40
+	type: "player" @48
+	variable: "%::outgoing::friendrequests::*" @54
+155| set {_currentfriend} to loop-value parsed as offline player
+	effect: "set " @24
+	variable: "_currentfriend" @29
+	effect: " to" @44
+	expression: "loop-value" @48
+	expression: "parsed as" @59
+	type: "offline player" @69
+156| send formatted "<run command:/friend cancel %{_currentfriend}%>%{_currentfriend}%"
+	effect: "send" @24
+	expression: "formatted " @29
+	string: "\"<run command:/friend cancel %" @39
+	variable: "_currentfriend" @70
+	string: "%>%" @85
+	variable: "_currentfriend" @89
+	string: "%\"" @104
+157| if {_friend} is set:
+	keyword: "if " @12
+	variable: "_friend" @16
+	condition: " is set" @24
+158| delete network wide variable "profile::%uuid of player%::friendrequests::outgoing::%uuid of {_friend}%"
+	string: "\"profile::%" @45
+	expression: "uuid of" @56
+	type: "player" @64
+	string: "%::friendrequests::outgoing::%" @70
+	expression: "uuid of " @100
+	variable: "_friend" @109
+	string: "%\"" @117
+	!hint 16-119 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+159| delete network wide variable "profile::%uuid of {_friend}%::friendrequests::incoming::%uuid of player%"
+	string: "\"profile::%" @45
+	expression: "uuid of " @56
+	variable: "_friend" @65
+	string: "%::friendrequests::incoming::%" @73
+	expression: "uuid of" @103
+	type: "player" @111
+	string: "%\"" @117
+	!hint 16-119 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+160| send formatted "&dyou cancelled your friend request to %{_friend}'s profile name%&d. do <run command:/friend request %player%>&b&n&l/friend request %player% to resend them a friend request or click here"
+	effect: "send" @16
+	expression: "formatted " @21
+	string: "\"" @31
+	string.bukkit_d: "&dyou cancelled your friend request to %" @32
+	variable: "_friend" @73
+	string.bukkit_d: "%" @96
+	string.bukkit_d: "&d. do <run command:/friend request %" @97
+	expression: "player" @134
+	string.bukkit_d: "%>" @140
+	string.bukkit_b: "&b" @142
+	string.bukkit_b.bukkit_n: "&n" @144
+	string.bukkit_b.bukkit_l.bukkit_n: "&l/friend request %" @146
+	expression: "player" @165
+	string.bukkit_b.bukkit_l.bukkit_n: "% to resend them a friend request or click here\"" @171
+161| else if {_action} is "list":
+	keyword: "else if " @8
+	variable: "_action" @17
+	condition: " is " @25
+	string: "\"list\"" @29
+162| set {_size} to size of {db1_profile::%uuid of player%::friends::*}
+	effect: "set " @12
+	variable: "_size" @17
+	effect: " to" @23
+	expression: "size of " @27
+	variable: "db1_profile::%" @36
+	expression: "uuid of" @50
+	type: "player" @58
+	variable: "%::friends::*" @64
+163| if {_size} > 0:
+	keyword: "if " @12
+	variable: "_size" @16
+	condition: " >" @22
+	expression: "0" @25
+164| if {_size} is 1:
+	keyword: "if " @16
+	variable: "_size" @20
+	condition: " is" @26
+	expression: "1" @30
+165| send "&dthis is your friend:"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_d: "&dthis is your friend:\"" @26
+166| else:
+	keyword: "else" @16
+167| send "&dthese are your friends:"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_d: "&dthese are your friends:\"" @26
+168| loop {db1_profile::%uuid of player%::friends::*}:
+	keyword: "loop " @16
+	variable: "db1_profile::%" @22
+	expression: "uuid of" @36
+	type: "player" @44
+	variable: "%::friends::*" @50
+169| set {_currentfriend} to loop-value parsed as offline player
+	effect: "set " @20
+	variable: "_currentfriend" @25
+	effect: " to" @40
+	expression: "loop-value" @44
+	expression: "parsed as" @55
+	type: "offline player" @65
+170| send formatted "%{_currentfriend}'s profile name% <run command:/friend remove %{_currentfriend}%>&c&n&lremove"
+	effect: "send" @20
+	expression: "formatted " @25
+	string: "\"%" @35
+	variable: "_currentfriend" @38
+	string: "% <run command:/friend remove %" @68
+	variable: "_currentfriend" @100
+	string: "%>" @115
+	string.bukkit_c: "&c" @117
+	string.bukkit_c.bukkit_n: "&n" @119
+	string.bukkit_c.bukkit_l.bukkit_n: "&lremove\"" @121
+171| send formatted "&ddo <suggest command:/friend remove >&c&n&l/friend remove <playername>&d to remove them from your friend list"
+	effect: "send" @16
+	expression: "formatted " @21
+	string: "\"" @31
+	string.bukkit_d: "&ddo <suggest command:/friend remove >" @32
+	string.bukkit_c: "&c" @70
+	string.bukkit_c.bukkit_n: "&n" @72
+	string.bukkit_c.bukkit_l.bukkit_n: "&l/friend remove <playername>" @74
+	string.bukkit_d: "&d to remove them from your friend list\"" @103
+172| else:
+	keyword: "else" @12
+173| send formatted "<suggest command:/friend request >&dyou have no friends. do &b&n&l/friend request <playername>&d to send them a friend request"
+	effect: "send" @16
+	expression: "formatted " @21
+	string: "\"<suggest command:/friend request >" @31
+	string.bukkit_d: "&dyou have no friends. do " @66
+	string.bukkit_b: "&b" @92
+	string.bukkit_b.bukkit_n: "&n" @94
+	string.bukkit_b.bukkit_l.bukkit_n: "&l/friend request <playername>" @96
+	string.bukkit_d: "&d to send them a friend request\"" @126
+175| else:
+	keyword: "else" @8
+176| send formatted "<run command:/friend list>&ddo &b&n&l/friend list&d to see a list of your friends"
+	effect: "send" @12
+	expression: "formatted " @17
+	string: "\"<run command:/friend list>" @27
+	string.bukkit_d: "&ddo " @54
+	string.bukkit_b: "&b" @59
+	string.bukkit_b.bukkit_n: "&n" @61
+	string.bukkit_b.bukkit_l.bukkit_n: "&l/friend list" @63
+	string.bukkit_d: "&d to see a list of your friends\"" @77
+177| send formatted "<suggest command:/friend request >&ddo &b&n&l/friend request <playername>&d to send them a friend request"
+	effect: "send" @12
+	expression: "formatted " @17
+	string: "\"<suggest command:/friend request >" @27
+	string.bukkit_d: "&ddo " @62
+	string.bukkit_b: "&b" @67
+	string.bukkit_b.bukkit_n: "&n" @69
+	string.bukkit_b.bukkit_l.bukkit_n: "&l/friend request <playername>" @71
+	string.bukkit_d: "&d to send them a friend request\"" @101
+178| send formatted "<suggest command:/friend accept >&ddo &b&n&l/friend accept <playername>&d to accept a friend request"
+	effect: "send" @12
+	expression: "formatted " @17
+	string: "\"<suggest command:/friend accept >" @27
+	string.bukkit_d: "&ddo " @61
+	string.bukkit_b: "&b" @66
+	string.bukkit_b.bukkit_n: "&n" @68
+	string.bukkit_b.bukkit_l.bukkit_n: "&l/friend accept <playername>" @70
+	string.bukkit_d: "&d to accept a friend request\"" @99
+179| send formatted "<suggest command:/friend cancel >&ddo &c&n&l/friend cancel <playername>&d to cancel a friend request"
+	effect: "send" @12
+	expression: "formatted " @17
+	string: "\"<suggest command:/friend cancel >" @27
+	string.bukkit_d: "&ddo " @61
+	string.bukkit_c: "&c" @66
+	string.bukkit_c.bukkit_n: "&n" @68
+	string.bukkit_c.bukkit_l.bukkit_n: "&l/friend cancel <playername>" @70
+	string.bukkit_d: "&d to cancel a friend request\"" @99
+180| send formatted "<suggest command:/friend remove >&ddo &c&n&l/friend remove <playername>&d to remove them from your friend list"
+	effect: "send" @12
+	expression: "formatted " @17
+	string: "\"<suggest command:/friend remove >" @27
+	string.bukkit_d: "&ddo " @61
+	string.bukkit_c: "&c" @66
+	string.bukkit_c.bukkit_n: "&n" @68
+	string.bukkit_c.bukkit_l.bukkit_n: "&l/friend remove <playername>" @70
+	string.bukkit_d: "&d to remove them from your friend list\"" @99
+182| on first join:
+	event: "on first join" @0
+183| if {db1_profile::%uuid of player%::nickname} isn't set:
+	keyword: "if " @4
+	variable: "db1_profile::%" @8
+	expression: "uuid of" @22
+	type: "player" @30
+	variable: "%::nickname" @36
+	condition: " isn't set" @48
+184| set network wide variable "profile::%uuid of player%::nickname" to player's nickname
+	string: "\"profile::%" @34
+	expression: "uuid of" @45
+	type: "player" @53
+	string: "%::nickname\"" @59
+	!hint 8-92 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+186| on join:
+	event: "on join" @0
+187| #needed to load nickname
+	comment: "#needed to load nickname" @4
+188| wait 10 ticks
+	effect: "wait" @4
+	expression: "10" @9
+	expression: "ticks" @12
+189| set {_nick} to player's profile "nickname"
+	variable: "_nick" @9
+	string: "\"nickname\"" @36
+	!hint 4-46 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+190| if {_nick} is set:
+	keyword: "if " @4
+	variable: "_nick" @8
+	condition: " is set" @14
+191| #senddebug "nick is set"
+	comment: "#senddebug \"nick is set\"" @8
+192| if {_nick} isn't nickname of player:
+	keyword: "if " @8
+	variable: "_nick" @12
+	condition: " isn't" @18
+	expression: "nickname of" @25
+	type: "player" @37
+194| senddebug "length: %length of (uncolored (player's nickname))%"
+	string: "\"length: %" @22
+	expression: "length of " @32
+	expression: "uncolored " @43
+	expression: "player" @54
+	expression: "'s nickname" @60
+	string: "%\"" @73
+	!hint 12-75 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+195| if {_nick} is name of player:
+	keyword: "if " @12
+	variable: "_nick" @16
+	condition: " is" @22
+	expression: "name of" @26
+	type: "player" @34
+196| set player's profile "nickname" to player's nickname
+	string: "\"nickname\"" @37
+	!hint 16-68 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+197| else:
+	keyword: "else" @12
+198| #senddebug "synchronizing... (%nickname of player%->%{_nick}%)"
+	comment: "#senddebug \"synchronizing... (%nickname of player%->%{_nick}%)\"" @16
+199| make console execute command "/essentials:nick %player% %{_nick}%"
+	effect: "make" @16
+	expression: "console" @21
+	effect: "execute command " @29
+	string: "\"/essentials:nick %" @45
+	expression: "player" @64
+	string: "% %" @70
+	variable: "_nick" @74
+	string: "%\"" @80
+200| else:
+	keyword: "else" @4
+201| #senddebug "nick is not set"
+	comment: "#senddebug \"nick is not set\"" @8
+202| set player's profile "nickname" to player's nickname
+	string: "\"nickname\"" @29
+	!hint 8-60 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)

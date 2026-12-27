@@ -1,0 +1,1688 @@
+1| command /msg [<string>] [<string>]:
+	keyword: "command" @0
+	pattern: "/msg [<" @8
+	type: "string" @15
+	pattern: ">] [<" @21
+	type: "string" @26
+	pattern: ">]" @32
+2| trigger:
+	keyword: "trigger" @4
+3| if arg 1 is set:
+	keyword: "if " @8
+	expression: "arg 1" @11
+	condition: "is" @17
+	expression: "set" @20
+4| if arg 1 is "chuckle":
+	keyword: "if " @12
+	expression: "arg 1" @15
+	condition: "is " @21
+	string: "\"chuckle\"" @24
+5| set {_cid} to network wide variable "conversationid::%uuid of player%"
+	variable: "_cid" @21
+	string: "\"conversationid::%" @52
+	expression: "uuid of" @70
+	type: "player" @78
+	string: "%\"" @84
+	!hint 16-86 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+6| if {_cid} is set:
+	keyword: "if " @16
+	variable: "_cid" @20
+	condition: " is set" @25
+7| set {_requesturl} to url from "http://api.wolframalpha.com/v1/conversation.jsp" with parameters "appid=VX5UL7-REHY3JTA6G" and "conversationid=%{_cid}%" and "i=%url encoded arg 2%"
+	variable: "_requesturl" @25
+	string: "\"http://api.wolframalpha.com/v1/conversation.jsp\"" @50
+	string: "\"appid=VX5UL7-REHY3JTA6G\"" @116
+	string: "\"conversationid=%" @146
+	variable: "_cid" @164
+	string: "%\"" @169
+	string: "\"i=%" @176
+	string: "%\"" @197
+	!hint 20-199 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+8| else:
+	keyword: "else" @16
+9| set {_requesturl} to url from "http://api.wolframalpha.com/v1/conversation.jsp" with parameters "appid=VX5UL7-REHY3JTA6G" and "i=%url encoded arg 2%"
+	variable: "_requesturl" @25
+	string: "\"http://api.wolframalpha.com/v1/conversation.jsp\"" @50
+	string: "\"appid=VX5UL7-REHY3JTA6G\"" @116
+	string: "\"i=%" @146
+	string: "%\"" @167
+	!hint 20-169 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+10| set {_contents::*} to contents from url {_requesturl}
+	effect: "set " @16
+	variable: "_contents::*" @21
+	effect: " to" @34
+	expression: "contents from url " @38
+	variable: "_requesturl" @57
+12| if {_contents::1} is set:
+	keyword: "if " @16
+	variable: "_contents::1" @20
+	condition: " is set" @33
+13| if {_contents::2} doesn't contain "no result is available":
+	keyword: "if " @20
+	variable: "_contents::2" @24
+	condition: " doesn't contain " @37
+	string: "\"no result is available\"" @54
+14| send "%{_contents::2}%"
+	effect: "send " @24
+	string: "\"%" @29
+	variable: "_contents::2" @32
+	string: "%\"" @45
+15| set {_merged} to join {_contents::*} using nl
+	effect: "set " @24
+	variable: "_merged" @29
+	effect: " to" @37
+	expression: "join " @41
+	variable: "_contents::*" @47
+	expression: " using" @60
+	expression: "nl" @67
+17| set {_answer} to {_contents::1}
+	effect: "set " @24
+	variable: "_answer" @29
+	effect: " to " @37
+	variable: "_contents::1" @42
+18| send "&cmsg &f| &bchuckle &e-> &dyou&f: %{_requesturl}%" to console
+	effect: "send " @24
+	string: "\"" @29
+	string.bukkit_c: "&cmsg " @30
+	string.bukkit_f: "&f| " @36
+	string.bukkit_b: "&bchuckle " @40
+	string.bukkit_e: "&e-> " @50
+	string.bukkit_d: "&dyou" @55
+	string.bukkit_f: "&f: %" @60
+	variable: "_requesturl" @66
+	string.bukkit_f: "%\"" @78
+	effect: " to" @80
+	expression: "console" @84
+19| send "&cmsg &f| &bchuckle &e-> &dyou&f: %content of json value "result" from text {_merged}%"
+	effect: "send " @24
+	string: "\"" @29
+	string.bukkit_c: "&cmsg " @30
+	string.bukkit_f: "&f| " @36
+	string.bukkit_b: "&bchuckle " @40
+	string.bukkit_e: "&e-> " @50
+	string.bukkit_d: "&dyou" @55
+	string.bukkit_f: "&f: %" @60
+	expression: "content of json value " @65
+	string: "\"result\"" @87
+	expression: " from text " @95
+	variable: "_merged" @107
+	string.bukkit_f: "%\"" @115
+21| set network wide variable "conversationid::%uuid of player%" to content of json value "conversationID" from text {_merged}
+	string: "\"conversationid::%" @50
+	expression: "uuid of" @68
+	type: "player" @76
+	string: "%\"" @82
+	string: "\"conversationID\"" @110
+	variable: "_merged" @138
+	!hint 24-146 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+23| else:
+	keyword: "else" @12
+24| set {_target} to arg 1 parsed as offline player
+	effect: "set " @16
+	variable: "_target" @21
+	effect: " to" @29
+	expression: "arg 1" @33
+	expression: "parsed as" @39
+	type: "offline player" @49
+25| if network wide variable "ignorar::%{_target}%::*" contains player:
+	keyword: "if " @16
+	string: "\"ignorar::%" @41
+	variable: "_target" @53
+	string: "%::*\"" @61
+	!hint 19-82 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+26| send "%{_target}% ignores you. the message didn't arrive."
+	effect: "send " @20
+	string: "\"%" @25
+	variable: "_target" @28
+	string: "% ignores you. the message didn't arrive.\"" @36
+27| exit
+	effect: "exit" @20
+28| else:
+	keyword: "else" @16
+29| if {_target} is on the network:
+	keyword: "if " @20
+	variable: "_target" @24
+	!hint 23-50 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+30| axosend "<suggest command:/msg %{_target}% >&cmsg &f| &b%player's full axo name% &e-> &dyou&f: %arg 2%" to {_target}
+	string: "\"<suggest command:/msg %" @32
+	variable: "_target" @57
+	string: "% >" @65
+	string.bukkit_c: "&cmsg " @68
+	string.bukkit_f: "&f| " @74
+	string.bukkit_b: "&b%" @78
+	string.bukkit_b: "% " @103
+	string.bukkit_e: "&e-> " @105
+	string.bukkit_d: "&dyou" @110
+	string.bukkit_f: "&f: %" @115
+	expression: "arg 2" @120
+	string.bukkit_f: "%\"" @125
+	variable: "_target" @132
+	!hint 24-140 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+31| make server named "%axoserver of {_target}%" execute console command "/playchatnotification %{_target}%"
+	string: "\"%" @42
+	variable: "_target" @58
+	string: "%\"" @66
+	string: "\"/playchatnotification %" @93
+	variable: "_target" @118
+	string: "%\"" @126
+	!hint 24-128 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+32| else:
+	keyword: "else" @20
+33| send "&cmsg &f| &ca player named '&b%arg 1%&c' is not online right now."
+	effect: "send " @24
+	string: "\"" @29
+	string.bukkit_c: "&cmsg " @30
+	string.bukkit_f: "&f| " @36
+	string.bukkit_c: "&ca player named '" @40
+	string.bukkit_b: "&b%" @58
+	expression: "arg 1" @61
+	string.bukkit_b: "%" @66
+	string.bukkit_c: "&c' is not online right now.\"" @67
+34| exit
+	effect: "exit" @24
+35| #success
+	comment: "#success" @12
+36| send formatted "&cmsg &f| &dyou &e-> &b%(arg 1 parsed as offline player)'s profile name%&f: %arg 2%"
+	effect: "send" @12
+	expression: "formatted " @17
+	string: "\"" @27
+	string.bukkit_c: "&cmsg " @28
+	string.bukkit_f: "&f| " @34
+	string.bukkit_d: "&dyou " @38
+	string.bukkit_e: "&e-> " @44
+	string.bukkit_b: "&b%" @49
+	expression: "arg 1" @53
+	expression: "parsed as" @59
+	type: "offline player" @69
+	string.bukkit_b: "%" @99
+	string.bukkit_f: "&f: %" @100
+	expression: "arg 2" @105
+	string.bukkit_f: "%\"" @110
+37| play chat notification to player
+	!hint 12-44 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+38| aliases: /tell, /t, /message, /w, /whisper
+	keyword: "aliases" @4
+41| command /joinplayer <offline player>:
+	keyword: "command" @0
+	pattern: "/joinplayer <" @8
+	type: "offline player" @21
+	pattern: ">" @35
+42| permission: johnsserver.joinplayer
+	keyword: "permission" @4
+43| trigger:
+	keyword: "trigger" @4
+44| set {_otherplayerserver} to axoserver of arg 1
+	variable: "_otherplayerserver" @13
+	!hint 8-54 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+45| if player has permission "bungeecord.server.%{_otherplayerserver}%":
+	keyword: "if " @8
+	type: "player" @11
+	condition: "has permission " @18
+	string: "\"bungeecord.server.%" @33
+	variable: "_otherplayerserver" @54
+	string: "%\"" @73
+46| send player to axoserver named {_otherplayerserver}
+	variable: "_otherplayerserver" @44
+	!hint 12-63 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+49| command /showaxp [<offline player>]:
+	keyword: "command" @0
+	pattern: "/showaxp [<" @8
+	type: "offline player" @19
+	pattern: ">]" @33
+50| permission: johnsserver.axp.show
+	keyword: "permission" @4
+51| trigger:
+	keyword: "trigger" @4
+52| if arg 1 is set:
+	keyword: "if " @8
+	expression: "arg 1" @11
+	condition: "is" @17
+	expression: "set" @20
+53| set {_target} to arg 1
+	effect: "set " @12
+	variable: "_target" @17
+	effect: " to" @25
+	expression: "arg 1" @29
+54| else:
+	keyword: "else" @8
+55| set {_target} to player
+	effect: "set " @12
+	variable: "_target" @17
+	effect: " to" @25
+	type: "player" @29
+56| set {_axp} to axp of {_target}
+	variable: "_axp" @13
+	variable: "_target" @30
+	!hint 8-38 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+57| set {_axplevel} to {_axp} axp as levels
+	variable: "_axplevel" @13
+	variable: "_axp" @28
+	!hint 8-47 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+58| if {_axplevel} is less than 0:
+	keyword: "if " @8
+	variable: "_axplevel" @12
+	condition: " is less than" @22
+	expression: "0" @36
+59| set {_axplevel} to 0
+	effect: "set " @12
+	variable: "_axplevel" @17
+	effect: " to" @27
+	expression: "0" @31
+60| send "&b%{_target}% &6has &b%{_axplevel}% &6axp levels, &b%{_axp}% &6axp"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_b: "&b%" @14
+	variable: "_target" @18
+	string.bukkit_b: "% " @26
+	string.bukkit_6: "&6has " @28
+	string.bukkit_b: "&b%" @34
+	variable: "_axplevel" @38
+	string.bukkit_b: "% " @48
+	string.bukkit_6: "&6axp levels, " @50
+	string.bukkit_b: "&b%" @64
+	variable: "_axp" @68
+	string.bukkit_b: "% " @73
+	string.bukkit_6: "&6axp\"" @75
+63| command /nv:
+	keyword: "command" @0
+	pattern: "/nv" @8
+64| permission: johnsserver.nightvision
+	keyword: "permission" @4
+65| trigger:
+	keyword: "trigger" @4
+66| make console execute command "/effect give %player% night_vision 100 1"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command " @21
+	string: "\"/effect give %" @37
+	expression: "player" @52
+	string: "% night_vision 100 1\"" @58
+68| command /softban <offline player> [<text>]:
+	keyword: "command" @0
+	pattern: "/softban <" @8
+	type: "offline player" @18
+	pattern: "> [<" @32
+	type: "text" @36
+	pattern: ">]" @40
+69| permission: johnsserver.softban
+	keyword: "permission" @4
+70| trigger:
+	keyword: "trigger" @4
+71| set {_offlinecriminal} to arg 1
+	effect: "set " @8
+	variable: "_offlinecriminal" @13
+	effect: " to" @30
+	expression: "arg 1" @34
+73| set {_reason} to lowercase arg 2
+	effect: "set " @8
+	variable: "_reason" @13
+	effect: " to" @21
+	expression: "lowercase" @25
+	expression: "arg 2" @35
+74| if {_reason} is set:
+	keyword: "if " @8
+	variable: "_reason" @12
+	condition: " is set" @20
+75| if {_reason} matches ".*(bot|lag).*":
+	keyword: "if " @12
+	variable: "_reason" @16
+	condition: " matches " @24
+	string: "\".*(bot|lag).*\"" @33
+76| make bungee execute console command "/ban %arg 1% %arg 2%"
+	effect: "make bungee execute console command " @16
+	string: "\"/ban %" @52
+	expression: "arg 1" @59
+	string: "% %" @64
+	expression: "arg 2" @67
+	string: "%\"" @72
+77| set {_networkbanned} to true
+	effect: "set " @16
+	variable: "_networkbanned" @21
+	effect: " to" @36
+	expression: "true" @40
+79| if {_reason} matches ".*crash.*":
+	keyword: "if " @12
+	variable: "_reason" @16
+	condition: " matches " @24
+	string: "\".*crash.*\"" @33
+80| make console execute command "/lp user %arg 1% parent add crasher"
+	effect: "make" @16
+	expression: "console" @21
+	effect: "execute command " @29
+	string: "\"/lp user %" @45
+	expression: "arg 1" @56
+	string: "% parent add crasher\"" @61
+81| set {_networkbanned} to false
+	effect: "set " @16
+	variable: "_networkbanned" @21
+	effect: " to" @36
+	expression: "false" @40
+82| if {_reason} matches ".*(grief|destroy).*":
+	keyword: "if " @12
+	variable: "_reason" @16
+	condition: " matches " @24
+	string: "\".*(grief|destroy).*\"" @33
+83| make console execute command "/lp user %arg 1% parent add griefer"
+	effect: "make" @16
+	expression: "console" @21
+	effect: "execute command " @29
+	string: "\"/lp user %" @45
+	expression: "arg 1" @56
+	string: "% parent add griefer\"" @61
+84| set {_networkbanned} to false
+	effect: "set " @16
+	variable: "_networkbanned" @21
+	effect: " to" @36
+	expression: "false" @40
+85| if {_reason} matches ".*(st(eal|ole)|th(ief|eft)).*":
+	keyword: "if " @12
+	variable: "_reason" @16
+	condition: " matches " @24
+	string: "\".*(st(eal|ole)|th(ief|eft)).*\"" @33
+86| make console execute command "/lp user %arg 1% parent add thief"
+	effect: "make" @16
+	expression: "console" @21
+	effect: "execute command " @29
+	string: "\"/lp user %" @45
+	expression: "arg 1" @56
+	string: "% parent add thief\"" @61
+87| set {_networkbanned} to false
+	effect: "set " @16
+	variable: "_networkbanned" @21
+	effect: " to" @36
+	expression: "false" @40
+88| if {_reason} matches ".*x(-|)ray.*":
+	keyword: "if " @12
+	variable: "_reason" @16
+	condition: " matches " @24
+	string: "\".*x(-|)ray.*\"" @33
+89| make console execute command "/lp user %arg 1% parent add xrayer"
+	effect: "make" @16
+	expression: "console" @21
+	effect: "execute command " @29
+	string: "\"/lp user %" @45
+	expression: "arg 1" @56
+	string: "% parent add xrayer\"" @61
+90| set {_networkbanned} to false
+	effect: "set " @16
+	variable: "_networkbanned" @21
+	effect: " to" @36
+	expression: "false" @40
+91| if {_reason} matches ".*(hack|cheat|bhop|killaura|fl(ight|y)|reach|no(fall|slow|push)|(impact|wurst|client)).*":
+	keyword: "if " @12
+	variable: "_reason" @16
+	condition: " matches " @24
+	string: "\".*(hack|cheat|bhop|killaura|fl(ight|y)|reach|no(fall|slow|push)|(impact|wurst|client)).*\"" @33
+92| make console execute command "/lp user %arg 1% parent add hacker"
+	effect: "make" @16
+	expression: "console" @21
+	effect: "execute command " @29
+	string: "\"/lp user %" @45
+	expression: "arg 1" @56
+	string: "% parent add hacker\"" @61
+93| set {_networkbanned} to false
+	effect: "set " @16
+	variable: "_networkbanned" @21
+	effect: " to" @36
+	expression: "false" @40
+94| #if {_reason} contains "hacking":
+	comment: "#if {_reason} contains \"hacking\":" @12
+95| #    set {_servers} to ""
+	comment: "#    set {_servers} to \"\"" @12
+96| if {_reason} matches ".*(spam|judg|annoy|attention).*":
+	keyword: "if " @12
+	variable: "_reason" @16
+	condition: " matches " @24
+	string: "\".*(spam|judg|annoy|attention).*\"" @33
+97| make console execute command "/softmute %arg 1% %{_reason}%"
+	effect: "make" @16
+	expression: "console" @21
+	effect: "execute command " @29
+	string: "\"/softmute %" @45
+	expression: "arg 1" @57
+	string: "% %" @62
+	variable: "_reason" @66
+	string: "%\"" @74
+98| else if {_networkbanned} isn't set:
+	keyword: "else if " @12
+	variable: "_networkbanned" @21
+	condition: " isn't set" @36
+99| make bungee execute console command "/ban %arg 1% %arg 2%"
+	effect: "make bungee execute console command " @16
+	string: "\"/ban %" @52
+	expression: "arg 1" @59
+	string: "% %" @64
+	expression: "arg 2" @67
+	string: "%\"" @72
+100| set {_networkbanned} to true
+	effect: "set " @16
+	variable: "_networkbanned" @21
+	effect: " to" @36
+	expression: "true" @40
+104| set {_oldcriminalserver} to axoserver of {_offlinecriminal}
+	variable: "_oldcriminalserver" @13
+	variable: "_offlinecriminal" @50
+	!hint 8-67 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+105| send "%{_offlinecriminal}% -> %{_offlinecriminal}%'s server: %{_oldcriminalserver}%"
+	effect: "send " @8
+	string: "\"%" @13
+	variable: "_offlinecriminal" @16
+	string: "% -> %" @33
+	variable: "_offlinecriminal" @40
+	string: "%'s server: %" @57
+	variable: "_oldcriminalserver" @71
+	string: "%\"" @90
+108| if {_offlinecriminal} doesn't have offline permission "bungeecord.server.%{_oldcriminalserver}%":
+	keyword: "if " @8
+	variable: "_offlinecriminal" @12
+	string: "\"bungeecord.server.%" @62
+	variable: "_oldcriminalserver" @83
+	string: "%\"" @102
+	!hint 11-104 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+109| if {_offlinecriminal} has offline permission "bungeecord.server.hub":
+	keyword: "if " @12
+	variable: "_offlinecriminal" @16
+	string: "\"bungeecord.server.hub\"" @57
+	!hint 15-80 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+110| senddebug "has permission to go to hub"
+	string: "\"has permission to go to hub\"" @26
+	!hint 16-55 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+111| send {_offlinecriminal} to axoserver named "hub"
+	variable: "_offlinecriminal" @22
+	string: "\"hub\"" @59
+	!hint 16-64 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+112| else:
+	keyword: "else" @12
+113| send "%{_offlinecriminal}%"
+	effect: "send " @16
+	string: "\"%" @21
+	variable: "_offlinecriminal" @24
+	string: "%\"" @41
+114| send {_offlinecriminal} to axoserver named "anarchy"
+	variable: "_offlinecriminal" @22
+	string: "\"anarchy\"" @59
+	!hint 16-68 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+116| make embed:
+	effect: "make embed" @8
+117| set title of embed to ":rotating_light: **BAN** :rotating_light:"
+	effect: "set" @12
+	expression: "title of" @16
+	expression: "embed" @25
+	effect: "to " @31
+	string: "\":rotating_light: **BAN** :rotating_light:\"" @34
+118| set {_noDashUUID} to uuid of arg 1
+	effect: "set " @12
+	variable: "_noDashUUID" @17
+	effect: " to" @29
+	expression: "uuid of" @33
+	expression: "arg 1" @41
+120| replace all "-" in {_noDashUUID} with ""
+	effect: "replace all " @12
+	string: "\"-\"" @24
+	effect: " in " @27
+	variable: "_noDashUUID" @32
+	effect: " with " @44
+	string: "\"\"" @50
+122| set image of embed to "https://c.tenor.com/d0VNnBZkSUkAAAAC/bongocat-banhammer.gif" #"https://crafatar.com/avatars/%{_noDashUUID}%.png?size={-size}&overlay##{-texture}"
+	effect: "set" @12
+	expression: "image of" @16
+	expression: "embed" @25
+	effect: "to " @31
+	string: "\"https://c.tenor.com/d0VNnBZkSUkAAAAC/bongocat-banhammer.gif\"" @34
+	comment: "#\"https://crafatar.com/avatars/%{_noDashUUID}%.png?size={-size}&overlay##{-texture}\"" @96
+123| set image of embed to "https://crafatar.com/avatars/%{_noDashUUID}%.png" #"https://crafatar.com/avatars/%{_noDashUUID}%.png?size={-size}&overlay##{-texture}"
+	effect: "set" @12
+	expression: "image of" @16
+	expression: "embed" @25
+	effect: "to " @31
+	string: "\"https://crafatar.com/avatars/%" @34
+	variable: "_noDashUUID" @66
+	string: "%.png\"" @78
+	comment: "#\"https://crafatar.com/avatars/%{_noDashUUID}%.png?size={-size}&overlay##{-texture}\"" @85
+124| #set footer icon of embed to "https://crafatar.com/avatars/%{_noDashUUID}%.png?size={-size}&overlay##{-texture}"
+	comment: "#set footer icon of embed to \"https://crafatar.com/avatars/%{_noDashUUID}%.png?size={-size}&overlay##{-texture}\"" @12
+125| #send "https://crafatar.com/avatars/%{_noDashUUID}%.png?size={-size}\&overlay##{-texture}"
+	comment: "#send \"https://crafatar.com/avatars/%{_noDashUUID}%.png?size={-size}\\&overlay##{-texture}\"" @12
+126| #post "https://crafatar.com/avatars/%{_noDashUUID}%.png?size={-size}\&overlay##{-texture}" in channel with id {-networkchannelid}
+	comment: "#post \"https://crafatar.com/avatars/%{_noDashUUID}%.png?size={-size}\\&overlay##{-texture}\" in channel with id {-networkchannelid}" @12
+127| set embed color of embed to red
+	effect: "set" @12
+	expression: "embed color of" @16
+	expression: "embed" @31
+	effect: "to" @37
+	expression: "red" @40
+128| if arg 2 is set:
+	keyword: "if " @12
+	expression: "arg 2" @15
+	condition: "is" @21
+	expression: "set" @24
+129| set description of embed to "**%arg 1%** just got banned by **%player%** for **%arg 2%**"
+	effect: "set" @16
+	expression: "description of" @20
+	expression: "embed" @35
+	effect: "to " @41
+	string: "\"**%" @44
+	expression: "arg 1" @48
+	string: "%** just got banned by **%" @53
+	expression: "player" @79
+	string: "%** for **%" @85
+	expression: "arg 2" @96
+	string: "%**\"" @101
+130| else:
+	keyword: "else" @12
+131| set description of embed to "**%arg 1%** just got banned by **%player%**"
+	effect: "set" @16
+	expression: "description of" @20
+	expression: "embed" @35
+	effect: "to " @41
+	string: "\"**%" @44
+	expression: "arg 1" @48
+	string: "%** just got banned by **%" @53
+	expression: "player" @79
+	string: "%**\"" @85
+133| add inline field named ":spy: offender" with value "%arg 1%" to fields of embed
+	effect: "add inline field named " @12
+	string: "\":spy: offender\"" @35
+	effect: " with value " @51
+	string: "\"%" @63
+	expression: "arg 1" @65
+	string: "%\"" @70
+	effect: " to fields of" @72
+	expression: "embed" @86
+134| add inline field named ":no_pedestrians: offense" with value arg 2 to fields of embed
+	effect: "add inline field named " @12
+	string: "\":no_pedestrians: offense\"" @35
+	effect: " with value" @61
+	expression: "arg 2" @73
+	effect: "to fields of" @79
+	expression: "embed" @92
+135| add inline field named ":police_officer: staff member" with value "*%player%*" to fields of embed
+	effect: "add inline field named " @12
+	string: "\":police_officer: staff member\"" @35
+	effect: " with value " @66
+	string: "\"*%" @78
+	expression: "player" @81
+	string: "%*\"" @87
+	effect: " to fields of" @90
+	expression: "embed" @104
+136| set footer of embed to "💖pex.li💖"
+	effect: "set" @12
+	expression: "footer of" @16
+	expression: "embed" @26
+	effect: "to " @32
+	string: "\"💖pex.li💖\"" @35
+137| set timestamp of embed to now
+	effect: "set" @12
+	expression: "timestamp of" @16
+	expression: "embed" @29
+	effect: "to" @35
+	expression: "now" @38
+138| post last made embed in channel with id {-networkchannelid}
+	effect: "post" @8
+	expression: "last made embed" @13
+	effect: "in" @29
+	expression: "channel with id " @32
+	variable: "-networkchannelid" @49
+141| #make chuckle say "%{_offlinecriminal}% has just been banned from some servers for %arg 2% ): remember to be wholesome!" in network true
+	comment: "#make chuckle say \"%{_offlinecriminal}% has just been banned from some servers for %arg 2% ): remember to be wholesome!\" in network true" @8
+142| #make chuckle say "https://tenor.com/view/bongocat-banhammer-ban-hammer-bongo-gif-18219363" in network true
+	comment: "#make chuckle say \"https://tenor.com/view/bongocat-banhammer-ban-hammer-bongo-gif-18219363\" in network true" @8
+144| command /softunban <offline player>:
+	keyword: "command" @0
+	pattern: "/softunban <" @8
+	type: "offline player" @20
+	pattern: ">" @34
+145| permission: johnsserver.softunban
+	keyword: "permission" @4
+146| trigger:
+	keyword: "trigger" @4
+147| set {_offlinecriminal} to arg 1
+	effect: "set " @8
+	variable: "_offlinecriminal" @13
+	effect: " to" @30
+	expression: "arg 1" @34
+149| make console execute command "/lp user %{_offlinecriminal}% parent remove griefer"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command " @21
+	string: "\"/lp user %" @37
+	variable: "_offlinecriminal" @49
+	string: "% parent remove griefer\"" @66
+150| make console execute command "/lp user %{_offlinecriminal}% parent remove thief"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command " @21
+	string: "\"/lp user %" @37
+	variable: "_offlinecriminal" @49
+	string: "% parent remove thief\"" @66
+151| make console execute command "/lp user %{_offlinecriminal}% parent remove hacker"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command " @21
+	string: "\"/lp user %" @37
+	variable: "_offlinecriminal" @49
+	string: "% parent remove hacker\"" @66
+152| make console execute command "/lp user %{_offlinecriminal}% parent remove xrayer"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command " @21
+	string: "\"/lp user %" @37
+	variable: "_offlinecriminal" @49
+	string: "% parent remove xrayer\"" @66
+153| make console execute command "/lp user %{_offlinecriminal}% parent remove crasher"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command " @21
+	string: "\"/lp user %" @37
+	variable: "_offlinecriminal" @49
+	string: "% parent remove crasher\"" @66
+155| #make chuckle say "%{_offlinecriminal}% has just been unbanned! :blush:" in network true
+	comment: "#make chuckle say \"%{_offlinecriminal}% has just been unbanned! :blush:\" in network true" @8
+157| command /softmute <offline player> <text>:
+	keyword: "command" @0
+	pattern: "/softmute <" @8
+	type: "offline player" @19
+	pattern: "> <" @33
+	type: "text" @36
+	pattern: ">" @40
+158| permission: johnsserver.softmute
+	keyword: "permission" @4
+159| trigger:
+	keyword: "trigger" @4
+160| make console execute command "/lp user %arg 1% parent add muted"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command " @21
+	string: "\"/lp user %" @37
+	expression: "arg 1" @48
+	string: "% parent add muted\"" @53
+161| #make chuckle say "%arg 1% has just muted for %arg 2% ): remember to be wholesome!" in network true
+	comment: "#make chuckle say \"%arg 1% has just muted for %arg 2% ): remember to be wholesome!\" in network true" @8
+163| command /softunmute <offline player>:
+	keyword: "command" @0
+	pattern: "/softunmute <" @8
+	type: "offline player" @21
+	pattern: ">" @35
+164| permission: johnsserver.softunmute
+	keyword: "permission" @4
+165| trigger:
+	keyword: "trigger" @4
+166| make console execute command "/lp user %arg 1% parent remove muted"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command " @21
+	string: "\"/lp user %" @37
+	expression: "arg 1" @48
+	string: "% parent remove muted\"" @53
+167| #make chuckle say "%arg 1% has just been unmuted :blush:" in network true
+	comment: "#make chuckle say \"%arg 1% has just been unmuted :blush:\" in network true" @8
+169| command /ignore [<offlineplayer>]:
+	keyword: "command" @0
+	pattern: "/ignore [<" @8
+	type: "offlineplayer" @18
+	pattern: ">]" @31
+170| permission: johnsserver.ignore
+	keyword: "permission" @4
+171| trigger:
+	keyword: "trigger" @4
+172| if arg 1 is not set:
+	keyword: "if " @8
+	expression: "arg 1" @11
+	condition: "is not set" @17
+173| send "&dYou are ignoring: "
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_d: "&dYou are ignoring: \"" @18
+174| loop {db1_ignorar::%uuid of player%::*}:
+	keyword: "loop " @12
+	variable: "db1_ignorar::%" @18
+	expression: "uuid of" @32
+	type: "player" @40
+	variable: "%::*" @46
+175| send "%loop-value parsed as offline player%"
+	effect: "send " @16
+	string: "\"%" @21
+	expression: "loop-value" @23
+	expression: "parsed as" @34
+	type: "offline player" @44
+	string: "%\"" @58
+176| else:
+	keyword: "else" @8
+177| if arg 1 is "%player%":
+	keyword: "if " @12
+	expression: "arg 1" @15
+	condition: "is " @21
+	string: "\"%" @24
+	expression: "player" @26
+	string: "%\"" @32
+178| send "&cYou cannot ignore yourself."
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_c: "&cYou cannot ignore yourself.\"" @22
+179| else:
+	keyword: "else" @12
+180| if network wide variable "ignorar::%uuid of player%::*" contains uuid of arg 1:
+	keyword: "if " @16
+	string: "\"ignorar::%" @41
+	expression: "uuid of" @52
+	type: "player" @60
+	string: "%::*\"" @66
+	!hint 19-94 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+181| delete network wide variable "ignorar::%uuid of player%::%uuid of arg-1%"
+	string: "\"ignorar::%" @49
+	expression: "uuid of" @60
+	type: "player" @68
+	string: "%::%" @74
+	expression: "uuid of" @78
+	expression: "arg-1" @86
+	string: "%\"" @91
+	!hint 20-93 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+182| send "&aYou are no longer ignoring %arg 1's profile name%."
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_a: "&aYou are no longer ignoring %" @26
+	string.bukkit_a: "%.\"" @76
+183| else:
+	keyword: "else" @16
+184| set network wide variable "ignorar::%uuid of player%::%uuid of arg-1%" to uuid of arg-1
+	string: "\"ignorar::%" @46
+	expression: "uuid of" @57
+	type: "player" @65
+	string: "%::%" @71
+	expression: "uuid of" @75
+	expression: "arg-1" @83
+	string: "%\"" @88
+	!hint 20-107 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+185| send "&dYou are now ignoring %arg 1's profile name%."
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_d: "&dYou are now ignoring %" @26
+	string.bukkit_d: "%.\"" @70
+187| command /setnotificationsound [<text>]:
+	keyword: "command" @0
+	pattern: "/setnotificationsound [<" @8
+	type: "text" @32
+	pattern: ">]" @36
+188| permission: johnsserver.notifications.set.sound
+	keyword: "permission" @4
+189| trigger:
+	keyword: "trigger" @4
+190| if arg 1 is set:
+	keyword: "if " @8
+	expression: "arg 1" @11
+	condition: "is" @17
+	expression: "set" @20
+191| set network wide variable "notificationsound::%uuid of player%" to arg 1
+	string: "\"notificationsound::%" @38
+	expression: "uuid of" @59
+	type: "player" @67
+	string: "%\"" @73
+	!hint 12-84 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+192| send "&dset your notification sound to &b&b%arg 1%"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_d: "&dset your notification sound to " @18
+	string.bukkit_b: "&b" @51
+	string.bukkit_b: "&b%" @53
+	expression: "arg 1" @56
+	string.bukkit_b: "%\"" @61
+193| else:
+	keyword: "else" @8
+194| #remove network wide variable "notificationsound::%uuid of player%" from network wide variable "notificationsound::*"
+	comment: "#remove network wide variable \"notificationsound::%uuid of player%\" from network wide variable \"notificationsound::*\"" @12
+195| #remove uuid of player from network wide variable "notificationsound::*"
+	comment: "#remove uuid of player from network wide variable \"notificationsound::*\"" @12
+196| delete network wide variable "notificationsound::%uuid of player%"
+	string: "\"notificationsound::%" @41
+	expression: "uuid of" @62
+	type: "player" @70
+	string: "%\"" @76
+	!hint 12-78 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+197| send "&dset your notification sound to the default sound"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_d: "&dset your notification sound to the default sound\"" @18
+198| play chat notification to player
+	!hint 8-40 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+201| command /setnotificationvolume [<number>] [<text>]:
+	keyword: "command" @0
+	pattern: "/setnotificationvolume [<" @8
+	type: "number" @33
+	pattern: ">] [<" @39
+	type: "text" @44
+	pattern: ">]" @48
+202| permission: johnsserver.notifications.set.volume
+	keyword: "permission" @4
+203| trigger:
+	keyword: "trigger" @4
+204| set {_channel} to arg-2 otherwise "chat"
+	effect: "set " @8
+	variable: "_channel" @13
+	effect: " to" @22
+	expression: "arg-2" @26
+	expression: "otherwise " @32
+	string: "\"chat\"" @42
+205| if network wide variable "defaultnotificationvolume::%{_channel}%" is set:
+	keyword: "if " @8
+	string: "\"defaultnotificationvolume::%" @33
+	variable: "_channel" @63
+	string: "%\"" @72
+	!hint 11-81 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+206| #set {_currentvolume} to network wide variable "notificationvolume::%uuid of player%::%{_channel}%"
+	comment: "#set {_currentvolume} to network wide variable \"notificationvolume::%uuid of player%::%{_channel}%\"" @12
+207| #senddebug "current volume: %{_currentvolume}%"
+	comment: "#senddebug \"current volume: %{_currentvolume}%\"" @12
+208| set network wide variable "notificationvolume::%uuid of player%::%{_channel}%" to arg 1
+	string: "\"notificationvolume::%" @38
+	expression: "uuid of" @60
+	type: "player" @68
+	string: "%::%" @74
+	variable: "_channel" @79
+	string: "%\"" @88
+	!hint 12-99 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+209| send "&dset your notification volume to &b&b%arg 1%"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_d: "&dset your notification volume to " @18
+	string.bukkit_b: "&b" @52
+	string.bukkit_b: "&b%" @54
+	expression: "arg 1" @57
+	string.bukkit_b: "%\"" @62
+210| play notification "block.note_block.bell" to player in channel {_channel}
+	string: "\"block.note_block.bell\"" @30
+	variable: "_channel" @76
+	!hint 12-85 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+211| else:
+	keyword: "else" @8
+212| send "&c%arg-2% isn't a valid channel name"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_c: "&c%" @18
+	expression: "arg-2" @21
+	string.bukkit_c: "% isn't a valid channel name\"" @26
+214| command /l:
+	keyword: "command" @0
+	pattern: "/l" @8
+215| permission: bungeecord.server.hub
+	keyword: "permission" @4
+216| aliases: /leave, /hub
+	keyword: "aliases" @4
+217| trigger:
+	keyword: "trigger" @4
+218| send player to server "hub"
+	effect: "send" @8
+	type: "player" @13
+	effect: "to server " @20
+	string: "\"hub\"" @30
+220| command /ragequit:
+	keyword: "command" @0
+	pattern: "/ragequit" @8
+221| trigger:
+	keyword: "trigger" @4
+222| if player has permission "bungeecord.server.hub":
+	keyword: "if " @8
+	type: "player" @11
+	condition: "has permission " @18
+	string: "\"bungeecord.server.hub\"" @33
+223| make player execute command "/l"
+	effect: "make" @12
+	type: "player" @17
+	effect: "execute command " @24
+	string: "\"/l\"" @40
+224| make chuckle say "%player% just rage quitted :angry:" in network true
+	string: "\"%" @29
+	expression: "player" @31
+	string: "% just rage quitted :angry:\"" @37
+	!hint 12-81 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+227| command /discord:
+	keyword: "command" @0
+	pattern: "/discord" @8
+228| trigger:
+	keyword: "trigger" @4
+229| send formatted "&b&n<link:https://pex.li/discord>https://pex.li/discord &for &b<link:%{-workinginvite}%>%{-workinginvite}%" to player
+	effect: "send" @8
+	expression: "formatted " @13
+	string: "\"" @23
+	string.bukkit_b: "&b" @24
+	string.bukkit_b.bukkit_n: "&n<link:https://pex.li/discord>https://pex.li/discord " @26
+	string.bukkit_f: "&for " @80
+	string.bukkit_b: "&b<link:%" @85
+	variable: "-workinginvite" @95
+	string.bukkit_b: "%>%" @110
+	variable: "-workinginvite" @114
+	string.bukkit_b: "%\"" @129
+	effect: "to" @132
+	type: "player" @135
+230| set {_account} to get discord account async of player
+	variable: "_account" @13
+	!hint 8-61 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+231| if {_account} is set:
+	keyword: "if " @8
+	variable: "_account" @12
+	condition: " is set" @21
+232| send "your discord account: %{_account}%" to player
+	effect: "send " @12
+	string: "\"your discord account: %" @17
+	variable: "_account" @42
+	string: "%\"" @51
+	effect: " to" @53
+	type: "player" @57
+234| command /rules:
+	keyword: "command" @0
+	pattern: "/rules" @8
+235| trigger:
+	keyword: "trigger" @4
+236| send "&b&n<link:https://pex.li/rules>https://pex.li/rules" to player
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_b: "&b" @14
+	string.bukkit_b.bukkit_n: "&n<link:https://pex.li/rules>https://pex.li/rules\"" @16
+	effect: " to" @66
+	type: "player" @70
+238| command /map:
+	keyword: "command" @0
+	pattern: "/map" @8
+239| trigger:
+	keyword: "trigger" @4
+240| send "&b&n<link:https://pex.li/map>https://pex.li/map" to player
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_b: "&b" @14
+	string.bukkit_b.bukkit_n: "&n<link:https://pex.li/map>https://pex.li/map\"" @16
+	effect: " to" @62
+	type: "player" @66
+241| command /website:
+	keyword: "command" @0
+	pattern: "/website" @8
+242| trigger:
+	keyword: "trigger" @4
+243| send "&b&n<link:https://pex.li/>https://pex.li/" to player
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_b: "&b" @14
+	string.bukkit_b.bukkit_n: "&n<link:https://pex.li/>https://pex.li/\"" @16
+	effect: " to" @56
+	type: "player" @60
+244| command /donate:
+	keyword: "command" @0
+	pattern: "/donate" @8
+245| trigger:
+	keyword: "trigger" @4
+246| send "&b&n<link:https://pex.li/donate>https://pex.li/donate" to player
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_b: "&b" @14
+	string.bukkit_b.bukkit_n: "&n<link:https://pex.li/donate>https://pex.li/donate\"" @16
+	effect: " to" @68
+	type: "player" @72
+248| command /voteparty:
+	keyword: "command" @0
+	pattern: "/voteparty" @8
+249| permission: johnsserver.vote.party
+	keyword: "permission" @4
+250| trigger:
+	keyword: "trigger" @4
+251| send "&6amount of votes: &b%{db1_votecount}%"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_6: "&6amount of votes: " @14
+	string.bukkit_b: "&b%" @33
+	variable: "db1_votecount" @37
+	string.bukkit_b: "%\"" @51
+253| command /rollback <offlineplayer> [<string>]:
+	keyword: "command" @0
+	pattern: "/rollback <" @8
+	type: "offlineplayer" @19
+	pattern: "> [<" @32
+	type: "string" @36
+	pattern: ">]" @42
+254| permission: johnsserver.rollback
+	keyword: "permission" @4
+255| trigger:
+	keyword: "trigger" @4
+256| set {_duration} to arg 2
+	effect: "set " @8
+	variable: "_duration" @13
+	effect: " to" @23
+	expression: "arg 2" @27
+257| if {_duration} isn't set:
+	keyword: "if " @8
+	variable: "_duration" @12
+	condition: " isn't set" @22
+258| set {_duration} to "4w"
+	effect: "set " @12
+	variable: "_duration" @17
+	effect: " to " @27
+	string: "\"4w\"" @31
+260| make player execute command "/co rollback user:%arg 1% time:%{_duration}% radius:##global"
+	effect: "make" @8
+	type: "player" @13
+	effect: "execute command " @20
+	string: "\"/co rollback user:%" @36
+	expression: "arg 1" @56
+	string: "% time:%" @61
+	variable: "_duration" @70
+	string: "% radius:##global\"" @80
+	!warning 89-91 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+262| command /spectate <player>:
+	keyword: "command" @0
+	pattern: "/spectate <" @8
+	type: "player" @19
+	pattern: ">" @25
+263| permission: johnsserver.spectate
+	keyword: "permission" @4
+264| trigger:
+	keyword: "trigger" @4
+265| set player's gamemode to spectator
+	effect: "set" @8
+	expression: "player" @12
+	expression: "'s gamemode" @18
+	effect: "to" @30
+	expression: "spectator" @33
+266| teleport player to arg 1
+	effect: "teleport" @8
+	type: "player" @17
+	effect: "to" @24
+	expression: "arg 1" @27
+268| command /verifyvote <string = "pex.li">:
+	keyword: "command" @0
+	pattern: "/verifyvote <" @8
+	type.deprecated: "string = \"pex.li\"" @21
+	pattern: ">" @38
+269| trigger:
+	keyword: "trigger" @4
+270| if arg 1 matches "axo\.bar|johnheikens\.com|pex\.li":
+	keyword: "if " @8
+	string: "\"axo\\.bar|johnheikens\\.com|pex\\.li\"" @25
+	!hint 11-60 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+271| if network wide variable "votes::%arg 1%::%uuid of player%" is not set:
+	keyword: "if " @12
+	string: "\"votes::%" @37
+	expression: "arg 1" @46
+	string: "%::%" @51
+	expression: "uuid of" @55
+	type: "player" @63
+	string: "%\"" @69
+	!hint 15-82 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+272| if contents from url "https://api.namemc.com/server/%arg 1%/likes?profile=%uuid of player%" is "true":
+	keyword: "if " @16
+	expression: "contents from url " @19
+	string: "\"https://api.namemc.com/server/%" @37
+	expression: "arg 1" @69
+	string: "%/likes?profile=%" @74
+	expression: "uuid of" @91
+	type: "player" @99
+	string: "%\"" @105
+	condition: "is " @108
+	string: "\"true\"" @111
+274| give 2000 axp to player
+	!hint 20-43 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+275| set network wide variable "votes::%arg 1%::%uuid of player%" to true
+	string: "\"votes::%" @46
+	expression: "arg 1" @55
+	string: "%::%" @60
+	expression: "uuid of" @64
+	type: "player" @72
+	string: "%\"" @78
+	!hint 20-88 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+276| loop all players online on the network:
+	keyword: "loop " @20
+	!hint 25-58 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+277| make server named (axoserver of loop-value) execute code "send title ""&c&lP&6&lE&e&lR&6&lM&c&lA &b&lVO&a&lTE &f&lCA&e&lST"" with subtitle ""&bby &a%player%"" to ""%loop-value%"" parsed as player for 3 seconds with fade-in 10 ticks and fade-out 2 seconds"
+	string: "\"send title \"\"" @81
+	string.bukkit_c: "&c" @95
+	string.bukkit_c.bukkit_l: "&lP" @97
+	string.bukkit_6: "&6" @100
+	string.bukkit_6.bukkit_l: "&lE" @102
+	string.bukkit_e: "&e" @105
+	string.bukkit_e.bukkit_l: "&lR" @107
+	string.bukkit_6: "&6" @110
+	string.bukkit_6.bukkit_l: "&lM" @112
+	string.bukkit_c: "&c" @115
+	string.bukkit_c.bukkit_l: "&lA " @117
+	string.bukkit_b: "&b" @121
+	string.bukkit_b.bukkit_l: "&lVO" @123
+	string.bukkit_a: "&a" @127
+	string.bukkit_a.bukkit_l: "&lTE " @129
+	string.bukkit_f: "&f" @134
+	string.bukkit_f.bukkit_l: "&lCA" @136
+	string.bukkit_e: "&e" @140
+	string.bukkit_e.bukkit_l: "&lST\"\" with subtitle \"\"" @142
+	string.bukkit_b: "&bby " @165
+	string.bukkit_a: "&a%" @170
+	expression: "player" @173
+	string.bukkit_a: "%\"\" to \"\"%" @179
+	expression: "loop-value" @189
+	string.bukkit_a: "%\"\" parsed as player for 3 seconds with fade-in 10 ticks and fade-out 2 seconds\"" @199
+	!hint 24-279 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+278| make chuckle say "thanks for the perma vote on %arg 1% %player%! :D" in network true
+	string: "\"thanks for the perma vote on %" @37
+	expression: "arg 1" @68
+	string: "% %" @73
+	expression: "player" @76
+	string: "%! :D\"" @82
+	!hint 20-104 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+279| else:
+	keyword: "else" @16
+280| send "&cnamemc says you didn't vote on &b%arg 1%"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_c: "&cnamemc says you didn't vote on " @26
+	string.bukkit_b: "&b%" @59
+	expression: "arg 1" @62
+	string.bukkit_b: "%\"" @67
+281| else:
+	keyword: "else" @12
+282| send "&cyou already got your reward for &b%arg 1%"
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_c: "&cyou already got your reward for " @22
+	string.bukkit_b: "&b%" @56
+	expression: "arg 1" @59
+	string.bukkit_b: "%\"" @64
+283| else:
+	keyword: "else" @8
+284| send "&b%arg 1%&c is not one of our ip adresses."
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_b: "&b%" @18
+	expression: "arg 1" @21
+	string.bukkit_b: "%" @26
+	string.bukkit_c: "&c is not one of our ip adresses.\"" @27
+287| command /unpunishall:
+	keyword: "command" @0
+	pattern: "/unpunishall" @8
+288| permission: johnsserver.unpunish
+	keyword: "permission" @4
+289| trigger:
+	keyword: "trigger" @4
+290| loop 700 times:
+	keyword: "loop " @8
+	expression: "700" @13
+	expression: "times" @17
+291| make bungeecord execute console command "/unpunish %loop-value%"
+	effect: "make bungeecord execute console command " @12
+	string: "\"/unpunish %" @52
+	expression: "loop-value" @64
+	string: "%\"" @74
+292| send "%loop-value%"
+	effect: "send " @12
+	string: "\"%" @17
+	expression: "loop-value" @19
+	string: "%\"" @29
+294| command /grant <offline player> <text> <text> <boolean>:
+	keyword: "command" @0
+	pattern: "/grant <" @8
+	type: "offline player" @16
+	pattern: "> <" @30
+	type: "text" @33
+	pattern: "> <" @37
+	type: "text" @40
+	pattern: "> <" @44
+	type: "boolean" @47
+	pattern: ">" @54
+295| usage: /grant <player> <rank> <duration> <donated or not>
+	keyword: "usage" @4
+296| permission: johnsserver.giverank
+	keyword: "permission" @4
+297| trigger:
+	keyword: "trigger" @4
+299| make console execute "/lp user %arg 1% parent addtemp %arg 2% %arg 3% accumulate"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute " @21
+	string: "\"/lp user %" @29
+	expression: "arg 1" @40
+	string: "% parent addtemp %" @45
+	expression: "arg 2" @63
+	string: "% %" @68
+	expression: "arg 3" @71
+	string: "% accumulate\"" @76
+300| # #make console execute "/lp user %arg 1% parent add donator"
+	comment: "# #make console execute \"/lp user %arg 1% parent add donator\"" @8
+301| #
+	comment: "#" @0
+302| set {_rankorder::*} to "vip", "hero", "legend", "lord", "overlord"
+	effect: "set " @8
+	variable: "_rankorder::*" @13
+	effect: " to " @27
+	string: "\"vip\"" @31
+	effect: ", " @36
+	string: "\"hero\"" @38
+	effect: ", " @44
+	string: "\"legend\"" @46
+	effect: ", " @54
+	string: "\"lord\"" @56
+	effect: ", " @62
+	string: "\"overlord\"" @64
+303| #
+	comment: "#" @0
+304| if {_rankorder::*} contains arg 2:
+	keyword: "if " @8
+	variable: "_rankorder::*" @12
+	condition: " contains" @26
+	expression: "arg 2" @36
+305| loop {_rankorder::*}:
+	keyword: "loop " @12
+	variable: "_rankorder::*" @18
+306| set {_currentrankname} to loop-value
+	effect: "set " @16
+	variable: "_currentrankname" @21
+	effect: " to" @38
+	expression: "loop-value" @42
+307| if {_currentrankname} is arg 2:
+	keyword: "if " @16
+	variable: "_currentrankname" @20
+	condition: " is" @37
+	expression: "arg 2" @41
+308| exit loop
+	effect: "exit loop" @20
+309| else:
+	keyword: "else" @16
+310| make console execute "/lp user %arg 1% parent addtemp %{_currentrankname}% %arg 3% accumulate"
+	effect: "make" @20
+	expression: "console" @25
+	effect: "execute " @33
+	string: "\"/lp user %" @41
+	expression: "arg 1" @52
+	string: "% parent addtemp %" @57
+	variable: "_currentrankname" @76
+	string: "% %" @93
+	expression: "arg 3" @96
+	string: "% accumulate\"" @101
+312| if arg 4 is true:
+	keyword: "if " @8
+	expression: "arg 4" @11
+	condition: "is" @17
+	expression: "true" @20
+313| make console execute "/lp user %arg 1% parent add donor"
+	effect: "make" @12
+	expression: "console" @17
+	effect: "execute " @25
+	string: "\"/lp user %" @33
+	expression: "arg 1" @44
+	string: "% parent add donor\"" @49
+314| make chuckle say "thank you so much %arg 1% for donating for %arg 2%!" in network true
+	string: "\"thank you so much %" @29
+	expression: "arg 1" @49
+	string: "% for donating for %" @54
+	expression: "arg 2" @74
+	string: "%!\"" @79
+	!hint 12-98 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+316| #command /sudoplayer <text> <text>:
+	comment: "#command /sudoplayer <text> <text>:" @0
+317| #    permission: johnsserver.sudoplayer
+	comment: "#    permission: johnsserver.sudoplayer" @0
+318| #    trigger:
+	comment: "#    trigger:" @0
+319| #        make (bungee player named arg 1) execute command arg 2
+	comment: "#        make (bungee player named arg 1) execute command arg 2" @0
+320| #        make bungee player named "JohnHeikens" execute command "say What's up people !"
+	comment: "#        make bungee player named \"JohnHeikens\" execute command \"say What's up people !\"" @0
+322| command /setmotd <text> <text>:
+	keyword: "command" @0
+	pattern: "/setmotd <" @8
+	type: "text" @18
+	pattern: "> <" @22
+	type: "text" @25
+	pattern: ">" @29
+323| permission: johnsserver.setmotd
+	keyword: "permission" @4
+324| trigger:
+	keyword: "trigger" @4
+325| if arg 1 matches "1|2":
+	keyword: "if " @8
+	expression: "arg 1" @11
+	condition: "matches " @17
+	string: "\"1|2\"" @25
+326| set line arg 1 parsed as integer of network motd to arg-2
+	!hint 12-69 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+327| send "&dupdated line &b&l%arg 1%&d of the network motd to:"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_d: "&dupdated line " @18
+	string.bukkit_b: "&b" @33
+	string.bukkit_b.bukkit_l: "&l%" @35
+	expression: "arg 1" @38
+	string.bukkit_b.bukkit_l: "%" @43
+	string.bukkit_d: "&d of the network motd to:\"" @44
+328| send colored arg 2
+	effect: "send" @12
+	expression: "colored" @17
+	expression: "arg 2" @25
+330| command /online [<text>]:
+	keyword: "command" @0
+	pattern: "/online [<" @8
+	type: "text" @18
+	pattern: ">]" @22
+331| permission: johnsserver.listplayers
+	keyword: "permission" @4
+332| trigger:
+	keyword: "trigger" @4
+333| if arg-1 is set:
+	keyword: "if " @8
+	expression: "arg-1" @11
+	condition: "is" @17
+	expression: "set" @20
+334| if axoserver named arg-1 exists:
+	keyword: "if " @12
+	!hint 15-43 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+335| send "&dplayers online on &b&l%arg-1%&d:"
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_d: "&dplayers online on " @22
+	string.bukkit_b: "&b" @42
+	string.bukkit_b.bukkit_l: "&l%" @44
+	expression: "arg-1" @47
+	string.bukkit_b.bukkit_l: "%" @52
+	string.bukkit_d: "&d:\"" @53
+336| loop all players online on server named arg-1:
+	keyword: "loop " @16
+	!hint 21-61 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+337| #senddebug "here: %loop-value% -> %(loop-value)'s profile name%"
+	comment: "#senddebug \"here: %loop-value% -> %(loop-value)'s profile name%\"" @20
+338| set {_playerlist::%loop-value%} to loop-value's profile name
+	variable: "_playerlist::%" @25
+	expression: "loop-value" @39
+	variable: "%" @49
+	!hint 20-80 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+339| send formatted join {_playerlist::*} using "&d,"
+	effect: "send" @16
+	expression: "formatted" @21
+	expression: "join " @31
+	variable: "_playerlist::*" @37
+	expression: " using " @52
+	string: "\"" @59
+	string.bukkit_d: "&d,\"" @60
+340| else:
+	keyword: "else" @12
+341| send "&ca server with the name &b&l%arg-1%&c doesn't exist"
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_c: "&ca server with the name " @22
+	string.bukkit_b: "&b" @47
+	string.bukkit_b.bukkit_l: "&l%" @49
+	expression: "arg-1" @52
+	string.bukkit_b.bukkit_l: "%" @57
+	string.bukkit_c: "&c doesn't exist\"" @58
+342| else:
+	keyword: "else" @8
+343| send "&dplayers online:"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_d: "&dplayers online:\"" @18
+344| loop {db1_servers::*}:
+	keyword: "loop " @12
+	variable: "db1_servers::*" @18
+345| set {_players::*} to all players online on server named loop-value
+	variable: "_players::*" @21
+	!hint 16-82 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+346| if (size of {_players::*}) > 0:
+	keyword: "if " @16
+	expression: "size of " @20
+	variable: "_players::*" @29
+	condition: " >" @42
+	expression: "0" @45
+347| send "&b%loop-value%"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_b: "&b%" @26
+	expression: "loop-value" @29
+	string.bukkit_b: "%\"" @39
+348| loop {_players::*}:
+	keyword: "loop " @20
+	variable: "_players::*" @26
+349| #senddebug "here: %loop-value% -> %(loop-value)'s profile name%"
+	comment: "#senddebug \"here: %loop-value% -> %(loop-value)'s profile name%\"" @24
+350| set {_playerlist::%loop-value-1%::%loop-value-2%} to loop-value-2's profile name
+	variable: "_playerlist::%" @29
+	expression: "loop-value-1" @43
+	variable: "%::%" @55
+	expression: "loop-value-2" @59
+	variable: "%" @71
+	!hint 24-104 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+351| send formatted join {_playerlist::%loop-value%::*} using "&d,"
+	effect: "send" @20
+	expression: "formatted" @25
+	expression: "join " @35
+	variable: "_playerlist::%" @41
+	expression: "loop-value" @55
+	variable: "%::*" @65
+	expression: " using " @70
+	string: "\"" @77
+	string.bukkit_d: "&d,\"" @78
+354| command /setfaveserver [<string>]:
+	keyword: "command" @0
+	pattern: "/setfaveserver [<" @8
+	type: "string" @25
+	pattern: ">]" @31
+355| trigger:
+	keyword: "trigger" @4
+356| arg-1 isn't set:
+	expression: "arg-1" @8
+	condition: "isn't set" @14
+357| send "&duse this command to change your favourite server. when you vote your favourite server will get points"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_d: "&duse this command to change your favourite server. when you vote your favourite server will get points\"" @18
+358| exit
+	effect: "exit" @12
+359| set network wide variable "profile::%uuid of player%::faveserver" to arg-1
+	string: "\"profile::%" @34
+	expression: "uuid of" @45
+	type: "player" @53
+	string: "%::faveserver\"" @59
+	!hint 8-82 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+360| send "&dset your favourite server to &b&l%arg-1%&d. when you vote your favourite server will get points"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_d: "&dset your favourite server to " @14
+	string.bukkit_b: "&b" @45
+	string.bukkit_b.bukkit_l: "&l%" @47
+	expression: "arg-1" @50
+	string.bukkit_b.bukkit_l: "%" @55
+	string.bukkit_d: "&d. when you vote your favourite server will get points\"" @56
+362| command /vote [<string>]:
+	keyword: "command" @0
+	pattern: "/vote [<" @8
+	type: "string" @16
+	pattern: ">]" @22
+363| trigger:
+	keyword: "trigger" @4
+364| if arg-1 is "check":
+	keyword: "if " @8
+	expression: "arg-1" @11
+	condition: "is " @17
+	string: "\"check\"" @20
+365| player has permission "johnsserver.vote.check"
+	type: "player" @12
+	condition: "has permission " @19
+	string: "\"johnsserver.vote.check\"" @34
+366| perform vote check
+	!hint 12-30 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+367| else:
+	keyword: "else" @8
+368| if player is a bedrock user:
+	keyword: "if " @12
+	!hint 15-39 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+369| send "&dgo to &b&lpex.li/vote&d to vote! (you still have to vote on &b&l%sites player should vote on%&d)"
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_d: "&dgo to " @22
+	string.bukkit_b: "&b" @30
+	string.bukkit_b.bukkit_l: "&lpex.li/vote" @32
+	string.bukkit_d: "&d to vote! (you still have to vote on " @45
+	string.bukkit_b: "&b" @84
+	string.bukkit_b.bukkit_l: "&l%" @86
+	string.bukkit_b.bukkit_l: "%" @116
+	string.bukkit_d: "&d)\"" @117
+370| else:
+	keyword: "else" @12
+371| send "&dvote for us on these sites:"
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_d: "&dvote for us on these sites:\"" @22
+372| loop network wide list "votesites":
+	keyword: "loop " @16
+	string: "\"votesites\"" @39
+	!hint 21-50 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+373| network wide variable "votesites::%loop-value-2%::hidden" isn't set
+	string: "\"votesites::%" @42
+	expression: "loop-value-2" @55
+	string: "%::hidden\"" @67
+	!hint 20-87 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+374| set {_lastvotetime} to network wide variable "lastvote::%uuid of player%::%loop-value%"
+	variable: "_lastvotetime" @25
+	string: "\"lastvote::%" @65
+	expression: "uuid of" @77
+	type: "player" @85
+	string: "%::%" @91
+	expression: "loop-value" @95
+	string: "%\"" @105
+	!hint 20-107 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+376| set {_time} to difference between now and {_lastvotetime}
+	effect: "set " @20
+	variable: "_time" @25
+	effect: " to" @31
+	expression: "difference between" @35
+	expression: "now" @54
+	expression: "and " @58
+	variable: "_lastvotetime" @63
+377| if {_time} < 12 hours:
+	keyword: "if " @20
+	variable: "_time" @24
+	condition: " <" @30
+	expression: "12" @33
+	expression: "hours" @36
+378| continue loop
+	effect: "continue loop" @24
+379| set {_color} to "&c"
+	effect: "set " @24
+	variable: "_color" @29
+	effect: " to " @36
+	string: "\"" @40
+	string.bukkit_c: "&c\"" @41
+380| else if {_time} < 24 hours:
+	keyword: "else if " @20
+	variable: "_time" @29
+	condition: " <" @35
+	expression: "24" @38
+	expression: "hours" @41
+381| continue loop
+	effect: "continue loop" @24
+382| set {_color} to "&b"
+	effect: "set " @24
+	variable: "_color" @29
+	effect: " to " @36
+	string: "\"" @40
+	string.bukkit_b: "&b\"" @41
+383| else:
+	keyword: "else" @20
+384| set {_color} to "&a"
+	effect: "set " @24
+	variable: "_color" @29
+	effect: " to " @36
+	string: "\"" @40
+	string.bukkit_a: "&a\"" @41
+386| set {_url} to network wide variable "votesites::%loop-value%::url"
+	variable: "_url" @25
+	string: "\"votesites::%" @56
+	expression: "loop-value" @69
+	string: "%::url\"" @79
+	!hint 20-86 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+387| if {_time} is set:
+	keyword: "if " @20
+	variable: "_time" @24
+	condition: " is set" @30
+388| set {_timestring} to "(%{_color}%%{_time}% ago&d)"
+	effect: "set " @24
+	variable: "_timestring" @29
+	effect: " to " @41
+	string: "\"(%" @45
+	variable: "_color" @49
+	string: "%%" @56
+	variable: "_time" @59
+	string: "% ago" @65
+	string.bukkit_d: "&d)\"" @70
+389| else:
+	keyword: "else" @20
+390| set {_timestring} to ""
+	effect: "set " @24
+	variable: "_timestring" @29
+	effect: " to " @41
+	string: "\"\"" @45
+391| send formatted "<link:%{_url}%>&d%loop-value%%{_timestring}% &b&l%{_url}%"
+	effect: "send" @20
+	expression: "formatted " @25
+	string: "\"<link:%" @35
+	variable: "_url" @44
+	string: "%>" @49
+	string.bukkit_d: "&d%" @51
+	expression: "loop-value" @54
+	string.bukkit_d: "%%" @64
+	variable: "_timestring" @67
+	string.bukkit_d: "% " @79
+	string.bukkit_b: "&b" @81
+	string.bukkit_b.bukkit_l: "&l%" @83
+	variable: "_url" @87
+	string.bukkit_b.bukkit_l: "%\"" @92
+392| send formatted "<run command:/permavote>&dwant an even bigger reward? do &b&l&n/permavote&d to vote for us on namemc"
+	effect: "send" @16
+	expression: "formatted " @21
+	string: "\"<run command:/permavote>" @31
+	string.bukkit_d: "&dwant an even bigger reward? do " @56
+	string.bukkit_b: "&b" @89
+	string.bukkit_b.bukkit_l: "&l" @91
+	string.bukkit_b.bukkit_l.bukkit_n: "&n/permavote" @93
+	string.bukkit_d: "&d to vote for us on namemc\"" @105
+394| command /permavote:
+	keyword: "command" @0
+	pattern: "/permavote" @8
+395| trigger:
+	keyword: "trigger" @4
+396| send "&avote for us on these ip's! each vote will give 2000 AXP!"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_a: "&avote for us on these ip's! each vote will give 2000 AXP!\"" @14
+397| send "&a<link:https://namemc.com/server/pex.li>&npex.li&r <cmd:/verifyvote pex.li>&6&nve&e&nrif&f&ny"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_a: "&a<link:https://namemc.com/server/pex.li>" @14
+	string.bukkit_a.bukkit_n: "&npex.li" @55
+	string: "&r <cmd:/verifyvote pex.li>" @63
+	string.bukkit_6: "&6" @90
+	string.bukkit_6.bukkit_n: "&nve" @92
+	string.bukkit_e: "&e" @96
+	string.bukkit_e.bukkit_n: "&nrif" @98
+	string.bukkit_f: "&f" @103
+	string.bukkit_f.bukkit_n: "&ny\"" @105
+398| send "&a<link:https://namemc.com/server/johnheikens.com>&njohnheikens.com&r <cmd:/verifyvote johnheikens.com>&6&nve&e&nrif&f&ny"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_a: "&a<link:https://namemc.com/server/johnheikens.com>" @14
+	string.bukkit_a.bukkit_n: "&njohnheikens.com" @64
+	string: "&r <cmd:/verifyvote johnheikens.com>" @81
+	string.bukkit_6: "&6" @117
+	string.bukkit_6.bukkit_n: "&nve" @119
+	string.bukkit_e: "&e" @123
+	string.bukkit_e.bukkit_n: "&nrif" @125
+	string.bukkit_f: "&f" @130
+	string.bukkit_f.bukkit_n: "&ny\"" @132
+399| send "&a<link:https://namemc.com/server/axo.bar>&naxo.bar&r <cmd:/verifyvote axo.bar>&6&nve&e&nrif&f&ny"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_a: "&a<link:https://namemc.com/server/axo.bar>" @14
+	string.bukkit_a.bukkit_n: "&naxo.bar" @56
+	string: "&r <cmd:/verifyvote axo.bar>" @65
+	string.bukkit_6: "&6" @93
+	string.bukkit_6.bukkit_n: "&nve" @95
+	string.bukkit_e: "&e" @99
+	string.bukkit_e.bukkit_n: "&nrif" @101
+	string.bukkit_f: "&f" @106
+	string.bukkit_f.bukkit_n: "&ny\"" @108
+403| every 20 minutes:
+	event: "every" @0
+	expression: "20" @6
+	expression: "minutes" @9
+404| perform vote check
+	!hint 4-22 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)

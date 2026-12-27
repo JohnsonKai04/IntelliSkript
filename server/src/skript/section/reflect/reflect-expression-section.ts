@@ -17,6 +17,8 @@ export class ReflectExpressionSection extends ReflectPatternContainerSection {
 	hasReset = false;
 	//delete x::*
 	hasRemoveAll = false;
+	/**wether a line which uses this expression can have a section below it, like: set {_x} to a potion effect of speed: */
+	isSectionExpression = false;
 	createSection(context: SkriptContext): SkriptSection | undefined {
 		let recognized = true;
 		let keywordEnd = context.currentString.length;
@@ -59,6 +61,10 @@ export class ReflectExpressionSection extends ReflectPatternContainerSection {
 			context.addToken(TokenTypes.keyword, 0, "loop of: ".length);
 			let parsedType = this.parseType(context, "loop of: ".length) ?? this.getTypeData("object");
 			//TODO: incorporate loop type
+		}
+		else if (context.currentString == "section: true") {
+			context.addToken(TokenTypes.keyword);
+			this.isSectionExpression = true;
 		}
 		else super.processLine(context);
 

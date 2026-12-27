@@ -1,0 +1,1308 @@
+1| on click:
+	event: "on click" @0
+2| set {_product} to 1 * 3
+	effect: "set " @1
+	variable: "_product" @6
+	effect: " to" @15
+	expression: "1" @19
+	expression: "*" @21
+	expression: "3" @23
+4| on click:
+	event: "on click" @0
+6| effect:
+	keyword: "effect" @0
+7| patterns:
+	keyword: "patterns" @1
+8| teststatic %*object%
+	pattern.definition: "teststatic %" @2
+	type: "object" @15
+	pattern.definition: "%" @21
+10| command /backpack:
+	keyword: "command" @0
+	pattern: "/backpack" @8
+11| aliases: bp
+	keyword: "aliases" @1
+12| trigger:
+	keyword: "trigger" @1
+13| teststatic number
+	effect: "teststatic" @2
+	type: "number" @13
+14| add 1 to {_c}
+	effect: "add" @2
+	expression: "1" @6
+	effect: "to " @8
+	variable: "_c" @12
+15| set {_c} to 0
+	effect: "set " @2
+	variable: "_c" @7
+	effect: " to" @10
+	expression: "0" @14
+16| set {_cc} to 1
+	effect: "set " @2
+	variable: "_cc" @7
+	effect: " to" @11
+	expression: "1" @15
+17| open chest inventory with 6 rows named "&8Backpack" to event-player
+	effect: "open" @2
+	expression: "chest inventory with" @7
+	expression: "6" @28
+	expression: "rows named " @30
+	string: "\"" @41
+	string.bukkit_8: "&8Backpack\"" @42
+	effect: "to" @54
+	expression: "event-player" @57
+18| loop 54 times:
+	keyword: "loop " @2
+	expression: "54" @7
+	expression: "times" @10
+19| set slot {_c} of event-player's current inventory to {%script%::Global::%event-player's uuid%::%{_cc}%}
+	effect: "set" @3
+	expression: "slot " @7
+	variable: "_c" @13
+	expression: " of" @16
+	expression: "event-player" @20
+	expression: "'s current inventory" @32
+	effect: "to " @53
+	variable: "%" @57
+	expression: "script" @58
+	variable: "%::Global::%" @64
+	expression: "event-player" @76
+	expression: "'s uuid" @88
+	variable: "%::%" @95
+	variable: "_cc" @100
+	variable: "%" @104
+20| add 1 to {_c}
+	effect: "add" @3
+	expression: "1" @7
+	effect: "to " @9
+	variable: "_c" @13
+21| add 1 to {_cc}
+	effect: "add" @3
+	expression: "1" @7
+	effect: "to " @9
+	variable: "_cc" @13
+22| set {_c} to 1
+	effect: "set " @2
+	variable: "_c" @7
+	effect: " to" @10
+	expression: "1" @14
+25| on inventory close:
+	event: "on inventory close" @0
+26| send "%event-player%"
+	effect: "send " @1
+	string: "\"%" @6
+	expression: "event-player" @8
+	string: "%\"" @20
+27| if the name of event-player's current inventory is "&8Backpack":
+	keyword: "if " @1
+	expression: "the name of" @4
+	expression: "event-player" @16
+	expression: "'s current inventory" @28
+	condition: "is " @49
+	string: "\"" @52
+	string.bukkit_8: "&8Backpack\"" @53
+28| set {_c} to 0
+	effect: "set " @2
+	variable: "_c" @7
+	effect: " to" @10
+	expression: "0" @14
+29| clear {%script%::Global::%event-player's uuid%::*}
+	effect: "clear " @2
+	variable: "%" @9
+	expression: "script" @10
+	variable: "%::Global::%" @16
+	expression: "event-player" @28
+	expression: "'s uuid" @40
+	variable: "%::*" @47
+30| loop 54 times:
+	keyword: "loop " @2
+	expression: "54" @7
+	expression: "times" @10
+31| add slot {_c} of event-player's current inventory to {%script%::Global::%event-player's uuid%::*}
+	effect: "add" @3
+	expression: "slot " @7
+	variable: "_c" @13
+	expression: " of" @16
+	expression: "event-player" @20
+	expression: "'s current inventory" @32
+	effect: "to " @53
+	variable: "%" @57
+	expression: "script" @58
+	variable: "%::Global::%" @64
+	expression: "event-player" @76
+	expression: "'s uuid" @88
+	variable: "%::*" @95
+32| add 1 to {_c}
+	effect: "add" @3
+	expression: "1" @7
+	effect: "to " @9
+	variable: "_c" @13
+33| add 1 to torchflower seeds
+	effect: "add" @3
+	expression: "1" @7
+	effect: "to" @9
+	expression: "torchflower seeds" @12
+35| function find2BlockGap(xcoord: number,zcoord: number):: location:
+	keyword: "function" @0
+	function.definition: "find2BlockGap" @9
+	parameter: "xcoord" @23
+	type: "number" @31
+	parameter: "zcoord" @38
+	type: "number" @46
+	type: "location" @56
+36| return {_xcoord}
+	effect: "return " @1
+	variable: "_xcoord" @9
+38| on right click holding lead:
+	event: "on right click holding" @0
+	expression: "lead" @23
+39| drop apple named "a" {_} {_}
+	effect: "drop" @1
+	expression: "apple" @6
+	expression: "named " @12
+	string: "\"a\"" @18
+	variable: "_" @23
+	effect: " " @25
+	variable: "_" @27
+40| set a "b" to {_c}
+	string: "\"b\"" @7
+	variable: "_c" @15
+	!hint 1-18 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+41| loop {_test}:
+	keyword: "loop " @1
+	variable: "_test" @7
+42| set {_blah} to loop-value
+	effect: "set " @2
+	variable: "_blah" @7
+	effect: " to" @13
+	expression: "loop-value" @17
+43| give {_test} apple
+	effect: "give " @1
+	variable: "_test" @7
+	expression: "apple" @14
+44| give {_test} apple named "a"
+	effect: "give " @1
+	variable: "_test" @7
+	expression: "apple" @14
+	expression: "named " @20
+	string: "\"a\"" @26
+45| give {_test} (apple named "a")
+	effect: "give " @1
+	variable: "_test" @7
+	effect: " " @13
+	expression: "apple" @15
+	expression: "named " @21
+	string: "\"a\"" @27
+46| set {_test} to player
+	effect: "set " @1
+	variable: "_test" @6
+	effect: " to" @12
+	type: "player" @16
+47| give {_test} apple
+	effect: "give " @1
+	variable: "_test" @7
+	expression: "apple" @14
+48| set {_test} to apple named "a"
+	effect: "set " @1
+	variable: "_test" @6
+	effect: " to" @12
+	expression: "apple" @16
+	expression: "named " @22
+	string: "\"a\"" @28
+50| expression:
+	keyword: "expression" @0
+51| patterns:
+	keyword: "patterns" @1
+52| b
+	pattern.definition: "b" @2
+53| return type: number
+	keyword: "return type: " @1
+	type: "number" @14
+55| effect:
+	keyword: "effect" @0
+56| patterns:
+	keyword: "patterns" @1
+57| a %number% c
+	pattern.definition: "a %" @2
+	type: "number" @5
+	pattern.definition: "% c" @11
+59| effect:
+	keyword: "effect" @0
+60| patterns:
+	keyword: "patterns" @1
+61| a f c
+	pattern.definition: "a f c" @2
+63| on join:
+	event: "on join" @0
+64| a b c
+	effect: "a" @1
+	expression: "b" @3
+	effect: "c" @5
+65| a f c
+	effect: "a f c" @1
+67| 1
+	!hint 1-2 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+68| wait 1 tick
+	effect: "wait" @1
+	expression: "1" @6
+	expression: "tick" @8
+69| 1 tick
+	!hint 1-7 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+70| wait 1 tick
+	effect: "wait" @1
+	expression: "1" @6
+	expression: "tick" @8
+71| wait {_test}
+	effect: "wait " @1
+	variable: "_test" @7
+73| function shop(arg1:string):
+	keyword: "function" @0
+	function.definition: "shop" @9
+	parameter: "arg1" @14
+	type: "string" @19
+74| uuid of {_test}
+	variable: "_test" @10
+	!hint 1-16 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+75| return "%...JavaChar.toChars(expr-1)%"
+	effect: "return " @1
+	string: "\"%" @8
+	expression: "..." @10
+	namespace: "JavaChar" @13
+	function: "toChars" @22
+	string: "%\"" @37
+77| expression test[(]%number%[)]:
+	keyword: "expression " @0
+	pattern.definition: "test[(]%" @11
+	type: "number" @19
+	pattern.definition: "%[)]" @25
+78| trigger:
+	!hint 1-8 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+80| on rightclick:
+	event: "on rightclick" @0
+81| wait 1 tick
+	effect: "wait" @1
+	expression: "1" @6
+	expression: "tick" @8
+82| wait testtype.testfunc() tick
+	namespace: "testtype" @6
+	function: "testfunc" @15
+	!hint 1-30 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+83| shop("")
+	function: "shop" @1
+	string: "\"\"" @6
+84| test(2)
+	expression: "2" @6
+	!hint 1-5 [IntelliSkript->Function->Not Found] can't find a function named 'test'
+85| send messagecommand with named ""
+	effect: "send" @1
+	expression: "messagecommand with named " @6
+	string: "\"\"" @32
+86| on rightclick:
+	event: "on rightclick" @0
+87| loop all players:
+	keyword: "loop " @1
+	expression: "all players" @6
+88| if distance between the player and loop-player is smaller than 5:
+	keyword: "if " @2
+	expression: "distance between" @5
+	expression: "the player" @22
+	expression: "and" @33
+	expression: "loop-player" @37
+	condition: "is smaller than" @49
+	expression: "5" @65
+89| apply blindness 5 to loop-player for 5 seconds
+	effect: "apply" @3
+	expression: "blindness" @9
+	expression: "5" @19
+	effect: "to" @21
+	expression: "loop-player" @24
+	effect: "for" @36
+	expression: "5" @40
+	expression: "seconds" @42
+91| on rightclick:
+	event: "on rightclick" @0
+92| set {_test} to {_}
+	effect: "set " @1
+	variable: "_test" @6
+	effect: " to " @12
+	variable: "_" @17
+94| if players item is "&lAtmos Sword":
+	keyword: "if " @1
+	string: "\"" @20
+	string.bukkit_l: "&lAtmos Sword\"" @21
+	!hint 4-35 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!warning 0-37 [IntelliSkript->Indent->Empty] empty section (expected something here)
+95| on right click holding lead:
+	event: "on right click holding" @0
+	expression: "lead" @23
+96| nbt compound from player's tool has tag "petleash"
+	expression: "nbt compound from" @1
+	expression: "player" @19
+	expression: "'s tool" @25
+	condition: "has tag " @33
+	string: "\"petleash\"" @41
+97| set {_n} to string tag "petleash" of nbt compound of player's tool
+	effect: "set " @1
+	variable: "_n" @6
+	effect: " to" @9
+	expression: "string tag" @13
+	string: "\"petleash\"" @24
+	expression: " of" @34
+	type: "nbt compound" @38
+	expression: "of" @51
+	expression: "player" @54
+	expression: "'s tool" @60
+99| if {_n} is "null":
+	keyword: "if " @1
+	variable: "_n" @5
+	condition: " is " @8
+	string: "\"null\"" @12
+100| target entity is set
+	expression: "target" @2
+	expression: "entity" @9
+	condition: "is" @16
+	expression: "set" @19
+101| owner of target entity is player
+	expression: "owner of" @2
+	expression: "target" @11
+	expression: "entity" @18
+	condition: "is" @25
+	type: "player" @28
+102| cancel event
+	effect: "cancel event" @2
+104| if name of target entity is not set:
+	keyword: "if " @2
+	expression: "name of" @5
+	expression: "target" @13
+	expression: "entity" @20
+	condition: "is not set" @27
+105| set lore of player's tool to "&eCaptured: %target entity's type% (%target entity's type%)"
+	effect: "set" @3
+	expression: "lore of" @7
+	expression: "player" @15
+	expression: "'s tool" @21
+	effect: "to " @29
+	string: "\"" @32
+	string.bukkit_e: "&eCaptured: %" @33
+	expression: "target" @46
+	expression: "entity" @53
+	expression: "'s type" @59
+	string.bukkit_e: "% (%" @66
+	expression: "target" @70
+	expression: "entity" @77
+	expression: "'s type" @83
+	string.bukkit_e: "%)\"" @90
+106| else:
+	keyword: "else" @2
+107| set lore of player's tool to "&eCaptured: %name of target entity% (%target entity's type%)"
+	effect: "set" @3
+	expression: "lore of" @7
+	expression: "player" @15
+	expression: "'s tool" @21
+	effect: "to " @29
+	string: "\"" @32
+	string.bukkit_e: "&eCaptured: %" @33
+	expression: "name of" @46
+	expression: "target" @54
+	expression: "entity" @61
+	string.bukkit_e: "% (%" @67
+	expression: "target" @71
+	expression: "entity" @78
+	expression: "'s type" @84
+	string.bukkit_e: "%)\"" @91
+108| set {_nbt} to nbt compound of target entity
+	effect: "set " @2
+	variable: "_nbt" @7
+	effect: " to" @12
+	expression: "nbt compound of" @16
+	expression: "target" @32
+	expression: "entity" @39
+109| set string tag "petleash" of nbt compound of player's tool to "%{_nbt}%"
+	effect: "set" @2
+	expression: "string tag" @6
+	string: "\"petleash\"" @17
+	expression: " of" @27
+	type: "nbt compound" @31
+	expression: "of" @44
+	expression: "player" @47
+	expression: "'s tool" @53
+	effect: "to " @61
+	string: "\"%" @64
+	variable: "_nbt" @67
+	string: "%\"" @72
+110| set string tag "captured" of nbt compound of player's tool to "%target entity's type%"
+	effect: "set" @2
+	expression: "string tag" @6
+	string: "\"captured\"" @17
+	expression: " of" @27
+	type: "nbt compound" @31
+	expression: "of" @44
+	expression: "player" @47
+	expression: "'s tool" @53
+	effect: "to " @61
+	string: "\"%" @64
+	expression: "target" @66
+	expression: "entity" @73
+	expression: "'s type" @79
+	string: "%\"" @86
+111| delete target entity
+	effect: "delete" @2
+	expression: "target" @9
+	expression: "entity" @16
+112| else:
+	keyword: "else" @1
+113| cancel event
+	effect: "cancel event" @2
+114| set {_e} to string tag "captured" of nbt compound of player's tool
+	effect: "set " @2
+	variable: "_e" @7
+	effect: " to" @10
+	expression: "string tag" @14
+	string: "\"captured\"" @25
+	expression: " of" @35
+	type: "nbt compound" @39
+	expression: "of" @52
+	expression: "player" @55
+	expression: "'s tool" @61
+115| set {_t} to nbt compound from string tag "petleash" of nbt compound of player's tool
+	effect: "set " @2
+	variable: "_t" @7
+	effect: " to" @10
+	expression: "nbt compound from" @14
+	expression: "string tag" @32
+	string: "\"petleash\"" @43
+	expression: " of" @53
+	type: "nbt compound" @57
+	expression: "of" @70
+	expression: "player" @73
+	expression: "'s tool" @79
+116| spawn {_e} parsed as entity type at player with nbt {_t}
+	effect: "spawn" @2
+	variable: "_e" @9
+	expression: "parsed as" @13
+	type: "entity type" @23
+	expression: "at" @35
+	type: "player" @38
+	effect: "with nbt " @45
+	variable: "_t" @55
+117| set string tag "petleash" of nbt compound of player's tool to "null"
+	effect: "set" @2
+	expression: "string tag" @6
+	string: "\"petleash\"" @17
+	expression: " of" @27
+	type: "nbt compound" @31
+	expression: "of" @44
+	expression: "player" @47
+	expression: "'s tool" @53
+	effect: "to " @61
+	string: "\"null\"" @64
+118| delete string tag "captured" of nbt compound of player's tool
+	effect: "delete" @2
+	expression: "string tag" @9
+	string: "\"captured\"" @20
+	expression: " of" @30
+	type: "nbt compound" @34
+	expression: "of" @47
+	expression: "player" @50
+	expression: "'s tool" @56
+120| command /AtmosSword:
+	keyword: "command" @0
+	pattern: "/AtmosSword" @8
+121| permission: op
+	keyword: "permission" @1
+122| permission message: &cNuh uh
+	keyword: "permission message" @1
+123| trigger:
+	keyword: "trigger" @1
+124| set {_test} to netherite sword
+	effect: "set " @2
+	variable: "_test" @7
+	effect: " to" @13
+	expression: "netherite sword" @17
+125| give {_test} {_blah} named "&lAtmos Sword"
+	effect: "give " @2
+	variable: "_test" @8
+	variable: "_blah" @16
+	expression: " named " @22
+	string: "\"" @29
+	string.bukkit_l: "&lAtmos Sword\"" @30
+126| give {_test} netherite sword named "&lAtmos Sword"
+	effect: "give " @2
+	variable: "_test" @8
+	expression: "netherite sword" @15
+	expression: "named " @31
+	string: "\"" @37
+	string.bukkit_l: "&lAtmos Sword\"" @38
+129| on rightclick:
+	event: "on rightclick" @0
+130| if player's item is "&lAtmos Sword":
+	keyword: "if " @1
+	expression: "player" @4
+	expression: "'s item" @10
+	condition: "is " @18
+	string: "\"" @21
+	string.bukkit_l: "&lAtmos Sword\"" @22
+131| loop all players:
+	keyword: "loop " @2
+	expression: "all players" @7
+132| if distance between the player and loop-player is smaller than 5:
+	keyword: "if " @3
+	expression: "distance between" @6
+	expression: "the player" @23
+	expression: "and" @34
+	expression: "loop-player" @38
+	condition: "is smaller than" @50
+	expression: "5" @66
+133| apply blindness 5 to loop-player for 5 seconds
+	effect: "apply" @4
+	expression: "blindness" @10
+	expression: "5" @20
+	effect: "to" @22
+	expression: "loop-player" @25
+	effect: "for" @37
+	expression: "5" @41
+	expression: "seconds" @43
+134| on click:
+	event: "on click" @0
+135| summon pig at location of block
+	effect: "summon" @1
+	expression: "pig" @8
+	expression: "at" @12
+	expression: "location of" @15
+	type: "block" @27
+137| on break of lightning rod:
+	event: "on break of" @0
+	expression: "lightning rod" @12
+138| set {_test} to a furnace named "Advanced Furnace"
+	effect: "set " @1
+	variable: "_test" @6
+	effect: " to" @12
+	expression: "a furnace" @16
+	expression: "named " @26
+	string: "\"Advanced Furnace\"" @32
+139| drop a furnace named "Advanced Furnace" {_} {_}
+	effect: "drop" @1
+	expression: "a furnace" @6
+	expression: "named " @16
+	string: "\"Advanced Furnace\"" @22
+	variable: "_" @42
+	effect: " " @44
+	variable: "_" @46
+141| expression <(-){0,1}\d+(\.(\d+))?(?!\.)>:
+	keyword: "expression " @0
+	pattern.definition: "<(-){0,1}\\d+(\\.(\\d+))?(?!\\.)>" @11
+142| return type: number
+	keyword: "return type: " @1
+	type: "number" @14
+144| offline player property axoserver:
+	type: "offline player" @0
+	keyword: " property " @14
+	pattern.definition: "axoserver" @24
+145| get:
+	keyword: "get" @1
+147| effect:
+	keyword: "effect" @0
+148| trigger:
+	keyword: "trigger" @1
+	!warning 0-10 [IntelliSkript->Indent->Empty] empty section (expected something here)
+149| on break of stone:
+	event: "on break of" @0
+	expression: "stone" @12
+150| set {_block} to event-block
+	effect: "set " @1
+	variable: "_block" @6
+	effect: " to" @13
+	expression: "event-block" @17
+151| set {_hardness} to {_block}'s hardness
+	effect: "set " @1
+	variable: "_hardness" @6
+	effect: " to" @16
+	variable: "_block" @21
+	expression: "'s hardness" @28
+152| {_block}'s damage
+	variable: "_block" @2
+	!hint 1-18 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+153| {_block}'s hardness - {_block}'s damage
+	variable: "_block" @2
+	expression: "'s hardness" @9
+	expression: "-" @21
+	variable: "_block" @24
+	expression: "'s damage" @31
+154| set {_progress} to {_test}
+	effect: "set " @1
+	variable: "_progress" @6
+	effect: " to " @16
+	variable: "_test" @21
+155| set {_progress} to {_block}'s hardness - {_block}'s damage
+	effect: "set " @1
+	variable: "_progress" @6
+	effect: " to" @16
+	variable: "_block" @21
+	expression: "'s hardness" @28
+	expression: "- " @40
+	variable: "_block" @43
+	expression: "'s damage" @50
+156| set {_total} to {_block}'s hardness
+	effect: "set " @1
+	variable: "_total" @6
+	effect: " to" @13
+	variable: "_block" @18
+	expression: "'s hardness" @25
+157| set {_percent} to round({_progress} / {_total} * 100, 2)
+	effect: "set " @1
+	variable: "_percent" @6
+	effect: " to " @15
+	function: "round" @19
+	variable: "_progress" @26
+	expression: "/ " @37
+	variable: "_total" @40
+	expression: "*" @48
+	expression: "100" @50
+	expression: "2" @55
+158| create bossbar titled "Mining Progress" and id "Mining Progress" for all players with progress {_percent}
+	effect: "create bossbar titled " @1
+	string: "\"Mining Progress\"" @23
+	effect: " and id " @40
+	string: "\"Mining Progress\"" @48
+	effect: " for" @65
+	expression: "all players" @70
+	effect: "with progress " @82
+	variable: "_percent" @97
+159| 1
+	!hint 1-2 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+160| if axoserver named "" exists:
+	keyword: "if " @1
+	string: "\"\"" @20
+	!hint 4-29 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+162| axoserver of {_test}
+	variable: "_test" @15
+	!hint 1-21 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+164| effect:
+	keyword: "effect" @0
+165| patterns:
+	keyword: "patterns" @1
+166| %commandsender% blah
+	pattern.definition: "%" @2
+	type: "commandsender" @3
+	pattern.definition: "% blah" @16
+167| trigger:
+	keyword: "trigger" @1
+169| 1 tick
+	!hint 2-8 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+170| {_a}+{_b}
+	variable: "_a" @3
+	expression: "+" @6
+	variable: "_b" @8
+172| expression:
+	keyword: "expression" @0
+173| set string:
+	keyword: "set " @1
+	type: "string" @5
+175| set number:
+	keyword: "set " @1
+	type: "number" @5
+177| effect [make|let] chuckle note %string%:
+	keyword: "effect" @0
+	pattern.definition: "[make|let] chuckle note %" @7
+	type: "string" @32
+	pattern.definition: "%" @38
+178| trigger:
+	keyword: "trigger" @1
+179| channel with id {_test}
+	variable: "_test" @19
+	!hint 2-25 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+180| post {_test} to {_test}
+	effect: "post " @2
+	variable: "_test" @8
+	effect: " to " @14
+	variable: "_test" @19
+181| condition %offline player% is on this server:
+	keyword: "condition" @0
+	pattern.definition: "%" @10
+	type: "offline player" @11
+	pattern.definition: "% is on this server" @25
+182| check:
+	keyword: "check" @1
+184| {_a}+{_b}
+	variable: "_a" @3
+	expression: "+" @6
+	variable: "_b" @8
+185| {_a} + {_b}
+	variable: "_a" @3
+	expression: "+ " @7
+	variable: "_b" @10
+186| 1 tick
+	!hint 2-8 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+187| wait testfunc() tick
+	effect: "wait" @2
+	expression: "tick" @18
+	!hint 7-15 [IntelliSkript->Function->Not Found] can't find a function named 'testfunc'
+188| {_test} blah
+	variable: "_test" @3
+	effect: " blah" @9
+189| expr-1 has permission "test"
+	expression: "expr-1" @2
+	condition: "has permission " @9
+	string: "\"test\"" @24
+190| expr-1 doesn't have permission "test"
+	expression: "expr-1" @2
+	condition: "doesn't have permission " @9
+	string: "\"test\"" @33
+192| if tps < 19.5:
+	keyword: "if " @2
+	expression: "tps" @5
+	expression: "<" @9
+	expression: "19.5" @11
+193| chuckle note "lag spike in %{-servername}%! tps = %tps%, amount of players on %{-servername}% = %size of all players%... :thinking:"
+	effect: "chuckle note " @3
+	string: "\"lag spike in %" @16
+	variable: "-servername" @32
+	string: "%! tps = %" @44
+	expression: "tps" @54
+	string: "%, amount of players on %" @57
+	variable: "-servername" @83
+	string: "% = %" @95
+	expression: "size of" @100
+	expression: "all players" @108
+	string: "%... :thinking:\"" @119
+194| else:
+	keyword: "else" @2
+195| #if {-loadcount} is set:
+	comment: "#if {-loadcount} is set:" @2
+196| #make chuckle say "%{-loadcount}%" in network false
+	comment: "#make chuckle say \"%{-loadcount}%\" in network false" @2
+197| #    set {-loadcount} to {-loadcount} + 1
+	comment: "#    set {-loadcount} to {-loadcount} + 1" @2
+198| #    else:
+	comment: "#    else:" @2
+200| {_} parsed as {_}
+	variable: "_" @3
+	expression: "parsed as " @6
+	variable: "_" @17
+201| "JohnHeikens" parsed as offline player
+	string: "\"JohnHeikens\"" @2
+	expression: " parsed as" @15
+	type: "offline player" @26
+203| send "<suggest command:%expr-1%>&4%{-servername}% &f| &cd&6e&eb&au&bg&f: %expr-1%" to ("JohnHeikens" parsed as offline player)
+	effect: "send " @2
+	string: "\"<suggest command:%" @7
+	expression: "expr-1" @26
+	string: "%>" @32
+	string.bukkit_4: "&4%" @34
+	variable: "-servername" @38
+	string.bukkit_4: "% " @50
+	string.bukkit_f: "&f| " @52
+	string.bukkit_c: "&cd" @56
+	string.bukkit_6: "&6e" @59
+	string.bukkit_e: "&eb" @62
+	string.bukkit_a: "&au" @65
+	string.bukkit_b: "&bg" @68
+	string.bukkit_f: "&f: %" @71
+	expression: "expr-1" @76
+	string.bukkit_f: "%\"" @82
+	effect: " to " @84
+	string: "\"JohnHeikens\"" @89
+	expression: " parsed as" @102
+	type: "offline player" @113
+204| 1 tick
+	!hint 2-8 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+205| 1 tick
+	!hint 2-8 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+207| if expr-1 doesn't have permission "bungeecord.server.%{-servername}%":
+	keyword: "if " @2
+	expression: "expr-1" @5
+	condition: "doesn't have permission " @12
+	string: "\"bungeecord.server.%" @36
+	variable: "-servername" @57
+	string: "%\"" @69
+208| loop 10 times:
+	keyword: "loop " @3
+	expression: "10" @8
+	expression: "times" @11
+210| {_test} parsed as {_t}
+	variable: "_test" @3
+	expression: "parsed as " @10
+	variable: "_t" @21
+212| send "" to {_test}
+	effect: "send " @2
+	string: "\"\"" @7
+	effect: " to " @9
+	variable: "_test" @14
+213| {_test} parsed as {_t}
+	variable: "_test" @3
+	expression: "parsed as " @10
+	variable: "_t" @21
+214| send "searchstring: %{_searchstring}%"
+	effect: "send " @2
+	string: "\"searchstring: %" @7
+	variable: "_searchstring" @24
+	string: "%\"" @38
+216| effect axosend %string% to %offline player%:
+	keyword: "effect" @0
+	pattern.definition: "axosend %" @7
+	type: "string" @16
+	pattern.definition: "% to %" @22
+	type: "offline player" @28
+	pattern.definition: "%" @42
+217| trigger:
+	keyword: "trigger" @1
+218| if expr-2 is on this server:
+	keyword: "if " @2
+	expression: "expr-2" @5
+	condition: "is on this server" @12
+220| on break of lightning rod:
+	event: "on break of" @0
+	expression: "lightning rod" @12
+221| drop a furnace named "Advanced Furnace" at location of event-block
+	effect: "drop" @1
+	expression: "a furnace" @6
+	expression: "named " @16
+	string: "\"Advanced Furnace\"" @22
+	expression: "at" @41
+	expression: "location of" @44
+	expression: "event-block" @56
+222| if name of player's tool is "Advanced Furnace":
+	keyword: "if " @1
+	expression: "name of" @4
+	type: "player" @12
+	expression: "'s tool" @18
+	condition: "is " @26
+	string: "\"Advanced Furnace\"" @29
+223| drop {_t} at {_te}
+	effect: "drop " @2
+	variable: "_t" @8
+	expression: "at" @12
+	variable: "_te" @16
+224| location of event-block
+	!hint 1-24 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+225| a furnace
+	!hint 1-10 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+226| {_} named ""
+	variable: "_" @2
+	expression: " named " @4
+	string: "\"\"" @11
+227| drop {_} at location of event-block
+	effect: "drop " @1
+	variable: "_" @7
+	expression: "at" @10
+	expression: "location of" @13
+	expression: "event-block" @25
+228| drop a furnace named "Advanced Furnace" at location of event-block
+	effect: "drop" @1
+	expression: "a furnace" @6
+	expression: "named " @16
+	string: "\"Advanced Furnace\"" @22
+	expression: "at" @41
+	expression: "location of" @44
+	expression: "event-block" @56
+229| set block at {_location} to a furnace
+	effect: "set" @1
+	expression: "block at " @5
+	variable: "_location" @15
+	effect: "to" @26
+	expression: "a furnace" @29
+231| if name of player's tool is "Advanced Furnace":
+	keyword: "if " @1
+	expression: "name of" @4
+	type: "player" @12
+	expression: "'s tool" @18
+	condition: "is " @26
+	string: "\"Advanced Furnace\"" @29
+234| {_test} is "Advanced Furnace"
+	variable: "_test" @2
+	condition: " is " @8
+	string: "\"Advanced Furnace\"" @12
+235| a furnace named "Advanced Furnace"
+	expression: "a furnace" @1
+	expression: "named " @11
+	string: "\"Advanced Furnace\"" @17
+236| set {_advancedFurnace} to a furnace named "Advanced Furnace"
+	effect: "set " @1
+	variable: "_advancedFurnace" @6
+	effect: " to" @23
+	expression: "a furnace" @27
+	expression: "named " @37
+	string: "\"Advanced Furnace\"" @43
+237| {_test} named "test"
+	variable: "_test" @2
+	expression: " named " @8
+	string: "\"test\"" @15
+239| if name of player:
+	keyword: "if " @1
+	expression: "name of" @4
+	type: "player" @12
+240| set {_belowLocation} to location of {_loc2}
+	effect: "set " @2
+	variable: "_belowLocation" @7
+	effect: " to" @22
+	expression: "location of " @26
+	variable: "_loc2" @39
+241| delete block at {_location}
+	effect: "delete" @2
+	expression: "block at " @9
+	variable: "_location" @19
+242| add 1 to {_topLocation}
+	effect: "add" @2
+	expression: "1" @6
+	effect: "to " @8
+	variable: "_topLocation" @12
+243| set {_test} to "%test%"
+	effect: "set " @2
+	variable: "_test" @7
+	effect: " to " @13
+	string: "\"%" @17
+	string: "%\"" @23
+244| 1 tick
+	!hint 2-8 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+246| wait 1 tick
+	effect: "wait" @1
+	expression: "1" @6
+	expression: "tick" @8
+248| on load:
+	event: "on load" @0
+249| set {_advancedFurnace} to a furnace named "Advanced Furnace"
+	effect: "set " @1
+	variable: "_advancedFurnace" @6
+	effect: " to" @23
+	expression: "a furnace" @27
+	expression: "named " @37
+	string: "\"Advanced Furnace\"" @43
+250| add {_advancedFurnace} to player's inventory
+	effect: "add " @1
+	variable: "_advancedFurnace" @6
+	effect: " to" @23
+	expression: "player" @27
+	expression: "'s inventory" @33
+252| on place of furnace:
+	event: "on place of" @0
+	expression: "furnace" @12
+253| if name of player's tool is "Advanced Furnace":
+	keyword: "if " @1
+	expression: "name of" @4
+	type: "player" @12
+	expression: "'s tool" @18
+	condition: "is " @26
+	string: "\"Advanced Furnace\"" @29
+254| set {_location} to location of event-block
+	effect: "set " @2
+	variable: "_location" @7
+	effect: " to" @17
+	expression: "location of" @21
+	expression: "event-block" @33
+255| delete block at {_location}
+	effect: "delete" @2
+	expression: "block at " @9
+	variable: "_location" @19
+256| set block at {_location} to furnace facing direction of player
+	variable: "_location" @16
+	!hint 2-64 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+257| set name of block at {_location} to "Advanced Furnace"
+	effect: "set" @2
+	expression: "name of" @6
+	expression: "block at " @14
+	variable: "_location" @24
+	effect: "to " @35
+	string: "\"Advanced Furnace\"" @38
+258| set {_topLocation} to {_location}
+	effect: "set " @2
+	variable: "_topLocation" @7
+	effect: " to " @20
+	variable: "_location" @25
+259| add 1 to {_topLocation}'s Y-coordinate
+	effect: "add" @2
+	expression: "1" @6
+	effect: "to" @8
+	variable: "_topLocation" @12
+	expression: "'s Y-coordinate" @25
+260| set block at {_topLocation} to lightning rod
+	effect: "set" @2
+	expression: "block at " @6
+	variable: "_topLocation" @16
+	effect: "to" @30
+	expression: "lightning rod" @33
+262| on break of furnace:
+	event: "on break of" @0
+	expression: "furnace" @12
+263| if name of event-block is "Advanced Furnace":
+	keyword: "if " @1
+	expression: "name of" @4
+	expression: "event-block" @12
+	condition: "is " @24
+	string: "\"Advanced Furnace\"" @27
+264| cancel event
+	effect: "cancel event" @2
+265| drop a furnace named "Advanced Furnace" at location of event-block
+	effect: "drop" @2
+	expression: "a furnace" @7
+	expression: "named " @17
+	string: "\"Advanced Furnace\"" @23
+	expression: "at" @42
+	expression: "location of" @45
+	expression: "event-block" @57
+266| set {_topLocation} to location of event-block
+	effect: "set " @2
+	variable: "_topLocation" @7
+	effect: " to" @20
+	expression: "location of" @24
+	expression: "event-block" @36
+267| add 1 to {_topLocation}'s Y-coordinate
+	effect: "add" @2
+	expression: "1" @6
+	effect: "to" @8
+	variable: "_topLocation" @12
+	expression: "'s Y-coordinate" @25
+268| if block at {_topLocation} is lightning rod:
+	keyword: "if " @2
+	expression: "block at " @5
+	variable: "_topLocation" @15
+	condition: "is" @29
+	expression: "lightning rod" @32
+269| set block at {_topLocation} to air
+	effect: "set" @3
+	expression: "block at " @7
+	variable: "_topLocation" @17
+	effect: "to" @31
+	expression: "air" @34
+270| set block at location of event-block to air
+	effect: "set" @2
+	expression: "block at" @6
+	expression: "location of" @15
+	expression: "event-block" @27
+	effect: "to" @39
+	expression: "air" @42
+272| on break of lightning rod:
+	event: "on break of" @0
+	expression: "lightning rod" @12
+273| set {_belowLocation} to location of event-block
+	effect: "set " @1
+	variable: "_belowLocation" @6
+	effect: " to" @21
+	expression: "location of" @25
+	expression: "event-block" @37
+274| subtract 1 from {_belowLocation}'s Y-coordinate
+	effect: "subtract" @1
+	expression: "1" @10
+	effect: "from" @12
+	variable: "_belowLocation" @18
+	expression: "'s Y-coordinate" @33
+275| if name of block at {_belowLocation} is "Advanced Furnace":
+	keyword: "if " @1
+	expression: "name of" @4
+	expression: "block at " @12
+	variable: "_belowLocation" @22
+	condition: "is " @38
+	string: "\"Advanced Furnace\"" @41
+276| cancel event
+	effect: "cancel event" @2
+277| drop a furnace named "Advanced Furnace" at {_belowLocation}
+	effect: "drop" @2
+	expression: "a furnace" @7
+	expression: "named " @17
+	string: "\"Advanced Furnace\"" @23
+	expression: "at" @42
+	variable: "_belowLocation" @46
+278| set block at {_belowLocation} to air
+	effect: "set" @2
+	expression: "block at " @6
+	variable: "_belowLocation" @16
+	effect: "to" @32
+	expression: "air" @35
+279| set block at location of event-block to air
+	effect: "set" @2
+	expression: "block at" @6
+	expression: "location of" @15
+	expression: "event-block" @27
+	effect: "to" @39
+	expression: "air" @42
+281| set {_progstr} to "&7Progress: "
+	effect: "set " @1
+	variable: "_progstr" @6
+	effect: " to " @15
+	string: "\"" @19
+	string.bukkit_7: "&7Progress: \"" @20
+282| if {dailychestsforstreak::%{_p}%} <_3:
+	keyword: "if " @1
+	variable: "dailychestsforstreak::%" @5
+	variable: "_p" @29
+	variable: "%" @32
+	!hint 4-38 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+283| loop {dailychestsforstreak::%{_p}%} times:
+	keyword: "loop " @2
+	variable: "dailychestsforstreak::%" @8
+	variable: "_p" @32
+	variable: "%" @35
+	expression: "times" @38
+284| set {_progstr} to "%{_progstr}%&6♦"
+	effect: "set " @3
+	variable: "_progstr" @8
+	effect: " to " @17
+	string: "\"%" @21
+	variable: "_progstr" @24
+	string: "%" @33
+	string.bukkit_6: "&6♦\"" @34
+285| loop 3 - {dailychestsforstreak::%{_p}%} times:
+	keyword: "loop " @2
+	expression: "3" @7
+	expression: "- " @9
+	variable: "dailychestsforstreak::%" @12
+	variable: "_p" @36
+	variable: "%" @39
+	expression: "times" @42
+286| set {_progstr} to "%{_progstr}%&7♦"
+	effect: "set " @3
+	variable: "_progstr" @8
+	effect: " to " @17
+	string: "\"%" @21
+	variable: "_progstr" @24
+	string: "%" @33
+	string.bukkit_7: "&7♦\"" @34
+287| set {_progstr} to "%{_progstr}% &7[%{dailychestsforstreak::%{_p}%}%/3]"
+	effect: "set " @2
+	variable: "_progstr" @7
+	effect: " to " @16
+	string: "\"%" @20
+	variable: "_progstr" @23
+	string: "% " @32
+	string.bukkit_7: "&7[%" @34
+	variable: "dailychestsforstreak::%" @39
+	variable: "_p" @63
+	variable: "%" @66
+	string.bukkit_7: "%/3]\"" @68
+288| else:
+	keyword: "else" @1
+289| set {_progstr} to "&7Progress: &a&1DONE! &7[3/3]"
+	effect: "set " @2
+	variable: "_progstr" @7
+	effect: " to " @16
+	string: "\"" @20
+	string.bukkit_7: "&7Progress: " @21
+	string.bukkit_a: "&a" @33
+	string.bukkit_1: "&1DONE! " @35
+	string.bukkit_7: "&7[3/3]\"" @43
+290| add {_progstr} to {_lore::*}
+	effect: "add " @1
+	variable: "_progstr" @6
+	effect: " to " @15
+	variable: "_lore::*" @20
+291| if {rewardcheststreak::%{_p}%} < 5:
+	keyword: "if " @1
+	variable: "rewardcheststreak::%" @5
+	variable: "_p" @26
+	variable: "%" @29
+	condition: " <" @31
+	expression: "5" @34
+292| add "&7Next milestone: &65 Days" to {_lore::*}
+	effect: "add " @2
+	string: "\"" @6
+	string.bukkit_7: "&7Next milestone: " @7
+	string.bukkit_6: "&65 Days\"" @25
+	effect: " to " @34
+	variable: "_lore::*" @39
+293| else:
+	keyword: "else" @1
+295| function product(ns: numbers) :: Number:
+	keyword: "function" @0
+	function.definition: "product" @9
+	parameter: "ns" @17
+	type: "numbers" @21
+	type: "Number" @33
+296| set {_product} to 1 * 3
+	effect: "set " @1
+	variable: "_product" @6
+	effect: " to" @15
+	expression: "1" @19
+	expression: "*" @21
+	expression: "3" @23
+297| loop {_ns::*}:
+	keyword: "loop " @1
+	variable: "_ns::*" @7
+298| set {_product} to {_product} * loop-number
+	effect: "set " @2
+	variable: "_product" @7
+	effect: " to" @16
+	variable: "_product" @21
+	expression: "*" @31
+	expression: "loop-number" @33
+299| return {_product}
+	effect: "return " @1
+	variable: "_product" @9
+301| function sum(ns: numbers) :: Number:
+	keyword: "function" @0
+	function.definition: "sum" @9
+	parameter: "ns" @13
+	type: "numbers" @17
+	type: "Number" @29
+302| set {_sum} to 0
+	effect: "set " @1
+	variable: "_sum" @6
+	effect: " to" @11
+	expression: "0" @15
+303| loop {_ns::*}:
+	keyword: "loop " @1
+	variable: "_ns::*" @7
+304| add loop-number to {_sum}
+	effect: "add" @2
+	expression: "loop-number" @6
+	effect: "to " @18
+	variable: "_sum" @22
+305| return {_sum}
+	effect: "return " @1
+	variable: "_sum" @9
+307| function tan(n: number) :: Number:
+	keyword: "function" @0
+	function.definition: "tan" @9
+	parameter: "n" @13
+	type: "number" @16
+	type: "Number" @27
+308| return sin(n) / cos(n)
+	effect: "return" @1
+	function: "sin" @8
+	expression: " / " @14
+	function: "cos" @17
+310| function median(numbers: numbers) :: Number:
+	keyword: "function" @0
+	function.definition: "median" @9
+	parameter: "numbers" @16
+	type: "numbers" @25
+	type: "Number" @37
+311| set {_medianIndex} to size of {_numbers::*} / 2
+	effect: "set " @1
+	variable: "_medianIndex" @6
+	effect: " to" @19
+	expression: "size of " @23
+	variable: "_numbers::*" @32
+	expression: "/" @45
+	expression: "2" @47
+312| set {_firstIndex} to floored {_medianIndex}
+	effect: "set " @1
+	variable: "_firstIndex" @6
+	effect: " to" @18
+	expression: "floored " @22
+	variable: "_medianIndex" @31
+313| if {_firstIndex} is {_medianIndex}:
+	keyword: "if " @1
+	variable: "_firstIndex" @5
+	condition: " is " @17
+	variable: "_medianIndex" @22
+314| return {_numbers::%{_medianIndex}%}
+	effect: "return " @2
+	variable: "_numbers::%" @10
+	variable: "_medianIndex" @22
+	variable: "%" @35
+315| else:
+	keyword: "else" @1
+316| #take the average of two numbers
+	comment: "#take the average of two numbers" @2
+317| return ({_numbers::%{_firstIndex}%} + {_numbers::%{_firstIndex} + 1%}) * 0.5
+	effect: "return" @2
+	variable: "_numbers::%" @11
+	variable: "_firstIndex" @23
+	variable: "%" @35
+	expression: "+ " @38
+	variable: "_numbers::%" @41
+	variable: "_firstIndex" @53
+	expression: "+" @66
+	expression: "1" @68
+	variable: "%" @69
+	expression: "*" @73
+	expression: "0.5" @75

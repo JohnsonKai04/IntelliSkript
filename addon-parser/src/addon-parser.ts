@@ -156,7 +156,8 @@ export class AddonParser extends Parser {
 			str += "\tpatterns:\n";
 			elem.patterns.forEach(line => {
 				if (line != "") {
-					line = AddonParser.fixTypeNames(line);
+					//some exported patterns have a space at the end, which would be required in the code too
+					line = AddonParser.fixTypeNames(line.trim());
 					if (noSpaces) {
 						line = line.replace(/(?<!\[) | (?!\])/g, '[ ]');
 					}
@@ -257,6 +258,9 @@ export class AddonParser extends Parser {
 			if (expression.name != "ExprCustomEventValue") {
 				str += generalData(expression);
 				str += "expression:\n";
+				//section expressions are exported like normal expressions, only their id tells the difference
+				if (/^(ExprSec|SecExpr)[A-Z]/.test(expression.id))
+					str += "\tsection: true\n";
 				str += patterns(expression);
 				if (expression.changers) {
 					expression.changers.forEach(changer => {

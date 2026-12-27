@@ -5,11 +5,19 @@ import { PatternType } from "../../../pattern/pattern-type";
 import { SkriptPatternCall } from '../../../pattern/skript-pattern';
 import { TokenModifiers } from '../../../token-modifiers';
 import { TokenTypes } from '../../../token-types';
+import type { ReflectExpressionSection } from '../reflect/reflect-expression-section';
 import { SkriptVariable } from '../../storage/skript-variable';
 import { SkriptTypeState } from '../../storage/type/skript-type-state';
 import { SkriptContext } from '../../validation/skript-context';
+import type { MissingEventValues } from '../missing-event-values';
 import { SkriptSectionGroup } from '../skript-section-group';
 import { TransformedPattern } from './pattern-to-line-transform';
+/**the code of the error which is shown when an event value is used at a place without an event */
+export const missingEventValueCode = "IntelliSkript->Event Value->Missing";
+/**sections which run in the same event as the code around them. other sections, like click callbacks, could provide their own player */
+const sameEventSectionRegExp = /^(?:(?:else|then|filter|catch|loop|case|switch)\b|\(for |\(default |\[do\] while|while |\[parse\] if|\[async\] \(run\|execute\)|<\.\+>)/;
+/**the text in front of a type which something gets compared with or converted to, like in: {_entity} is a zombie or player*/
+const comparedTypeStartRegExp = /(?:\b(?:is|are)(?:n't)?(?: not| neither)?|=|\bparsed as)(?: (?:.*(?:,| or| nor| and) )?(?:an? )?)$/;
 //const variablePattern = /\{(.*)\}/g;
 //IMPORT BELOW TO AVOID CIRCULAR DEPENDENCIES
 
@@ -22,6 +30,10 @@ export class SkriptSection extends SkriptSectionGroup {
 	startLine: number;
 	endLine: number;
 	override children: SkriptSection[] = [];
+	/**wether the code in this section could run in another event than the code around it */
+	canHaveOwnEvent = false;
+	/**the event values which can't be used in this section, like 'player' in a function */
+	missingEventValues?: MissingEventValues;
 
 	constructor(parent: SkriptSectionGroup, context?: SkriptContext) {
 		super(parent);
@@ -181,6 +193,32 @@ export class SkriptSection extends SkriptSectionGroup {
 			context.addToken(tokenType, pattern.getLinePos(tokenizeFrom), matchPatternEnd - tokenizeFrom);
 	}
 
+	/**the event values which don't exist here */
+	private getMissingEventValues(): MissingEventValues | undefined {
+		if (this.canHaveOwnEvent) return undefined;
+		return this.missingEventValues ?? this.getParentSection()?.getMissingEventValues();
+	}
+
+	/**
+	 * adds an error for every event value which doesn't exist here, like 'player' in a function.
+	 * 'player' is a type too, and types are accepted everywhere. so we check for each 'player' if the text can be matched using it as event value.
+	 * @param offset the start of the text of this call, relative to the pattern
+	 */
+	private checkEventValues(context: SkriptContext, pattern: TransformedPattern, call: SkriptPatternCall, offset = 0) {
+		const missingEventValues = this.getMissingEventValues();
+		if (!missingEventValues) return;
+		for (const { index, 0: text } of call.pattern.matchAll(missingEventValues.regExp)) {
+			//in '{_entity} is player' or '"name" parsed as player', player is a type. in '{_entity} is player's pet' it isn't
+			const isType = comparedTypeStartRegExp.test(call.pattern.substring(0, index)) && call.pattern[index + text.length] != "'";
+			if (isType && text == 'player') continue;
+			//'the' can be a part of the pattern around the event value
+			const isEventValue = (match: PatternMatch) => match.matchedPattern.isMissingEventValue && match.start >= index && match.end == index + text.length;
+			const usesEventValue = (match: PatternMatch): boolean => isEventValue(match) || match.children.some(usesEventValue);
+			if (!this.getScope()?.getPatternMatch(call, usesEventValue)) continue;
+			context.addDiagnostic(pattern.getLinePos(offset + index), text.length, missingEventValues.getMessage(text), DiagnosticSeverity.Error, missingEventValueCode);
+		}
+	}
+
 	/**visualizes matches recursively */
 	private visualizeMatch(context: SkriptContext, pattern: TransformedPattern, currentMatch: PatternMatch) {
 		let currentPatternPos = currentMatch.start;
@@ -211,9 +249,18 @@ export class SkriptSection extends SkriptSectionGroup {
 		const text = argument.trim();
 		//strings, variables and other functions are tokenized already
 		if (!text || text == '%') return;
-		const matchResult = this.getScope()?.getPatternMatch(new SkriptPatternCall(text, [PatternType.expression], patternArguments));
-		if (matchResult)
+		const call = new SkriptPatternCall(text, [PatternType.expression], patternArguments);
+		const matchResult = this.getScope()?.getPatternMatch(call);
+		if (matchResult) {
 			this.visualizeMatch(context, pattern, matchResult.fullMatch.cloneWithOffset(argument.indexOf(text)));
+			this.checkEventValues(context, pattern, call, argument.indexOf(text));
+		}
+	}
+
+	/**wether an expression which can have a section below it, like 'a potion effect of speed', is used somewhere in this match */
+	private usesSectionExpression(match: PatternMatch): boolean {
+		return (match.matchedPattern.section as ReflectExpressionSection | undefined)?.isSectionExpression === true ||
+			match.children.some(child => this.usesSectionExpression(child));
 	}
 
 	//detect patterns like a [b | c]
@@ -410,9 +457,16 @@ export class SkriptSection extends SkriptSectionGroup {
 				//pass pattern by reference
 				matchResult = this.getScope()?.getPatternMatch(call);// context, mainPatternType, pattern, currentPatternArguments);
 
+				if (!matchResult && isTopNode && mainPatternTypes.includes(PatternType.section) && !mainPatternTypes.includes(PatternType.effect)) {
+					//an effect can only have a colon behind it when it uses a section expression
+					matchResult = this.getScope()?.getPatternMatch(new SkriptPatternCall(pattern.pattern, [PatternType.effect], currentPatternArguments),
+						match => this.usesSectionExpression(match));
+				}
+
 				if (matchResult) {
 					foundPattern = matchResult.fullMatch.matchedPattern;
 					this.visualizeMatch(context, pattern, matchResult.fullMatch);
+					this.checkEventValues(context, pattern, matchResult.patternCall);
 					context.parseResult.frequencyMatrix.addPassedNodes(matchResult.nodesPassed);
 				}
 				if (!matchResult && isTopNode) {
@@ -547,9 +601,11 @@ export class SkriptSection extends SkriptSectionGroup {
 			context.addToken(TokenTypes.keyword, 0, 'else'.length);
 		}
 		else {
-			//effects can't have a colon behind them. effects which can, like 'spawn', are defined as section too
+			//effects can't have a colon behind them, unless they use a section expression.
+			//effects which can, like 'spawn', are defined as section too
 			const result = section.detectPatternsRecursively(context, [PatternType.section, PatternType.condition]);
 			if (!result.detectedPattern) return undefined;
+			section.canHaveOwnEvent = result.detectedPattern.patternType == PatternType.section && !sameEventSectionRegExp.test(result.detectedPattern.skriptPatternString);
 		}
 		//try to find a (condition) pattern
 		return section;

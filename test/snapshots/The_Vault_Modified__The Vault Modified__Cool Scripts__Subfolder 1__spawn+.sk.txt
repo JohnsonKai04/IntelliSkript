@@ -1,0 +1,117 @@
+1| options:
+	keyword: "options" @0
+2| # The location that players get teleported to when:
+	comment: "# The location that players get teleported to when:" @1
+3| # - They fall into the void
+	comment: "# - They fall into the void" @1
+4| # - They respawn
+	comment: "# - They respawn" @1
+5| # - They join
+	comment: "# - They join" @1
+6| # Example: "{spawn} ~ vector(0, 1, 0)" means "the location of spawn ({spawn}), but increase the Y value by 1 (vector(0, 1, 0))"
+	comment: "# Example: \"{spawn} ~ vector(0, 1, 0)\" means \"the location of spawn ({spawn}), but increase the Y value by 1 (vector(0, 1, 0))\"" @1
+7| Events Location: {spawn} ~ vector(0, 1, 0)
+	variable.definition.readonly.static: "Events Location" @1
+9| command /spawn [<player>]:
+	keyword: "command" @0
+	pattern: "/spawn [<" @8
+	type: "player" @17
+	pattern: ">]" @23
+10| permission: essentials.spawn
+	keyword: "permission" @1
+11| trigger:
+	keyword: "trigger" @1
+12| teleport player to {spawn}
+	effect: "teleport" @2
+	type: "player" @11
+	effect: "to " @18
+	variable: "spawn" @22
+13| send "&6Teleporting..."
+	effect: "send " @2
+	string: "\"" @7
+	string.bukkit_6: "&6Teleporting...\"" @8
+15| command /setspawn:
+	keyword: "command" @0
+	pattern: "/setspawn" @8
+16| permission: essentials.spawn.set
+	keyword: "permission" @1
+17| permission message: &4You do not have access to that command.
+	keyword: "permission message" @1
+18| trigger:
+	keyword: "trigger" @1
+19| set {spawn} to player's location
+	effect: "set " @2
+	variable: "spawn" @7
+	effect: " to" @13
+	expression: "player" @17
+	expression: "'s location" @23
+20| send "&eSet spawn to your location!"
+	effect: "send " @2
+	string: "\"" @7
+	string.bukkit_e: "&eSet spawn to your location!\"" @8
+22| on damage:
+	event: "on damage" @0
+23| if damage cause is void:
+	keyword: "if " @1
+	type: "damage cause" @4
+	condition: "is" @17
+	expression: "void" @20
+24| set metadata tag "void" of victim to true
+	effect: "set" @2
+	expression: "metadata tag " @6
+	string: "\"void\"" @19
+	expression: " of" @25
+	expression: "victim" @29
+	effect: "to" @36
+	expression: "true" @39
+25| teleport victim to {@Events Location}
+	effect: "teleport" @2
+	expression: "victim" @11
+	effect: "to " @18
+	variable: "@Events Location" @22
+26| wait 1 tick
+	effect: "wait" @2
+	expression: "1" @7
+	expression: "tick" @9
+27| heal victim by (final damage)
+	effect: "heal" @2
+	expression: "victim" @7
+	effect: "by " @14
+	expression: "final damage" @18
+28| else if damage cause is fall:
+	keyword: "else if " @1
+	type: "damage cause" @9
+	condition: "is" @22
+	expression: "fall" @25
+29| metadata tag "void" of victim is set
+	expression: "metadata tag " @2
+	string: "\"void\"" @15
+	expression: " of" @21
+	expression: "victim" @25
+	condition: "is set" @32
+30| cancel event
+	effect: "cancel event" @2
+31| wait 1 tick
+	effect: "wait" @2
+	expression: "1" @7
+	expression: "tick" @9
+32| delete metadata tag "void" of victim
+	effect: "delete" @2
+	expression: "metadata tag " @9
+	string: "\"void\"" @22
+	expression: " of" @28
+	expression: "victim" @32
+34| on respawn:
+	event: "on respawn" @0
+35| set respawn location to {@Events Location}
+	effect: "set" @1
+	expression: "respawn location" @5
+	effect: "to " @22
+	variable: "@Events Location" @26
+37| on join:
+	event: "on join" @0
+38| teleport player to {@Events Location}
+	effect: "teleport" @1
+	type: "player" @10
+	effect: "to " @17
+	variable: "@Events Location" @21

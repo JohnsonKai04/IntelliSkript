@@ -3,12 +3,20 @@ import { PatternType } from "../../../pattern/pattern-type";
 import { TokenTypes } from '../../../token-types';
 import { SkriptTypeState } from '../../storage/type/skript-type-state';
 import { SkriptContext } from '../../validation/skript-context';
+import { SkriptSectionGroup } from '../skript-section-group';
 import { SkriptSection } from '../skript-section/skript-section';
 import { ReflectPatternContainerSection } from './reflect-pattern-container-section';
 
 export class ReflectEventSection extends ReflectPatternContainerSection {
 	eventValues: PatternData[] = [];
+	/**for example: damage, in 'event "damage":' */
+	id: string;
 	static override patternType: PatternType = PatternType.event;
+
+	constructor(parent: SkriptSectionGroup, context: SkriptContext) {
+		super(parent, context);
+		this.id = /^event "(.*)"/.exec(context.currentString)?.[1] ?? "";
+	}
 
 	createSection(context: SkriptContext): SkriptSection | undefined {
 		switch (context.currentString) {

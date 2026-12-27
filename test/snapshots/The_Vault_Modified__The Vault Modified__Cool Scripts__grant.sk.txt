@@ -1,0 +1,239 @@
+1| import:
+	keyword: "import" @0
+2| net.luckperms.api.LuckPermsProvider
+	namespace.defaultLibrary: "net.luckperms.api." @1
+	type.declaration.defaultLibrary: "LuckPermsProvider" @19
+4| command /grant <player>:
+	keyword: "command" @0
+	pattern: "/grant <" @8
+	type: "player" @16
+	pattern: ">" @22
+5| usage: &cUsage: /grant <player>
+	keyword: "usage" @1
+6| permission: rank.admin
+	keyword: "permission" @1
+7| permission message: &cYou do not have access to this command!
+	keyword: "permission message" @1
+8| trigger:
+	keyword: "trigger" @1
+9| set {_grant} to chest inventory with 6 rows named "Rank Grant - %arg-1%"
+	effect: "set " @2
+	variable: "_grant" @7
+	effect: " to" @14
+	expression: "chest inventory with" @18
+	expression: "6" @39
+	expression: "rows named " @41
+	string: "\"Rank Grant - %" @52
+	expression: "arg-1" @67
+	string: "%\"" @72
+10| set {_s} to 0
+	effect: "set " @2
+	variable: "_s" @7
+	effect: " to" @10
+	expression: "0" @14
+11| loop all groups:
+	keyword: "loop " @2
+	expression: "all groups" @7
+12| set slot {_s} of {_grant} to red wool named "&c%loop-value in strict proper case%" with lore "&7-------------------", "&6Prefix: %getGroupPrefix(loop-value)%", "&6Rank Tier: &c&l##%getGroupWeight(loop-value)%", "&6Suffix: %getGroupSuffix(loop-value)%", "&7-------------------" and "&a&lClick To grant %arg-1% this Rank."
+	effect: "set" @3
+	expression: "slot " @7
+	variable: "_s" @13
+	expression: " of " @16
+	variable: "_grant" @21
+	effect: "to" @29
+	expression: "red wool" @32
+	expression: "named " @41
+	string: "\"" @47
+	string.bukkit_c: "&c%" @48
+	expression: "loop-value" @51
+	expression: "in strict proper case" @62
+	string.bukkit_c: "%\"" @83
+	expression: "with lore " @86
+	string: "\"" @96
+	string.bukkit_7: "&7-------------------\"" @97
+	expression: ", " @119
+	string: "\"" @121
+	string.bukkit_6: "&6Prefix: %" @122
+	function: "getGroupPrefix" @133
+	expression: "loop-value" @148
+	string.bukkit_6: "%\"" @159
+	expression: ", " @161
+	string: "\"" @163
+	string.bukkit_6: "&6Rank Tier: " @164
+	string.bukkit_c: "&c" @177
+	string.bukkit_c.bukkit_l: "&l##%" @179
+	function: "getGroupWeight" @184
+	expression: "loop-value" @199
+	string.bukkit_c.bukkit_l: "%\"" @210
+	expression: ", " @212
+	string: "\"" @214
+	string.bukkit_6: "&6Suffix: %" @215
+	function: "getGroupSuffix" @226
+	expression: "loop-value" @241
+	string.bukkit_6: "%\"" @252
+	expression: ", " @254
+	string: "\"" @256
+	string.bukkit_7: "&7-------------------\"" @257
+	expression: " and " @279
+	string: "\"" @284
+	string.bukkit_a: "&a" @285
+	string.bukkit_a.bukkit_l: "&lClick To grant %" @287
+	expression: "arg-1" @305
+	string.bukkit_a.bukkit_l: "% this Rank.\"" @310
+	!warning 181-183 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+13| add 1 to {_s}
+	effect: "add" @3
+	expression: "1" @7
+	effect: "to " @9
+	variable: "_s" @13
+14| open {_grant} to player
+	effect: "open " @2
+	variable: "_grant" @8
+	effect: " to" @15
+	type: "player" @19
+16| on inventory click:
+	event: "on inventory click" @0
+17| name of event-inventory starts with "Rank Grant - "
+	expression: "name of" @1
+	expression: "event-inventory" @9
+	condition: "starts with " @25
+	string: "\"Rank Grant - \"" @37
+18| cancel event
+	effect: "cancel event" @1
+19| set {_group} to uncolored name of event-item
+	effect: "set " @1
+	variable: "_group" @6
+	effect: " to" @13
+	expression: "uncolored" @17
+	expression: "name of" @27
+	expression: "event-item" @35
+20| set {_data::*} to name of event-inventory split at " - "
+	effect: "set " @1
+	variable: "_data::*" @6
+	effect: " to" @15
+	expression: "name of" @19
+	expression: "event-inventory" @27
+	expression: "split at " @43
+	string: "\" - \"" @52
+21| execute player command "/lp user %{_data::2}% parent set %{_group}%"
+	effect: "execute" @1
+	type: "player" @9
+	effect: "command " @16
+	string: "\"/lp user %" @24
+	variable: "_data::2" @36
+	string: "% parent set %" @45
+	variable: "_group" @60
+	string: "%\"" @67
+22| close player's inventory
+	effect: "close" @1
+	type: "player" @7
+	effect: "'s inventory" @13
+24| function getGroupPrefix(group: text, colored: boolean = true) :: text:
+	keyword: "function" @0
+	function.definition: "getGroupPrefix" @9
+	parameter: "group" @24
+	type: "text" @31
+	parameter: "colored" @37
+	type.deprecated: "boolean = true" @46
+	type: "text" @65
+25| set {_api} to LuckPermsProvider.get()
+	effect: "set " @1
+	variable: "_api" @6
+	effect: " to " @11
+	namespace: "LuckPermsProvider" @15
+	function: "get" @33
+26| set {_groupT} to {_api}.getGroupManager().getGroup({_group})
+	variable: "_groupT" @6
+	variable: "_api" @19
+	function: "getGroupManager" @25
+	function: "getGroup" @43
+	variable: "_group" @53
+	!hint 1-61 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+27| set {_prefix} to {_groupT}.getCachedData().getMetaData().getPrefix()
+	variable: "_prefix" @6
+	variable: "_groupT" @19
+	function: "getCachedData" @28
+	function: "getMetaData" @44
+	function: "getPrefix" @58
+	!hint 1-69 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+28| set {_prefix} to colored {_prefix} if {_colored} is true, else {_prefix}
+	variable: "_prefix" @6
+	variable: "_prefix" @27
+	variable: "_colored" @40
+	variable: "_prefix" @65
+	!hint 1-73 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+29| return {_prefix} ? "None"
+	effect: "return" @1
+	variable: "_prefix" @9
+	expression: "? " @18
+	string: "\"None\"" @20
+31| function getGroupSuffix(group: text, colored: boolean = true) :: text:
+	keyword: "function" @0
+	function.definition: "getGroupSuffix" @9
+	parameter: "group" @24
+	type: "text" @31
+	parameter: "colored" @37
+	type.deprecated: "boolean = true" @46
+	type: "text" @65
+32| set {_api} to LuckPermsProvider.get()
+	effect: "set " @1
+	variable: "_api" @6
+	effect: " to " @11
+	namespace: "LuckPermsProvider" @15
+	function: "get" @33
+33| set {_groupT} to {_api}.getGroupManager().getGroup({_group})
+	variable: "_groupT" @6
+	variable: "_api" @19
+	function: "getGroupManager" @25
+	function: "getGroup" @43
+	variable: "_group" @53
+	!hint 1-61 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+34| set {_suffix} to {_groupT}.getCachedData().getMetaData().getSuffix()
+	variable: "_suffix" @6
+	variable: "_groupT" @19
+	function: "getCachedData" @28
+	function: "getMetaData" @44
+	function: "getSuffix" @58
+	!hint 1-69 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+35| set {_suffix} to colored {_suffix} if {_colored} is true, else {_suffix}
+	variable: "_suffix" @6
+	variable: "_suffix" @27
+	variable: "_colored" @40
+	variable: "_suffix" @65
+	!hint 1-73 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+36| return {_suffix} ? "None"
+	effect: "return" @1
+	variable: "_suffix" @9
+	expression: "? " @18
+	string: "\"None\"" @20
+38| function getGroupWeight(group: text) :: integer:
+	keyword: "function" @0
+	function.definition: "getGroupWeight" @9
+	parameter: "group" @24
+	type: "text" @31
+	type: "integer" @40
+39| set {_api} to LuckPermsProvider.get()
+	effect: "set " @1
+	variable: "_api" @6
+	effect: " to " @11
+	namespace: "LuckPermsProvider" @15
+	function: "get" @33
+40| set {_groupT} to {_api}.getGroupManager().getGroup({_group})
+	variable: "_groupT" @6
+	variable: "_api" @19
+	function: "getGroupManager" @25
+	function: "getGroup" @43
+	variable: "_group" @53
+	!hint 1-61 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+41| set {_weight} to {_groupT}.getCachedData().getMetaData().getWeight()
+	variable: "_weight" @6
+	variable: "_groupT" @19
+	function: "getCachedData" @28
+	function: "getMetaData" @44
+	function: "getWeight" @58
+	!hint 1-69 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+42| return {_weight} ? -1
+	effect: "return" @1
+	variable: "_weight" @9
+	expression: "?" @18
+	expression: "-1" @20

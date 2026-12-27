@@ -1,0 +1,2629 @@
+1| #define bot "chuckle":
+	comment: "#define bot \"chuckle\":" @0
+2| #    token: blahblah # REQUIRE!
+	comment: "#    token: blahblah # REQUIRE!" @0
+3| #    #intents: <list of intents, or 'default intents'> # Optional
+	comment: "#    #intents: <list of intents, or 'default intents'> # Optional" @0
+4| #    application: # Hold bot's application information for OAuth2. Optional
+	comment: "#    application: # Hold bot's application information for OAuth2. Optional" @0
+5| #        application id:881885721391140876 # The bot's application ID, can be found on discord's developer portal
+	comment: "#        application id:881885721391140876 # The bot's application ID, can be found on discord's developer portal" @0
+6| #        application secret: # The bot's application secret code, can be found on discord's developer portal
+	comment: "#        application secret: # The bot's application secret code, can be found on discord's developer portal" @0
+7| #    on ready: # Fired when the bot is fully loaded. Optional
+	comment: "#    on ready: # Fired when the bot is fully loaded. Optional" @0
+8| #        # </>
+	comment: "#        # </>" @0
+9| #    on guild ready: # Fired when a guild is fully loaded. Optional
+	comment: "#    on guild ready: # Fired when a guild is fully loaded. Optional" @0
+10| #        # </>
+	comment: "#        # </>" @0
+12| #effect greet [the] world:
+	comment: "#effect greet [the] world:" @0
+13| #    trigger:
+	comment: "#    trigger:" @0
+14| #        broadcast "Hello, world!"
+	comment: "#        broadcast \"Hello, world!\"" @0
+16| #expression whether %boolean%:
+	comment: "#expression whether %boolean%:" @0
+17| #    # trigger:
+	comment: "#    # trigger:" @0
+18| #    parse:
+	comment: "#    parse:" @0
+19| #        if expr-1 is true:
+	comment: "#        if expr-1 is true:" @0
+20| #            return true
+	comment: "#            return true" @0
+21| #        else:
+	comment: "#        else:" @0
+22| #            return false
+	comment: "#            return false" @0
+24| import:
+	keyword: "import" @0
+25| org.bukkit.World
+	namespace.defaultLibrary: "org.bukkit." @4
+	type.declaration.defaultLibrary: "World" @15
+26| net.luckperms.api.LuckPerms
+	namespace.defaultLibrary: "net.luckperms.api." @4
+	type.declaration.defaultLibrary: "LuckPerms" @22
+27| net.luckperms.api.model.user.User
+	namespace.defaultLibrary: "net.luckperms.api.model.user." @4
+	type.declaration.defaultLibrary: "User" @33
+29| #default note:
+	comment: "#default note:" @0
+30| #b sharp
+	comment: "#b sharp" @0
+31| options:
+	keyword: "options" @0
+32| chucklesname: <##ff4700>v<##ff5400>e<##ff6000>t<##ff6d00>e<##ff7900>r<##ff8600>a<##ff9200>n<##c0c0c0> | <##ffb300>C<##ffbe00>h<##ffc900>u<##ffd400>c<##ffdf00>k<##ffea00>l<##fff500>e<##c0c0c0>
+	variable.definition.readonly.static: "chucklesname" @4
+	comment: "##ff4700>v<##ff5400>e<##ff6000>t<##ff6d00>e<##ff7900>r<##ff8600>a<##ff9200>n<##c0c0c0> | <##ffb300>C<##ffbe00>h<##ffc900>u<##ffd400>c<##ffdf00>k<##ffea00>l<##fff500>e<##c0c0c0>" @19
+33| chucklestextcolor: <##c0c0c0>
+	variable.definition.readonly.static: "chucklestextcolor" @4
+	comment: "##c0c0c0>" @24
+35| offline player property chuckle name:
+	type: "offline player" @0
+	keyword: " property " @14
+	pattern.definition: "chuckle name" @24
+36| get:
+	keyword: "get" @4
+37| return uncolored lower case axo nickname of expr-1
+	!hint 8-58 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+39| effect [let|make] chuckle wait for reaction:
+	keyword: "effect" @0
+	pattern.definition: "[let|make] chuckle wait for reaction" @7
+40| trigger:
+	keyword: "trigger" @4
+41| delay the effect
+	effect: "delay the effect" @8
+42| set {_tickstowait} to a random integer between 5 and 10
+	effect: "set " @8
+	variable: "_tickstowait" @13
+	effect: " to" @26
+	expression: "a random integer between" @30
+	expression: "5" @55
+	expression: "and" @57
+	expression: "10" @61
+43| wait "%{_tickstowait}% ticks" parsed as timespan
+	effect: "wait" @8
+	string: "\"%" @13
+	variable: "_tickstowait" @16
+	string: "% ticks\"" @29
+	expression: " parsed as" @37
+	type: "timespan" @48
+44| continue
+	effect: "continue" @8
+47| #user property minecraft account:
+	comment: "#user property minecraft account:" @0
+48| #    get:
+	comment: "#    get:" @0
+49| #        send "%expr-1%" to console
+	comment: "#        send \"%expr-1%\" to console" @0
+50| #        execute "select * from discordsrv__accounts where discord = %discord id of expression-1%;" in {-sql} and store the result in {_output::*}
+	comment: "#        execute \"select * from discordsrv__accounts where discord = %discord id of expression-1%;\" in {-sql} and store the result in {_output::*}" @0
+51| #        return "%{_output::uuid::1}%" parsed as offline player
+	comment: "#        return \"%{_output::uuid::1}%\" parsed as offline player" @0
+52| #
+	comment: "#" @0
+53| #    return type: player
+	comment: "#    return type: player" @0
+55| effect [let|make] chuckle greet %player% in network %boolean%:
+	keyword: "effect" @0
+	pattern.definition: "[let|make] chuckle greet %" @7
+	type: "player" @33
+	pattern.definition: "% in network %" @39
+	type: "boolean" @53
+	pattern.definition: "%" @60
+56| trigger:
+	keyword: "trigger" @4
+57| if a random integer between 1 and 2 is 2:
+	keyword: "if " @8
+	expression: "a random integer between" @11
+	expression: "1" @36
+	expression: "and" @38
+	expression: "2" @42
+	condition: "is" @44
+	expression: "2" @47
+58| chuckle say (random element of {-greetings::*}) in network expr-2
+	expression: "random element of " @25
+	variable: "-greetings::*" @44
+	!hint 12-77 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+59| else:
+	keyword: "else" @8
+60| chuckle say (random element of "hey there %chuckle name of expr-1%!") in network expr-2 #"welcome back, %expr-1%!", , "hey %expr-1% wb! o/"
+	expression: "random element of " @25
+	string: "\"hey there %" @43
+	string: "%!\"" @77
+	comment: "#\"welcome back, %expr-1%!\", , \"hey %expr-1% wb! o/\"" @100
+	!hint 12-99 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+62| effect [let|make] chuckle message %string% to %player%:
+	keyword: "effect" @0
+	pattern.definition: "[let|make] chuckle message %" @7
+	type: "string" @35
+	pattern.definition: "% to %" @41
+	type: "player" @47
+	pattern.definition: "%" @53
+63| trigger:
+	keyword: "trigger" @4
+64| delay the effect
+	effect: "delay the effect" @8
+65| wait for typing expr-1
+	!hint 8-30 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+67| #make console execute command "/tellraw @a {""text"":""veteran | chuckle messages you: text"",""bold"":true}"
+	comment: "#make console execute command \"/tellraw @a {\"\"text\"\":\"\"veteran | chuckle messages you: text\"\",\"\"bold\"\":true}\"" @8
+68| send "{@chucklesname} messages you: %expr-1%" to expr-2
+	effect: "send " @8
+	string: "\"{@chucklesname} messages you: %" @13
+	expression: "expr-1" @45
+	string: "%\"" @51
+	effect: " to" @53
+	expression: "expr-2" @57
+69| continue
+	effect: "continue" @8
+72| effect chuckle execute command %string%:
+	keyword: "effect" @0
+	pattern.definition: "chuckle execute command %" @7
+	type: "string" @32
+	pattern.definition: "%" @38
+73| trigger:
+	keyword: "trigger" @4
+74| delay the effect
+	effect: "delay the effect" @8
+75| wait for typing expr-1
+	!hint 8-30 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+76| make console execute command expr-1
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command" @21
+	expression: "expr-1" @37
+77| continue
+	effect: "continue" @8
+79| effect chuckle read %string% from %offline player% in network %boolean%:
+	keyword: "effect" @0
+	pattern.definition: "chuckle read %" @7
+	type: "string" @21
+	pattern.definition: "% from %" @27
+	type: "offline player" @35
+	pattern.definition: "% in network %" @49
+	type: "boolean" @63
+	pattern.definition: "%" @70
+80| trigger:
+	keyword: "trigger" @4
+82| delay the effect
+	effect: "delay the effect" @8
+83| set {_messageoc} to "%expr-1%"
+	effect: "set " @8
+	variable: "_messageoc" @13
+	effect: " to " @24
+	string: "\"%" @28
+	expression: "expr-1" @30
+	string: "%\"" @36
+84| set {_message} to {_messageoc} in lowercase
+	effect: "set " @8
+	variable: "_message" @13
+	effect: " to" @22
+	variable: "_messageoc" @27
+	expression: "in lowercase" @39
+86| set {_sender} to expr-2
+	effect: "set " @8
+	variable: "_sender" @13
+	effect: " to" @21
+	expression: "expr-2" @25
+88| set {_network} to expr-3
+	effect: "set " @8
+	variable: "_network" @13
+	effect: " to" @22
+	expression: "expr-3" @26
+90| if {_network} is true:
+	keyword: "if " @8
+	variable: "_network" @12
+	condition: " is" @21
+	expression: "true" @25
+91| make all servers execute command "/playglobalchatnotification"
+	string: "\"/playglobalchatnotification\"" @45
+	!hint 12-74 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+92| if {-servername} isn't "anarchy":
+	keyword: "if " @12
+	variable: "-servername" @16
+	condition: " isn't " @28
+	string: "\"anarchy\"" @35
+93| if {_sender} is set:
+	keyword: "if " @16
+	variable: "_sender" @20
+	condition: " is set" @28
+94| give 20 axp to {_sender}
+	variable: "_sender" @36
+	!hint 20-44 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+95| else:
+	keyword: "else" @8
+96| play chat notification
+	!hint 12-34 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+97| #execute console command "/playglobalchatnotification"
+	comment: "#execute console command \"/playglobalchatnotification\"" @12
+99| #simulate reaction time
+	comment: "#simulate reaction time" @8
+100| wait non async for 5 ticks
+	!hint 8-34 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+102| #commands
+	comment: "#commands" @8
+105| #if {_message} matches ".*((^z{2,10}($| chuckle$))|(^day$)|chuckle.*(make.*day|skip.*night)|sleep)|time (night|day)(| pls)$":
+	comment: "#if {_message} matches \".*((^z{2,10}($| chuckle$))|(^day$)|chuckle.*(make.*day|skip.*night)|sleep)|time (night|day)(| pls)$\":" @8
+106| if {_message} matches "(pls |)(make it day|skip the night|(chuckle.*(make.*day|skip.*night)))(| pls)|z{2,10}":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"(pls |)(make it day|skip the night|(chuckle.*(make.*day|skip.*night)))(| pls)|z{2,10}\"" @30
+107| time in "world" isn't between 18:00 and 6:00:
+	string: "\"world\"" @20
+	!hint 12-56 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 12-56 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+108| chuckle execute command "/day"
+	effect: "chuckle execute command " @16
+	string: "\"/day\"" @40
+109| #set {_randomvalue} to a random integer between 1 and 3
+	comment: "#set {_randomvalue} to a random integer between 1 and 3" @16
+110| #if {_randomvalue} is 1:
+	comment: "#if {_randomvalue} is 1:" @16
+111| #chuckle say (random element of ("okay! skipped the night for you :D", "zzzzoooop!", "*snores....*", "okay! :D", "okay! ^^", "made it day for you! :D")) in network {_network}
+	comment: "#chuckle say (random element of (\"okay! skipped the night for you :D\", \"zzzzoooop!\", \"*snores....*\", \"okay! :D\", \"okay! ^^\", \"made it day for you! :D\")) in network {_network}" @16
+112| chuckle say (random element of ("okay! skipped the night for you :D", "okay! :D", "okay! ^^", "made it day for you! :D")) in network {_network}
+	expression: "random element of " @29
+	string: "\"okay! skipped the night for you :D\"" @48
+	string: "\"okay! :D\"" @86
+	string: "\"okay! ^^\"" @98
+	string: "\"made it day for you! :D\"" @110
+	variable: "_network" @150
+	!hint 16-159 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+115| if {_message} matches ".*(((.*skip.*|.*stop.*|i (don('|)t.*like|hate))( the|)) (rain|snow|thunder|weather|storm))":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\".*(((.*skip.*|.*stop.*|i (don('|)t.*like|hate))( the|)) (rain|snow|thunder|weather|storm))\"" @30
+116| chuckle execute command "/execute at %{_sender}% run weather clear" #"/executeminecraft:weather clear"
+	effect: "chuckle execute command " @12
+	string: "\"/execute at %" @36
+	variable: "_sender" @51
+	string: "% run weather clear\"" @59
+	comment: "#\"/executeminecraft:weather clear\"" @80
+117| #make console execute command "/minecraft:weather clear"
+	comment: "#make console execute command \"/minecraft:weather clear\"" @12
+118| chuckle say "no worries! i changed the weather to clear. :)" in network {_network}
+	string: "\"no worries! i changed the weather to clear. :)\"" @24
+	variable: "_network" @85
+	!hint 12-94 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+119| #if {_message} matches ".*\$\{-jndi\:ldap\://":
+	comment: "#if {_message} matches \".*\\$\\{-jndi\\:ldap\\://\":" @8
+120| #    chuckle say "%{_sender}% has been banned because they tried backdooring the server. nice try, looser!" in network {_network}
+	comment: "#    chuckle say \"%{_sender}% has been banned because they tried backdooring the server. nice try, looser!\" in network {_network}" @8
+121| #    chuckle execute command "bungeee networkban %{_sender}% trying to backdoor our server"
+	comment: "#    chuckle execute command \"bungeee networkban %{_sender}% trying to backdoor our server\"" @8
+122| #    chuckle execute command "sudo * c:L"
+	comment: "#    chuckle execute command \"sudo * c:L\"" @8
+124| #if {_message} matches "^ban me$":
+	comment: "#if {_message} matches \"^ban me$\":" @8
+125| #    chuckle execute command "/softban %{_sender}% you asked for it right?"
+	comment: "#    chuckle execute command \"/softban %{_sender}% you asked for it right?\"" @8
+126| #if {_message} matches "^kick me$":
+	comment: "#if {_message} matches \"^kick me$\":" @8
+127| #    chuckle execute command "/softkick %{_sender}% you asked for it right?"
+	comment: "#    chuckle execute command \"/softkick %{_sender}% you asked for it right?\"" @8
+128| #if {_message} matches "^kill me$":
+	comment: "#if {_message} matches \"^kill me$\":" @8
+129| #    chuckle execute command "/kill %{_sender}%"
+	comment: "#    chuckle execute command \"/kill %{_sender}%\"" @8
+130| #    chuckle say "you asked for it right?" in network {_network}
+	comment: "#    chuckle say \"you asked for it right?\" in network {_network}" @8
+131| if {_message} matches ".*(chuckle |)(please|pls) change my nick.* to .*$":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\".*(chuckle |)(please|pls) change my nick.* to .*$\"" @30
+132| set {_capturedgroups::*} to {_messageoc} parsed as "%string%to %string%"
+	effect: "set " @12
+	variable: "_capturedgroups::*" @17
+	effect: " to" @36
+	variable: "_messageoc" @41
+	expression: "parsed as " @53
+	string: "\"%" @63
+	expression: "string" @65
+	string: "%to %" @71
+	expression: "string" @76
+	string: "%\"" @82
+133| set {_newnickname} to {_capturedgroups::2}
+	effect: "set " @12
+	variable: "_newnickname" @17
+	effect: " to " @30
+	variable: "_capturedgroups::2" @35
+134| chuckle execute command "/sudo %{_sender}% nick %{_newnickname}%"
+	effect: "chuckle execute command " @12
+	string: "\"/sudo %" @36
+	variable: "_sender" @45
+	string: "% nick %" @53
+	variable: "_newnickname" @62
+	string: "%\"" @75
+135| chuckle say "done! i changed your nick to %{_newnickname}% :)" in network {_network}
+	string: "\"done! i changed your nick to %" @24
+	variable: "_newnickname" @56
+	string: "% :)\"" @69
+	variable: "_network" @87
+	!hint 12-96 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+137| if {_message} matches ".*vote links\?":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\".*vote links\\?\"" @30
+138| loop network wide list "votesites":
+	keyword: "loop " @12
+	string: "\"votesites\"" @35
+	!hint 17-46 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+139| senddebug "site: %loop-value%"
+	string: "\"site: %" @26
+	expression: "loop-value" @34
+	string: "%\"" @44
+	!hint 16-46 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+140| network wide variable "votesites::%loop-value%::hidden" isn't set
+	string: "\"votesites::%" @38
+	expression: "loop-value" @51
+	string: "%::hidden\"" @61
+	!hint 16-81 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+141| set {_url} to network wide variable "votesites::%loop-value%::url"
+	variable: "_url" @21
+	string: "\"votesites::%" @52
+	expression: "loop-value" @65
+	string: "%::url\"" @75
+	!hint 16-82 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+142| chuckle say {_url} in network {_network}
+	variable: "_url" @29
+	variable: "_network" @47
+	!hint 16-56 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+144| if {-servername} is "hub":
+	keyword: "if " @8
+	variable: "-servername" @12
+	condition: " is " @24
+	string: "\"hub\"" @28
+145| if {_message} matches ".*(stuck|help).*":
+	keyword: "if " @12
+	variable: "_message" @16
+	condition: " matches " @25
+	string: "\".*(stuck|help).*\"" @34
+146| make {_sender} execute command "/spawn"
+	effect: "make " @16
+	variable: "_sender" @22
+	effect: " execute command " @30
+	string: "\"/spawn\"" @47
+148| if {-servername} isn't "anarchy":
+	keyword: "if " @8
+	variable: "-servername" @12
+	condition: " isn't " @24
+	string: "\"anarchy\"" @31
+149| if {_message} matches ".*(.* |^)n ?i ?(g ?|)g ?(e ?r|a)( .*|$)":
+	keyword: "if " @12
+	variable: "_message" @16
+	condition: " matches " @25
+	string: "\".*(.* |^)n ?i ?(g ?|)g ?(e ?r|a)( .*|$)\"" @34
+150| make console execute command "/softmute %{_sender}% saying the n word"
+	effect: "make" @16
+	expression: "console" @21
+	effect: "execute command " @29
+	string: "\"/softmute %" @45
+	variable: "_sender" @58
+	string: "% saying the n word\"" @66
+151| #chuckle say "%{_sender}% has been banned because they were not wholesome. remember to not do anything which might decrease other peoples happiness!" in network {_network}
+	comment: "#chuckle say \"%{_sender}% has been banned because they were not wholesome. remember to not do anything which might decrease other peoples happiness!\" in network {_network}" @12
+152| if {_message} matches "^(((chuckle |)scare me)|(chuckle (i\'m |)not scared))$":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"^(((chuckle |)scare me)|(chuckle (i\\'m |)not scared))$\"" @30
+153| chuckle execute command "/execute at %{_sender}% run playsound minecraft:music_disc.11 block %{_sender}% ~ ~ ~ 1 0.5"
+	effect: "chuckle execute command " @12
+	string: "\"/execute at %" @36
+	variable: "_sender" @51
+	string: "% run playsound minecraft:music_disc.11 block %" @59
+	variable: "_sender" @107
+	string: "% ~ ~ ~ 1 0.5\"" @115
+154| chuckle say "there you go :smiling_imp::musical_note:" in network {_network}
+	string: "\"there you go :smiling_imp::musical_note:\"" @24
+	variable: "_network" @79
+	!hint 12-88 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+156| set {_pattern} to ".*please ((sudo me to|make me) execute|sudo me) /(.*)"
+	effect: "set " @8
+	variable: "_pattern" @13
+	effect: " to " @22
+	string: "\".*please ((sudo me to|make me) execute|sudo me) /(.*)\"" @26
+157| if {_message} matches {_pattern}:
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	variable: "_pattern" @31
+158| set {_matches::*} to groups 3 of {_message} matched to {_pattern}
+	effect: "set " @12
+	variable: "_matches::*" @17
+	effect: " to" @29
+	expression: "groups" @33
+	expression: "3" @40
+	expression: "of " @42
+	variable: "_message" @46
+	expression: " matched to " @55
+	variable: "_pattern" @68
+159| if {_sender} is set:
+	keyword: "if " @12
+	variable: "_sender" @16
+	condition: " is set" @24
+160| if {_sender} is on the network:
+	keyword: "if " @16
+	variable: "_sender" @20
+	!hint 19-46 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+161| make server named (axoserver of {_sender}) execute command "/sudo %{_sender}% %{_matches::1}%"
+	variable: "_sender" @53
+	string: "\"/sudo %" @79
+	variable: "_sender" @88
+	string: "% %" @96
+	variable: "_matches::1" @100
+	string: "%\"" @112
+	!hint 20-114 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+162| chuckle say "okay, done! :blush:" in network {_network}
+	string: "\"okay, done! :blush:\"" @32
+	variable: "_network" @66
+	!hint 20-75 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+163| else:
+	keyword: "else" @16
+164| chuckle say "you are not online >.>" in network {_network}
+	string: "\"you are not online >.>\"" @32
+	variable: "_network" @69
+	!hint 20-78 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+165| else:
+	keyword: "else" @12
+166| chuckle say "i can't figure out who you are in minecraft :eyes:" in network {_network}
+	string: "\"i can't figure out who you are in minecraft :eyes:\"" @28
+	variable: "_network" @93
+	!hint 16-102 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+168| if {_message} matches "i.*(just |)(found|got).*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"i.*(just |)(found|got).*\"" @30
+169| chance of 50%:
+	condition: "chance of" @12
+	expression: "50%" @22
+170| chuckle say (random element of (":o", ":eyes:")) in network {_network}
+	expression: "random element of " @29
+	string: "\":o\"" @48
+	string: "\":eyes:\"" @54
+	variable: "_network" @77
+	!hint 16-86 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+172| #regex -> text reactions
+	comment: "#regex -> text reactions" @8
+173| #chosen from a list
+	comment: "#chosen from a list" @8
+175| if {_message} matches ".*i.*voted.*not.*get.*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\".*i.*voted.*not.*get.*\"" @30
+176| chuckle say "make sure to put '%{_sender}%' in!" in network {_network}
+	string: "\"make sure to put '%" @24
+	variable: "_sender" @45
+	string: "%' in!\"" @53
+	variable: "_network" @73
+	!hint 12-82 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+177| if {_message} matches ".*(vote.*\?)|(how.*vote).*|^vote$":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\".*(vote.*\\?)|(how.*vote).*|^vote$\"" @30
+178| chuckle say "https://pex.li/vote/ make sure to put your in game name in, NOT your nickname! for you it'd be '%{_sender}%' :)" in network {_network}
+	string: "\"https://pex.li/vote/ make sure to put your in game name in, NOT your nickname! for you it'd be '%" @24
+	variable: "_sender" @123
+	string: "%' :)\"" @131
+	variable: "_network" @150
+	!hint 12-159 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+180| if {_message} matches "^(hi |hey |)chuckle(\?|!|)$":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"^(hi |hey |)chuckle(\\?|!|)$\"" @30
+181| chuckle greet {_sender} in network {_network}
+	effect: "chuckle greet " @12
+	variable: "_sender" @27
+	effect: " in network " @35
+	variable: "_network" @48
+182| #chuckle say "is" in network {_network}
+	comment: "#chuckle say \"is\" in network {_network}" @12
+183| #chuckle say (random element of {-greetings::*}) in network {_network}
+	comment: "#chuckle say (random element of {-greetings::*}) in network {_network}" @12
+184| if {_message} matches "chuckle.*fact.*please|(fun )fact":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"chuckle.*fact.*please|(fun )fact\"" @30
+185| chuckle say "%random element of "did you know that", "well, did you know that"% %random element of {-funfacts::*}%?" in network {_network}
+	string: "\"%" @24
+	expression: "random element of " @26
+	string: "\"did you know that\"" @44
+	expression: ", " @63
+	string: "\"well, did you know that\"" @65
+	string: "% %" @90
+	expression: "random element of " @93
+	variable: "-funfacts::*" @112
+	string: "%?\"" @125
+	variable: "_network" @141
+	!hint 12-150 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+186| if {_message} matches "^(tell.*joke|chuckle.*(tell|have) .*(dad |)joke.*|(dad |)joke(| pls))$":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"^(tell.*joke|chuckle.*(tell|have) .*(dad |)joke.*|(dad |)joke(| pls))$\"" @30
+187| chuckle say (random element of {-dadjokes::*}) in network {_network}
+	expression: "random element of " @25
+	variable: "-dadjokes::*" @44
+	variable: "_network" @71
+	!hint 12-80 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+188| if {_message} matches "^chuckle ((pls|could you) |)((unban|op)(| me)|give me (op|staff))(\?||\!).*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"^chuckle ((pls|could you) |)((unban|op)(| me)|give me (op|staff))(\\?||\\!).*\"" @30
+189| chuckle say (random element of {-politeno::*}) in network {_network}
+	expression: "random element of " @25
+	variable: "-politeno::*" @44
+	variable: "_network" @71
+	!hint 12-80 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+190| if {_message} matches ".*(((got( to|ta) go|gtg)|(^| )b(rb|bl)|i.*m.*afk)).*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\".*(((got( to|ta) go|gtg)|(^| )b(rb|bl)|i.*m.*afk)).*\"" @30
+191| chuckle say (random element of {-okay::*}) in network {_network}
+	expression: "random element of " @25
+	variable: "-okay::*" @44
+	variable: "_network" @67
+	!hint 12-76 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+192| if {_message} matches "i\'m.*bored.*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"i\\'m.*bored.*\"" @30
+193| chuckle say (random element of ("have you tried skywars yet? :D there's so much to choose from in the /hub !", "ask me to tell you a joke :D", "you could try beating the lava parkour on camera to get god rank", "what about trying to speedrun minecraft on the manhunt server?", "check out ##memes on discord")) in network {_network}
+	expression: "random element of " @25
+	string: "\"have you tried skywars yet? :D there's so much to choose from in the /hub !\"" @44
+	string: "\"ask me to tell you a joke :D\"" @123
+	string: "\"you could try beating the lava parkour on camera to get god rank\"" @155
+	string: "\"what about trying to speedrun minecraft on the manhunt server?\"" @223
+	string: "\"check out ##memes on discord\"" @289
+	variable: "_network" @334
+	!warning 300-302 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+	!hint 12-343 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+194| if {_message} matches "i won.*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"i won.*\"" @30
+195| chuckle say (random element of {-congrats::*}) in network false
+	expression: "random element of " @25
+	variable: "-congrats::*" @44
+	!hint 12-75 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+197| #if {_message} matches ".*(w(o{1,})w|\:o|d(o{1,})ymn|i'm rich|mind is blown).*":
+	comment: "#if {_message} matches \".*(w(o{1,})w|\\:o|d(o{1,})ymn|i'm rich|mind is blown).*\":" @8
+198| #    if a random integer between 1 and 2 is 2:
+	comment: "#    if a random integer between 1 and 2 is 2:" @8
+199| #        chuckle say (random element of {-impressed::*}) in network {_network}
+	comment: "#        chuckle say (random element of {-impressed::*}) in network {_network}" @8
+200| if {_message} matches "what\'s up(|\?)":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"what\\'s up(|\\?)\"" @30
+202| set {_shouldjoke} to true
+	effect: "set " @12
+	variable: "_shouldjoke" @17
+	effect: " to" @29
+	expression: "true" @33
+204| if {_message} doesn't contain "chuckle":
+	keyword: "if " @12
+	variable: "_message" @16
+	condition: " doesn't contain " @25
+	string: "\"chuckle\"" @42
+205| if (a random integer between 0 and 1) is 1:
+	keyword: "if " @16
+	expression: "a random integer between" @20
+	expression: "0" @45
+	expression: "and" @47
+	expression: "1" @51
+	condition: " is" @53
+	expression: "1" @57
+206| set {_shouldjoke} to false
+	effect: "set " @20
+	variable: "_shouldjoke" @25
+	effect: " to" @37
+	expression: "false" @41
+208| if {_shouldjoke} is true:
+	keyword: "if " @12
+	variable: "_shouldjoke" @16
+	condition: " is" @28
+	expression: "true" @32
+209| chuckle say "the sky" in network {_network}
+	string: "\"the sky\"" @28
+	variable: "_network" @50
+	!hint 16-59 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+210| chuckle say "https://tenor.com/view/the-office-michael-scott-steve-carell-wink-gif-7720100" in network {_network}
+	string: "\"https://tenor.com/view/the-office-michael-scott-steve-carell-wink-gif-7720100\"" @28
+	variable: "_network" @120
+	!hint 16-129 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+212| if {_message} matches "y(o{1,})":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"y(o{1,})\"" @30
+213| chance of 50%:
+	condition: "chance of" @12
+	expression: "50%" @22
+214| chuckle say "yoooooo" in network {_network}
+	string: "\"yoooooo\"" @28
+	variable: "_network" @50
+	!hint 16-59 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+216| if {_message} matches ".* but":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\".* but\"" @30
+217| chance of 30%:
+	condition: "chance of" @12
+	expression: "30%" @22
+218| chuckle say "butt :peach:" in network {_network}
+	string: "\"butt :peach:\"" @28
+	variable: "_network" @55
+	!hint 16-64 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+220| if {_message} matches ".*(i((''| a)m)|we.*are).*back.*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\".*(i((''| a)m)|we.*are).*back.*\"" @30
+221| if a random integer between 0 and 9 is 0:
+	keyword: "if " @12
+	expression: "a random integer between" @15
+	expression: "0" @40
+	expression: "and" @42
+	expression: "9" @46
+	condition: "is" @48
+	expression: "0" @51
+222| chuckle say (random element of ("hey back! ^^", "hey back! i'm chuckle :D", "hey back! i'm chuckle and i make original jokes")) in network {_network}
+	expression: "random element of " @29
+	string: "\"hey back! ^^\"" @48
+	string: "\"hey back! i'm chuckle :D\"" @64
+	string: "\"hey back! i'm chuckle and i make original jokes\"" @92
+	variable: "_network" @156
+	!hint 16-165 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+223| else:
+	keyword: "else" @12
+224| chuckle say (random element of ("welcome back! :D", "hey wb!")) in network {_network}
+	expression: "random element of " @29
+	string: "\"welcome back! :D\"" @48
+	string: "\"hey wb!\"" @68
+	variable: "_network" @92
+	!hint 16-101 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+226| if {_message} matches "^roll$":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"^roll$\"" @30
+227| chuckle say "%a random integer between 1 and 6%" in network {_network}
+	string: "\"%" @24
+	expression: "a random integer between" @26
+	expression: "1" @51
+	expression: "and" @53
+	expression: "6" @57
+	string: "%\"" @58
+	variable: "_network" @73
+	!hint 12-82 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+228| #chuckle say "test" in network {_network}
+	comment: "#chuckle say \"test\" in network {_network}" @12
+229| if {_message} matches "^roll for.*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"^roll for.*\"" @30
+230| chuckle say "%a random integer between 1 and 20%" in network {_network}
+	string: "\"%" @24
+	expression: "a random integer between" @26
+	expression: "1" @51
+	expression: "and" @53
+	expression: "20" @57
+	string: "%\"" @59
+	variable: "_network" @74
+	!hint 12-83 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+231| #chuckle say "test" in network {_network}
+	comment: "#chuckle say \"test\" in network {_network}" @12
+232| if {_message} matches "where is john\?":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"where is john\\?\"" @30
+233| set {_john} to "JohnHeikens" parsed as offline player
+	effect: "set " @12
+	variable: "_john" @17
+	effect: " to" @23
+	string: "\"JohnHeikens\"" @27
+	expression: " parsed as" @40
+	type: "offline player" @51
+234| if {_john} is on the network:
+	keyword: "if " @12
+	variable: "_john" @16
+	!hint 15-40 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+235| chuckle say "john is at %axoserver of {_john}%" in network {_network}
+	string: "\"john is at %" @28
+	variable: "_john" @55
+	string: "%\"" @61
+	variable: "_network" @76
+	!hint 16-85 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+236| else:
+	keyword: "else" @12
+237| chuckle say "john isn't on this proxy at the moment" in network {_network}
+	string: "\"john isn't on this proxy at the moment\"" @28
+	variable: "_network" @81
+	!hint 16-90 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+239| if {_message} matches "((|chuckle.*)creative( mode|)( me|) pl(s|ease))|((give me |)creative chuckle)":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"((|chuckle.*)creative( mode|)( me|) pl(s|ease))|((give me |)creative chuckle)\"" @30
+240| if {-servername} is "creative":
+	keyword: "if " @12
+	variable: "-servername" @16
+	condition: " is " @28
+	string: "\"creative\"" @32
+241| set gamemode of {_sender} to creative
+	effect: "set" @16
+	expression: "gamemode of " @20
+	variable: "_sender" @33
+	effect: "to" @42
+	expression: "creative" @45
+242| else:
+	keyword: "else" @12
+243| if {_sender} has permission "essentials.gamemode.creative":
+	keyword: "if " @16
+	variable: "_sender" @20
+	condition: " has permission " @28
+	string: "\"essentials.gamemode.creative\"" @44
+244| set gamemode of {_sender} to creative
+	effect: "set" @20
+	expression: "gamemode of " @24
+	variable: "_sender" @37
+	effect: "to" @46
+	expression: "creative" @49
+246| chuckle say "set you to creative mode :)" in network {_network}
+	string: "\"set you to creative mode :)\"" @24
+	variable: "_network" @66
+	!hint 12-75 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+249| #always the same reaction
+	comment: "#always the same reaction" @9
+251| set {_pattern} to "(.* |)((c|s)h(.{1,2})(n|)(|c)k(l|)e)(!|\?|| .*)"
+	effect: "set " @8
+	variable: "_pattern" @13
+	effect: " to " @22
+	string: "\"(.* |)((c|s)h(.{1,2})(n|)(|c)k(l|)e)(!|\\?|| .*)\"" @26
+252| if {_message} matches {_pattern}:
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	variable: "_pattern" @31
+253| set {_matches::*} to groups 2 of {_message} matched to {_pattern}
+	effect: "set " @12
+	variable: "_matches::*" @17
+	effect: " to" @29
+	expression: "groups" @33
+	expression: "2" @40
+	expression: "of " @42
+	variable: "_message" @46
+	expression: " matched to " @55
+	variable: "_pattern" @68
+254| if {_matches::1} isn't "chuckle":
+	keyword: "if " @12
+	variable: "_matches::1" @16
+	condition: " isn't " @28
+	string: "\"chuckle\"" @35
+256| if check [({_sender} is offline player)] and check [(chance of 50%)]:
+	keyword: "if " @16
+	variable: "_sender" @28
+	condition: "is" @37
+	type: "offline player" @40
+	!hint 19-84 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+257| #fight back
+	comment: "#fight back" @20
+258| set {_name} to chuckle name of {_sender}
+	variable: "_name" @25
+	variable: "_sender" @52
+	!hint 20-60 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+260| set {_pattern} to ".*(a|e|i|o|u).*"
+	effect: "set " @20
+	variable: "_pattern" @25
+	effect: " to " @34
+	string: "\".*(a|e|i|o|u).*\"" @38
+261| if {_name} matches {_pattern}:
+	keyword: "if " @20
+	variable: "_name" @24
+	condition: " matches " @30
+	variable: "_pattern" @40
+262| set {_matches::*} to groups 1 of {_name} matched to {_pattern}
+	effect: "set " @24
+	variable: "_matches::*" @29
+	effect: " to" @41
+	expression: "groups" @45
+	expression: "1" @52
+	expression: "of " @54
+	variable: "_name" @58
+	expression: " matched to " @64
+	variable: "_pattern" @77
+263| set {_chartoreplace} to random element of {_matches::*}
+	effect: "set " @24
+	variable: "_chartoreplace" @29
+	effect: " to" @44
+	expression: "random element of " @48
+	variable: "_matches::*" @67
+264| replace every {_chartoreplace} in {_name} with "u"
+	effect: "replace every " @24
+	variable: "_chartoreplace" @39
+	effect: " in " @54
+	variable: "_name" @59
+	effect: " with " @65
+	string: "\"u\"" @71
+266| chuckle say "stop that %{_name}%!" in network {_network}
+	string: "\"stop that %" @32
+	variable: "_name" @45
+	string: "%!\"" @51
+	variable: "_network" @67
+	!hint 20-76 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+267| else:
+	keyword: "else" @16
+268| #chuckle say "%{_matches::1}%" in network false
+	comment: "#chuckle say \"%{_matches::1}%\" in network false" @20
+269| chuckle say (random element of ("why are you calling me %{_matches::1}% ;-;","moooom! they're calling me %{_matches::1}% ;-;", "stop calling me %{_matches::1}% ;-;" ,"moooom! they're bullying me ;-;")) in network {_network}
+	expression: "random element of " @33
+	string: "\"why are you calling me %" @52
+	variable: "_matches::1" @78
+	string: "% ;-;\"" @90
+	string: "\"moooom! they're calling me %" @97
+	variable: "_matches::1" @127
+	string: "% ;-;\"" @139
+	string: "\"stop calling me %" @147
+	variable: "_matches::1" @166
+	string: "% ;-;\"" @178
+	string: "\"moooom! they're bullying me ;-;\"" @186
+	variable: "_network" @234
+	!hint 20-243 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+271| set {_pattern} to "(chuckle |)(what is|equate) ((.*))"
+	effect: "set " @8
+	variable: "_pattern" @13
+	effect: " to " @22
+	string: "\"(chuckle |)(what is|equate) ((.*))\"" @26
+272| if {_message} matches {_pattern}:
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	variable: "_pattern" @31
+273| set {_matches::*} to groups 3 of {_message} matched to {_pattern}
+	effect: "set " @12
+	variable: "_matches::*" @17
+	effect: " to" @29
+	expression: "groups" @33
+	expression: "3" @40
+	expression: "of " @42
+	variable: "_message" @46
+	expression: " matched to " @55
+	variable: "_pattern" @68
+274| set {_input} to {_matches::1}
+	effect: "set " @12
+	variable: "_input" @17
+	effect: " to " @24
+	variable: "_matches::1" @29
+275| senddebug "sender: %{_sender}%"
+	string: "\"sender: %" @22
+	variable: "_sender" @33
+	string: "%\"" @41
+	!hint 12-43 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+276| if check [({_sender} has offline permission "johnsserver.equate.*")] or check [({_input} matches "([1-9]|\+|\-|\*|\/|\^|\(|\)|\ ){3,}")]:
+	keyword: "if " @12
+	variable: "_sender" @24
+	string: "\"johnsserver.equate.*\"" @56
+	variable: "_input" @93
+	string: "\"([1-9]|\\+|\\-|\\*|\\/|\\^|\\(|\\)|\\ ){3,}\"" @109
+	!hint 15-148 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+277| evaluate "set {_calc} to %{_matches::1}%"
+	effect: "evaluate " @16
+	string: "\"set {_calc} to %" @25
+	variable: "_matches::1" @43
+	string: "%\"" @55
+278| if check [({_calc} is set)] or check [({_message} matches "chuckle.*|equate.*")]:
+	keyword: "if " @16
+	variable: "_calc" @28
+	condition: "is" @35
+	expression: "set" @38
+	variable: "_message" @56
+	string: "\"chuckle.*|equate.*\"" @74
+	!hint 19-96 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+279| chuckle say "%{_calc}%" in network {_network}
+	string: "\"%" @32
+	variable: "_calc" @35
+	string: "%\"" @41
+	variable: "_network" @56
+	!hint 20-65 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+281| set {_pattern} to "(chuckle please )(.*)"
+	effect: "set " @8
+	variable: "_pattern" @13
+	effect: " to " @22
+	string: "\"(chuckle please )(.*)\"" @26
+282| if {_message} matches {_pattern}:
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	variable: "_pattern" @31
+283| set {_matches::*} to groups 2 of {_message} matched to {_pattern}
+	effect: "set " @12
+	variable: "_matches::*" @17
+	effect: " to" @29
+	expression: "groups" @33
+	expression: "2" @40
+	expression: "of " @42
+	variable: "_message" @46
+	expression: " matched to " @55
+	variable: "_pattern" @68
+284| set {_input} to {_matches::1}
+	effect: "set " @12
+	variable: "_input" @17
+	effect: " to " @24
+	variable: "_matches::1" @29
+285| if {_sender} has offline permission "johnsserver.executecode":
+	keyword: "if " @12
+	variable: "_sender" @16
+	string: "\"johnsserver.executecode\"" @48
+	!hint 15-73 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+286| evaluate "%{_input}%"
+	effect: "evaluate " @16
+	string: "\"%" @25
+	variable: "_input" @28
+	string: "%\"" @35
+287| #teleport "johnheikens" parsed as player to "TABACH" parsed as player
+	comment: "#teleport \"johnheikens\" parsed as player to \"TABACH\" parsed as player" @16
+288| chuckle say "%{_input}%" in network true
+	string: "\"%" @28
+	variable: "_input" @31
+	string: "%\"" @38
+	!hint 16-56 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+289| #chuckle say "%{_matches::*}%" in network {_network}
+	comment: "#chuckle say \"%{_matches::*}%\" in network {_network}" @16
+290| #chuckle say "%{_matches::1} parsed as integer + {_matches::2} parsed as integer%" in network {_network}
+	comment: "#chuckle say \"%{_matches::1} parsed as integer + {_matches::2} parsed as integer%\" in network {_network}" @16
+292| if {_message} matches "chuckle (w(ill|ould)|is|a(m|re)|(do |)you think).*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"chuckle (w(ill|ould)|is|a(m|re)|(do |)you think).*\"" @30
+293| chuckle say (random element of ("without a doubt", "it is decidedly so","Most likely.", "As I see it, yes. ","Signs point to yes.","Yes definitely","Reply hazy, try again.","Better not tell you now.","Concentrate and ask again.","My sources say no.","Don't count on it.|","Outlook not so good")) in network {_network}
+	expression: "random element of " @25
+	string: "\"without a doubt\"" @44
+	string: "\"it is decidedly so\"" @63
+	string: "\"Most likely.\"" @84
+	string: "\"As I see it, yes. \"" @100
+	string: "\"Signs point to yes.\"" @121
+	string: "\"Yes definitely\"" @143
+	string: "\"Reply hazy, try again.\"" @160
+	string: "\"Better not tell you now.\"" @185
+	string: "\"Concentrate and ask again.\"" @212
+	string: "\"My sources say no.\"" @241
+	string: "\"Don't count on it.|\"" @262
+	string: "\"Outlook not so good\"" @284
+	variable: "_network" @320
+	!hint 12-329 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+295| if {_message} matches "((who (i|wa|ha)s)|(how (much|far|big|old|tall))|(when|where)|are.*s|what( i|')s).*\?":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\"((who (i|wa|ha)s)|(how (much|far|big|old|tall))|(when|where)|are.*s|what( i|')s).*\\?\"" @30
+296| if {_message} doesn't match ".*(you|me|we|chuckle).*":
+	keyword: "if " @12
+	variable: "_message" @16
+	condition: " doesn't match " @25
+	string: "\".*(you|me|we|chuckle).*\"" @40
+297| set {_completelink} to url from "https://api.wolframalpha.com/v1/result" with parameters "i=%url encoded {_message}%" and "appid=VX5UL7-REHY3JTA6G"
+	variable: "_completelink" @21
+	string: "\"https://api.wolframalpha.com/v1/result\"" @48
+	string: "\"i=%" @105
+	variable: "_message" @122
+	string: "%\"" @131
+	string: "\"appid=VX5UL7-REHY3JTA6G\"" @138
+	!hint 16-163 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+299| #post {_completelink} to channel with id {-globalchannelid}
+	comment: "#post {_completelink} to channel with id {-globalchannelid}" @16
+301| #send "<link:%{_completelink}%>result" to {_sender}
+	comment: "#send \"<link:%{_completelink}%>result\" to {_sender}" @16
+303| set {_contents::*} to contents from url {_completelink}
+	effect: "set " @16
+	variable: "_contents::*" @21
+	effect: " to" @34
+	expression: "contents from url " @38
+	variable: "_completelink" @57
+305| set {_answer} to {_contents::1}
+	effect: "set " @16
+	variable: "_answer" @21
+	effect: " to " @29
+	variable: "_contents::1" @34
+306| if {_answer} is set:
+	keyword: "if " @16
+	variable: "_answer" @20
+	condition: " is set" @28
+307| chuckle say "%{_contents::1}%" in network {_network}
+	string: "\"%" @32
+	variable: "_contents::1" @35
+	string: "%\"" @48
+	variable: "_network" @63
+	!hint 20-72 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+308| else:
+	keyword: "else" @16
+309| send """%{_message}%"" had no answer but used a request" to console
+	effect: "send " @20
+	string: "\"\"\"%" @25
+	variable: "_message" @30
+	string: "%\"\" had no answer but used a request\"" @39
+	effect: " to" @76
+	expression: "console" @80
+312| #send {_completelink} to "JohnHeikens" parsed as player
+	comment: "#send {_completelink} to \"JohnHeikens\" parsed as player" @16
+315| #   if {_message} matches ".*honeycomb.*":
+	comment: "#   if {_message} matches \".*honeycomb.*\":" @8
+316| #       chuckle say "um, excuse me, I think you mean *yummycomb* :p" in network {_network}
+	comment: "#       chuckle say \"um, excuse me, I think you mean *yummycomb* :p\" in network {_network}" @8
+318| if {-servername} is "manhunt":
+	keyword: "if " @8
+	variable: "-servername" @12
+	condition: " is " @24
+	string: "\"manhunt\"" @28
+319| if {_message} matches ".*reset.*manhunt.*\?":
+	keyword: "if " @12
+	variable: "_message" @16
+	condition: " matches " @25
+	string: "\".*reset.*manhunt.*\\?\"" @34
+320| chuckle say "okay! imma reset the manhunt right now :blush:" in network {_network}
+	string: "\"okay! imma reset the manhunt right now :blush:\"" @28
+	variable: "_network" @89
+	!hint 16-98 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+321| #loop all players:
+	comment: "#loop all players:" @16
+322| #    send bungee player named "%loop-player%" to bungee server named "hub"
+	comment: "#    send bungee player named \"%loop-player%\" to bungee server named \"hub\"" @16
+323| #    make bungee execute console command  "send %loop-player% hub"
+	comment: "#    make bungee execute console command  \"send %loop-player% hub\"" @16
+324| make console execute command "/stop"
+	effect: "make" @16
+	expression: "console" @21
+	effect: "execute command " @29
+	string: "\"/stop\"" @45
+326| if {-servername} is "survival":
+	keyword: "if " @8
+	variable: "-servername" @12
+	condition: " is " @24
+	string: "\"survival\"" @28
+327| if {_message} matches ".*(map.*\?|^map$).*":
+	keyword: "if " @12
+	variable: "_message" @16
+	condition: " matches " @25
+	string: "\".*(map.*\\?|^map$).*\"" @34
+328| chuckle say "https://pex.li/map/ :)" in network {_network}
+	string: "\"https://pex.li/map/ :)\"" @28
+	variable: "_network" @65
+	!hint 16-74 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+329| #if {_message} matches ".*(name.*color.*|color.*name.*)(\?|tho).*":
+	comment: "#if {_message} matches \".*(name.*color.*|color.*name.*)(\\?|tho).*\":" @8
+330| #    chuckle say "https://pex.li/colorcodes/ :)" in network {_network}
+	comment: "#    chuckle say \"https://pex.li/colorcodes/ :)\" in network {_network}" @8
+331| if {_message} matches ".*(^| )h(m{1,}).*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\".*(^| )h(m{1,}).*\"" @30
+332| # probability:
+	comment: "# probability:" @12
+334| set {_choicevalue} to a random integer between 1 and 5
+	effect: "set " @12
+	variable: "_choicevalue" @17
+	effect: " to" @30
+	expression: "a random integer between" @34
+	expression: "1" @59
+	expression: "and" @61
+	expression: "5" @65
+335| #chuckle say "%{_choicevalue}%" in network {_network}
+	comment: "#chuckle say \"%{_choicevalue}%\" in network {_network}" @12
+336| if {_choicevalue} is 1:
+	keyword: "if " @12
+	variable: "_choicevalue" @16
+	condition: " is" @29
+	expression: "1" @33
+337| #chance of 50%:
+	comment: "#chance of 50%:" @12
+338| chuckle say "intensive brain power being used here ^" in network {_network}
+	string: "\"intensive brain power being used here ^\"" @28
+	variable: "_network" @82
+	!hint 16-91 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+339| #chance of 51%:
+	comment: "#chance of 51%:" @12
+340| else:
+	keyword: "else" @12
+341| if {_message} matches "^h(m{1,})":
+	keyword: "if " @16
+	variable: "_message" @20
+	condition: " matches " @29
+	string: "\"^h(m{1,})\"" @38
+342| play notification "entity.villager.ambient" with pitch 12 notes higher
+	string: "\"entity.villager.ambient\"" @38
+	!hint 20-90 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+343| #play sound "entity.villager.ambient" in block category to all players
+	comment: "#play sound \"entity.villager.ambient\" in block category to all players" @20
+344| #chuckle say "hmm" in network {_network}
+	comment: "#chuckle say \"hmm\" in network {_network}" @20
+348| if {_message} matches ".*(lol|haha|hihi|funny) chuckle.*":
+	keyword: "if " @8
+	variable: "_message" @12
+	condition: " matches " @21
+	string: "\".*(lol|haha|hihi|funny) chuckle.*\"" @30
+349| chuckle say (random element of ("ikr? i'm so funny :smirk:", "hehehe", ":grin:", "i'm brilliant, if i say so myself >:D")) in network {_network}
+	expression: "random element of " @25
+	string: "\"ikr? i'm so funny :smirk:\"" @44
+	string: "\"hehehe\"" @73
+	string: "\":grin:\"" @83
+	string: "\"i'm brilliant, if i say so myself >:D\"" @93
+	variable: "_network" @147
+	!hint 12-156 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+350| #if {_message} matches ".*what\'s my nickname\?.*":
+	comment: "#if {_message} matches \".*what\\'s my nickname\\?.*\":" @8
+351| #    chuckle say "%%essentials_nickname%%" in network {_network}
+	comment: "#    chuckle say \"%%essentials_nickname%%\" in network {_network}" @8
+353| set {_chucklereactioncount} to size of {-chucklein::*}
+	effect: "set " @8
+	variable: "_chucklereactioncount" @13
+	effect: " to" @35
+	expression: "size of " @39
+	variable: "-chucklein::*" @48
+354| loop {_chucklereactioncount} times:
+	keyword: "loop " @8
+	variable: "_chucklereactioncount" @14
+	expression: "times" @37
+355| if {_message} matches {-chucklein::%loop-value%}:
+	keyword: "if " @12
+	variable: "_message" @16
+	condition: " matches " @25
+	variable: "-chucklein::%" @35
+	expression: "loop-value" @48
+	variable: "%" @58
+356| chuckle say {-chuckleout::%loop-value%} in network {_network}
+	variable: "-chuckleout::%" @29
+	expression: "loop-value" @43
+	variable: "%" @53
+	variable: "_network" @68
+	!hint 16-77 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+359| #if {_message} matches ".*":
+	comment: "#if {_message} matches \".*\":" @8
+360| #    chuckle say "" in network {_network}
+	comment: "#    chuckle say \"\" in network {_network}" @8
+363| #calculate time to do all that
+	comment: "#calculate time to do all that" @8
+364| #if {_sender} has permission "venturechat.networkchannel":
+	comment: "#if {_sender} has permission \"venturechat.networkchannel\":" @8
+365| #    letchucklesay({_reaction}, true)
+	comment: "#    letchucklesay({_reaction}, true)" @8
+366| # else:
+	comment: "# else:" @8
+367| #    letchucklesay({_reaction}, false)
+	comment: "#    letchucklesay({_reaction}, false)" @8
+368| continue
+	effect: "continue" @8
+371| #send "/runbash ln -s /home/shared\ files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar plugins" to player
+	comment: "#send \"/runbash ln -s /home/shared\\ files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar plugins\" to player" @8
+372| #ln -s "/home/shared files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar" plugins
+	comment: "#ln -s \"/home/shared files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar\" plugins" @0
+373| #ln -s "/home/shared\ files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar" plugins
+	comment: "#ln -s \"/home/shared\\ files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar\" plugins" @0
+374| #ln -s /home/shared\ files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar plugins
+	comment: "#ln -s /home/shared\\ files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar plugins" @0
+377| command /sudochuckleglobal <text>:
+	keyword: "command" @0
+	pattern: "/sudochuckleglobal <" @8
+	type: "text" @28
+	pattern: ">" @32
+378| permission: johnsserver.sudochuckleglobal
+	keyword: "permission" @4
+379| trigger:
+	keyword: "trigger" @4
+380| send "{@chucklesname}: %arg 1%" to all players
+	effect: "send " @8
+	string: "\"{@chucklesname}: %" @13
+	expression: "arg 1" @32
+	string: "%\"" @37
+	effect: " to" @39
+	expression: "all players" @43
+381| play chat notification
+	!hint 8-30 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+382| post arg 1 to channel with id {-globalchannelid}
+	effect: "post" @8
+	expression: "arg 1" @13
+	effect: "to" @19
+	expression: "channel with id " @22
+	variable: "-globalchannelid" @39
+384| command /sudochucklenetwork <text>:
+	keyword: "command" @0
+	pattern: "/sudochucklenetwork <" @8
+	type: "text" @29
+	pattern: ">" @33
+385| permission: johnsserver.sudochucklenetwork
+	keyword: "permission" @4
+386| trigger:
+	keyword: "trigger" @4
+388| #make all servers execute console command "essentials:broadcast {@chucklesname}: %arg 1%"
+	comment: "#make all servers execute console command \"essentials:broadcast {@chucklesname}: %arg 1%\"" @8
+389| make all servers execute command "/broadcast {@chucklesname}: %arg 1%"
+	string: "\"/broadcast {@chucklesname}: %" @41
+	expression: "arg 1" @71
+	string: "%\"" @76
+	!hint 8-78 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+392| #send "{@chucklesname}: %arg 1%" to all players
+	comment: "#send \"{@chucklesname}: %arg 1%\" to all players" @8
+394| #this command makes stuff copy
+	comment: "#this command makes stuff copy" @8
+395| #broadcast "{@chucklesname}: %arg 1%" to network
+	comment: "#broadcast \"{@chucklesname}: %arg 1%\" to network" @8
+397| make all servers execute command "/playglobalchatnotification"
+	string: "\"/playglobalchatnotification\"" @41
+	!hint 8-70 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+398| post arg 1 to channel with id {-networkchannelid}
+	effect: "post" @8
+	expression: "arg 1" @13
+	effect: "to" @19
+	expression: "channel with id " @22
+	variable: "-networkchannelid" @39
+400| command /sudochucklemessage <player> <text>:
+	keyword: "command" @0
+	pattern: "/sudochucklemessage <" @8
+	type: "player" @29
+	pattern: "> <" @35
+	type: "text" @38
+	pattern: ">" @42
+401| permission: johnsserver.sudochucklemsg
+	keyword: "permission" @4
+402| trigger:
+	keyword: "trigger" @4
+404| #make chuckle message arg 2 to arg 1
+	comment: "#make chuckle message arg 2 to arg 1" @8
+406| send "&cmsg &f| &bchuckle &e-> &dyou&f: %arg 2%" to player
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_c: "&cmsg " @14
+	string.bukkit_f: "&f| " @20
+	string.bukkit_b: "&bchuckle " @24
+	string.bukkit_e: "&e-> " @34
+	string.bukkit_d: "&dyou" @39
+	string.bukkit_f: "&f: %" @44
+	expression: "arg 2" @49
+	string.bukkit_f: "%\"" @54
+	effect: " to" @56
+	type: "player" @60
+408| #command /testchuck:
+	comment: "#command /testchuck:" @0
+409| #    trigger:
+	comment: "#    trigger:" @0
+410| #        make console execute command "/sudochuckleglobal global test a"
+	comment: "#        make console execute command \"/sudochuckleglobal global test a\"" @0
+411| #        make console execute command "/sudochuckleglobal global test b"
+	comment: "#        make console execute command \"/sudochuckleglobal global test b\"" @0
+412| #        make console execute command "/sudochucklenetwork network test a"
+	comment: "#        make console execute command \"/sudochucklenetwork network test a\"" @0
+413| #        make console execute command "/sudochucklenetwork network test b"#
+	comment: "#        make console execute command \"/sudochucklenetwork network test b\"#" @0
+415| #command /serverd [<text>]:
+	comment: "#command /serverd [<text>]:" @0
+416| #    trigger:
+	comment: "#    trigger:" @0
+417| #        #loop all bungee servers:
+	comment: "#        #loop all bungee servers:" @0
+418| #        #    chuckle say "%loop-bungeeserver%" in network false
+	comment: "#        #    chuckle say \"%loop-bungeeserver%\" in network false" @0
+419| #        send bungee player named "%player%" to bungee server named "%arg-1%"
+	comment: "#        send bungee player named \"%player%\" to bungee server named \"%arg-1%\"  " @0
+420| define new bot named "chuckle":
+	event: "define new bot named " @0
+	string: "\"chuckle\"" @21
+421| token: blahblah
+	!hint 4-19 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+422| intents: default intents
+	!hint 4-28 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+423| policy: all
+	!hint 4-15 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+424| auto reconnect: true
+	!hint 4-24 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+425| compression: none
+	!hint 4-21 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+428| on script load:
+	event: "on script load" @0
+429| set {_contents::*} to file contents of "/plugins/Skript/scripts/50_shared/chucklereactions.txt"
+	effect: "set " @4
+	variable: "_contents::*" @9
+	effect: " to" @22
+	expression: "file contents of " @26
+	string: "\"/plugins/Skript/scripts/50_shared/chucklereactions.txt\"" @43
+430| delete {-chucklein::*}
+	effect: "delete " @4
+	variable: "-chucklein::*" @12
+431| loop size of {_contents::*} time:
+	keyword: "loop " @4
+	expression: "size of " @9
+	variable: "_contents::*" @18
+	expression: "time" @32
+432| set {_linecontent::*} to {_contents::%loop-value%} split at "|->|"
+	effect: "set " @8
+	variable: "_linecontent::*" @13
+	effect: " to" @29
+	variable: "_contents::%" @34
+	expression: "loop-value" @46
+	variable: "%" @56
+	expression: "split at " @59
+	string: "\"|->|\"" @68
+435| set {-chucklein::%loop-value%} to {_linecontent::1}
+	effect: "set " @8
+	variable: "-chucklein::%" @13
+	expression: "loop-value" @26
+	variable: "%" @36
+	effect: " to " @38
+	variable: "_linecontent::1" @43
+436| set {-chuckleout::%loop-value%} to {_linecontent::2}
+	effect: "set " @8
+	variable: "-chuckleout::%" @13
+	expression: "loop-value" @27
+	variable: "%" @37
+	effect: " to " @39
+	variable: "_linecontent::2" @44
+438| set {-dadjokes::*} to file contents of "/plugins/Skript/scripts/50_shared/dadjokes.txt"
+	effect: "set " @4
+	variable: "-dadjokes::*" @9
+	effect: " to" @22
+	expression: "file contents of " @26
+	string: "\"/plugins/Skript/scripts/50_shared/dadjokes.txt\"" @43
+439| set {-funfacts::*} to file contents of "/plugins/Skript/scripts/50_shared/funfacts.txt"
+	effect: "set " @4
+	variable: "-funfacts::*" @9
+	effect: " to" @22
+	expression: "file contents of " @26
+	string: "\"/plugins/Skript/scripts/50_shared/funfacts.txt\"" @43
+441| set {-globalchannelidlist::hub} to "1021375404117864498"
+	effect: "set " @4
+	variable: "-globalchannelidlist::hub" @9
+	effect: " to " @35
+	string: "\"1021375404117864498\"" @39
+442| set {-globalchannelidlist::survival} to "1021350440840986684"
+	effect: "set " @4
+	variable: "-globalchannelidlist::survival" @9
+	effect: " to " @40
+	string: "\"1021350440840986684\"" @44
+443| set {-globalchannelidlist::minigames} to "1021350519459037224"
+	effect: "set " @4
+	variable: "-globalchannelidlist::minigames" @9
+	effect: " to " @41
+	string: "\"1021350519459037224\"" @45
+444| set {-globalchannelidlist::creative} to "1021350461946736641"
+	effect: "set " @4
+	variable: "-globalchannelidlist::creative" @9
+	effect: " to " @40
+	string: "\"1021350461946736641\"" @44
+445| set {-globalchannelidlist::manhunt} to "1021350830475059251"
+	effect: "set " @4
+	variable: "-globalchannelidlist::manhunt" @9
+	effect: " to " @39
+	string: "\"1021350830475059251\"" @43
+446| set {-globalchannelidlist::dev} to "1021357560244215859"
+	effect: "set " @4
+	variable: "-globalchannelidlist::dev" @9
+	effect: " to " @35
+	string: "\"1021357560244215859\"" @39
+447| set {-globalchannelidlist::anarchy} to "945243162484559904"
+	effect: "set " @4
+	variable: "-globalchannelidlist::anarchy" @9
+	effect: " to " @39
+	string: "\"945243162484559904\"" @43
+448| set {-globalchannelidlist::oneblock} to "1021350491436888094"
+	effect: "set " @4
+	variable: "-globalchannelidlist::oneblock" @9
+	effect: " to " @40
+	string: "\"1021350491436888094\"" @44
+449| set {-globalchannelidlist::pvp} to "1021350930660204585"
+	effect: "set " @4
+	variable: "-globalchannelidlist::pvp" @9
+	effect: " to " @35
+	string: "\"1021350930660204585\"" @39
+451| set {-consolechannelidlist::hub} to "1021380260941537300"
+	effect: "set " @4
+	variable: "-consolechannelidlist::hub" @9
+	effect: " to " @36
+	string: "\"1021380260941537300\"" @40
+452| set {-consolechannelidlist::survival} to "1021357507689586698"
+	effect: "set " @4
+	variable: "-consolechannelidlist::survival" @9
+	effect: " to " @41
+	string: "\"1021357507689586698\"" @45
+453| set {-consolechannelidlist::minigames} to "1021357678565535836"
+	effect: "set " @4
+	variable: "-consolechannelidlist::minigames" @9
+	effect: " to " @42
+	string: "\"1021357678565535836\"" @46
+454| set {-consolechannelidlist::creative} to "1021357538484178955"
+	effect: "set " @4
+	variable: "-consolechannelidlist::creative" @9
+	effect: " to " @41
+	string: "\"1021357538484178955\"" @45
+455| set {-consolechannelidlist::manhunt} to "1021357596516560998"
+	effect: "set " @4
+	variable: "-consolechannelidlist::manhunt" @9
+	effect: " to " @40
+	string: "\"1021357596516560998\"" @44
+456| set {-consolechannelidlist::dev} to "1021357560244215859"
+	effect: "set " @4
+	variable: "-consolechannelidlist::dev" @9
+	effect: " to " @36
+	string: "\"1021357560244215859\"" @40
+457| set {-consolechannelidlist::anarchy} to "1021380965668487178"
+	effect: "set " @4
+	variable: "-consolechannelidlist::anarchy" @9
+	effect: " to " @40
+	string: "\"1021380965668487178\"" @44
+458| set {-consolechannelidlist::oneblock} to "1021357706797400115"
+	effect: "set " @4
+	variable: "-consolechannelidlist::oneblock" @9
+	effect: " to " @41
+	string: "\"1021357706797400115\"" @45
+459| set {-consolechannelidlist::pvp} to "1021357640485449748"
+	effect: "set " @4
+	variable: "-consolechannelidlist::pvp" @9
+	effect: " to " @36
+	string: "\"1021357640485449748\"" @40
+461| set {-networkchannelid} to "1021351356046528592"
+	effect: "set " @4
+	variable: "-networkchannelid" @9
+	effect: " to " @27
+	string: "\"1021351356046528592\"" @31
+462| set {-globalchannelid} to {-globalchannelidlist::%{-servername}%}
+	effect: "set " @4
+	variable: "-globalchannelid" @9
+	effect: " to " @26
+	variable: "-globalchannelidlist::%" @31
+	variable: "-servername" @55
+	variable: "%" @67
+463| set {-consolechannelid} to {-consolechannelidlist::%{-servername}%}
+	effect: "set " @4
+	variable: "-consolechannelid" @9
+	effect: " to " @27
+	variable: "-consolechannelidlist::%" @32
+	variable: "-servername" @57
+	variable: "%" @69
+464| #senddebug "servername: %{-servername}% globalchannelid: %{-globalchannelid}%"
+	comment: "#senddebug \"servername: %{-servername}% globalchannelid: %{-globalchannelid}%\"" @4
+466| on advancement complete:
+	event: "on advancement complete" @0
+467| if "%event-key%" contains "minecraft":
+	keyword: "if " @4
+	string: "\"%" @7
+	expression: "event-key" @9
+	string: "%\"" @18
+	condition: " contains " @20
+	string: "\"minecraft\"" @30
+468| if "%event-key%" doesn't match ".*(recipes|root).*":
+	keyword: "if " @8
+	string: "\"%" @11
+	expression: "event-key" @13
+	string: "%\"" @22
+	condition: " doesn't match " @24
+	string: "\".*(recipes|root).*\"" @39
+469| set {_announce} to world.getGameRuleValue("announceAdvancements")
+	effect: "set " @12
+	variable: "_announce" @17
+	effect: " to " @27
+	namespace: "world" @31
+	function: "getGameRuleValue" @37
+	string: "\"announceAdvancements\"" @54
+470| if "%{_announce}%" is "true":
+	keyword: "if " @12
+	string: "\"%" @15
+	variable: "_announce" @18
+	string: "%\"" @28
+	condition: " is " @30
+	string: "\"true\"" @34
+471| chance of 50%:
+	condition: "chance of" @16
+	expression: "50%" @26
+472| chuckle say (random element of {-congrats::*}) in network false
+	expression: "random element of " @33
+	variable: "-congrats::*" @52
+	!hint 20-83 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+473| #make console execute command "/msg JohnHeikens %event-key%"
+	comment: "#make console execute command \"/msg JohnHeikens %event-key%\"" @20
+474| give 250 axp to player with sound and chat
+	!hint 20-62 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+476| on death of player:
+	event: "on death of" @0
+	expression: "player" @12
+477| set {_announce} to world.getGameRuleValue("showDeathMessages")
+	effect: "set " @4
+	variable: "_announce" @9
+	effect: " to " @19
+	namespace: "world" @23
+	function: "getGameRuleValue" @29
+	string: "\"showDeathMessages\"" @46
+478| if "%{_announce}%" is "true":
+	keyword: "if " @4
+	string: "\"%" @7
+	variable: "_announce" @10
+	string: "%\"" @20
+	condition: " is " @22
+	string: "\"true\"" @26
+479| if a random integer between 1 and 2 is 2:
+	keyword: "if " @8
+	expression: "a random integer between" @11
+	expression: "1" @36
+	expression: "and" @38
+	expression: "2" @42
+	condition: "is" @44
+	expression: "2" @47
+480| if attacker is a creeper:
+	keyword: "if " @12
+	expression: "attacker" @15
+	condition: "is" @24
+	expression: "a creeper" @27
+481| chuckle say (random element of ("creeper... aww man!", "BOOM shakalaka!")) in network false
+	expression: "random element of " @29
+	string: "\"creeper... aww man!\"" @48
+	string: "\"BOOM shakalaka!\"" @71
+	!hint 16-107 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+482| else if attacker is a skeleton:
+	keyword: "else if " @12
+	expression: "attacker" @20
+	condition: "is" @29
+	expression: "a skeleton" @32
+483| chuckle say (random element of ("360 no scope!", "")) in network false
+	expression: "random element of " @29
+	string: "\"360 no scope!\"" @48
+	string: "\"\"" @65
+	!hint 16-86 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+484| else if "%damage cause%" is "fall":
+	keyword: "else if " @12
+	string: "\"%" @20
+	expression: "damage cause" @22
+	string: "%\"" @34
+	condition: " is " @36
+	string: "\"fall\"" @40
+485| chuckle say (random element of ("https://www.youtube.com/watch?v=Aa-ZIXJdDW4")) in network false
+	expression: "random element of " @29
+	string: "\"https://www.youtube.com/watch?v=Aa-ZIXJdDW4\"" @48
+	!hint 16-112 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+486| else if damage cause is void:
+	keyword: "else if " @12
+	type: "damage cause" @20
+	condition: "is" @33
+	expression: "void" @36
+487| chuckle say (random element of ("the floor is... oh wait- there is no floor")) in network false
+	expression: "random element of " @29
+	string: "\"the floor is... oh wait- there is no floor\"" @48
+	!hint 16-111 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+488| else:
+	keyword: "else" @12
+489| chuckle say (random element of ("plonk", "ded", ";-;", ":sob:", "aww")) in network false
+	expression: "random element of " @29
+	string: "\"plonk\"" @48
+	string: "\"ded\"" @57
+	string: "\";-;\"" @64
+	string: "\":sob:\"" @71
+	string: "\"aww\"" @80
+	!hint 16-104 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+492| on place of tnt:
+	event: "on place of" @0
+	expression: "tnt" @12
+493| #set {_server} to the server of player
+	comment: "#set {_server} to the server of player" @4
+494| if {-servername} matches "(creative|survival)":
+	keyword: "if " @4
+	variable: "-servername" @8
+	condition: " matches " @20
+	string: "\"(creative|survival)\"" @29
+495| #softkick player
+	comment: "#softkick player" @8
+496| set {_shouldcancel} to true
+	effect: "set " @8
+	variable: "_shouldcancel" @13
+	effect: " to" @27
+	expression: "true" @31
+498| if "%world of event-location%" is "world_nether":
+	keyword: "if " @8
+	string: "\"%" @11
+	expression: "world of" @13
+	expression: "event-location" @22
+	string: "%\"" @36
+	condition: " is " @38
+	string: "\"world_nether\"" @42
+499| set {_shouldcancel} to false
+	effect: "set " @12
+	variable: "_shouldcancel" @17
+	effect: " to" @31
+	expression: "false" @35
+501| if {_shouldcancel} is true:
+	keyword: "if " @8
+	variable: "_shouldcancel" @12
+	condition: " is" @26
+	expression: "true" @30
+502| if player doesn't have permission "johnsserver.placetnt":
+	keyword: "if " @12
+	type: "player" @15
+	condition: "doesn't have permission " @22
+	string: "\"johnsserver.placetnt\"" @46
+503| cancel event
+	effect: "cancel event" @16
+504| make chuckle say "why did you just try to place tnt %player%?" in network false
+	string: "\"why did you just try to place tnt %" @33
+	expression: "player" @69
+	string: "%?\"" @75
+	!hint 16-95 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+506| #make chuckle say "%world of event-location%" in network false
+	comment: "#make chuckle say \"%world of event-location%\" in network false" @8
+508| #on inventory click:
+	comment: "#on inventory click:" @0
+511| #sudochuckle "%{_server}%"
+	comment: "#sudochuckle \"%{_server}%\"" @4
+512| #if the current server of player
+	comment: "#if the current server of player" @4
+513| #server of player
+	comment: "#server of player" @4
+514| #make chuckle say server name in network true
+	comment: "#make chuckle say server name in network true" @4
+516| #on click:
+	comment: "#on click:" @0
+517| #    add 1 to {-clicks::%player%}
+	comment: "#    add 1 to {-clicks::%player%}" @0
+518| #    if {-clicks::%player%} > 13:
+	comment: "#    if {-clicks::%player%} > 13:" @0
+519| #        send player to server "anarchy"
+	comment: "#        send player to server \"anarchy\"" @0
+520| #        let chuckle say "%player% clearly uses autoclicker as they're reaching a cps of %{-clicks::%player%}%" in network false
+	comment: "#        let chuckle say \"%player% clearly uses autoclicker as they're reaching a cps of %{-clicks::%player%}%\" in network false" @0
+522| #on armr
+	comment: "#on armr        " @0
+525| #on spawn of zombie:
+	comment: "#on spawn of zombie:" @0
+527| every 10 minutes:
+	event: "every" @0
+	expression: "10" @6
+	expression: "minutes" @9
+528| set {_online::*} to all players online on the network
+	variable: "_online::*" @9
+	!hint 4-57 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+529| set {_networkamount} to size of {_online::*}
+	effect: "set " @4
+	variable: "_networkamount" @9
+	effect: " to" @24
+	expression: "size of " @28
+	variable: "_online::*" @37
+530| set {_networkreward} to {_networkamount} * 50
+	effect: "set " @4
+	variable: "_networkreward" @9
+	effect: " to" @24
+	variable: "_networkamount" @29
+	expression: "*" @45
+	expression: "50" @47
+532| set {_serveramount} to size of online players
+	effect: "set " @4
+	variable: "_serveramount" @9
+	effect: " to" @23
+	expression: "size of online players" @27
+533| set {_serverreward} to {_serveramount} * 100
+	effect: "set " @4
+	variable: "_serverreward" @9
+	effect: " to" @23
+	variable: "_serveramount" @28
+	expression: "*" @43
+	expression: "100" @45
+535| loop all players:
+	keyword: "loop " @4
+	expression: "all players" @9
+537| if network wide variable "playerdata::%uuid of loop-player%::lastmessage" was less than 1 minute ago:
+	keyword: "if " @8
+	string: "\"playerdata::%" @33
+	expression: "uuid of" @47
+	expression: "loop-player" @55
+	string: "%::lastmessage\"" @66
+	!hint 11-108 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+538| if loop-player has permission "onlinereward.network":
+	keyword: "if " @12
+	expression: "loop-player" @15
+	condition: "has permission " @27
+	string: "\"onlinereward.network\"" @42
+539| send "&a%{_networkamount}% players online!" to loop-player
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_a: "&a%" @22
+	variable: "_networkamount" @26
+	string.bukkit_a: "% players online!\"" @41
+	effect: " to" @59
+	expression: "loop-player" @63
+540| give {_networkreward} axp to loop-player with sound and chat
+	variable: "_networkreward" @22
+	!hint 16-76 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+541| else if loop-player has permission "onlinereward.global":
+	keyword: "else if " @12
+	expression: "loop-player" @20
+	condition: "has permission " @32
+	string: "\"onlinereward.global\"" @47
+542| send "&a%{_serveramount}% players online!" to loop-player
+	effect: "send " @16
+	string: "\"" @21
+	string.bukkit_a: "&a%" @22
+	variable: "_serveramount" @26
+	string.bukkit_a: "% players online!\"" @40
+	effect: " to" @58
+	expression: "loop-player" @62
+543| give {_serverreward} axp to loop-player with sound and chat
+	variable: "_serverreward" @22
+	!hint 16-75 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+545| every 10 minutes:
+	event: "every" @0
+	expression: "10" @6
+	expression: "minutes" @9
+546| if {-servername} is "hub": #make sure chuckle doesn't get controlled by all servers at once
+	keyword: "if " @4
+	variable: "-servername" @8
+	condition: " is " @20
+	string: "\"hub\"" @24
+	comment: "#make sure chuckle doesn't get controlled by all servers at once" @31
+547| set {_online::*} to all players online on the network
+	variable: "_online::*" @13
+	!hint 8-61 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+548| chance of 10%:
+	condition: "chance of" @8
+	expression: "10%" @18
+549| if size of {_online::*} isn't 0:
+	keyword: "if " @12
+	expression: "size of " @15
+	variable: "_online::*" @24
+	condition: "isn't" @36
+	expression: "0" @42
+550| chance of 40%:
+	condition: "chance of" @16
+	expression: "40%" @26
+551| if size of {_online::*} is 1:
+	keyword: "if " @20
+	expression: "size of " @23
+	variable: "_online::*" @32
+	condition: "is" @44
+	expression: "1" @47
+552| set {_everyonepronoun} to "you"
+	effect: "set " @24
+	variable: "_everyonepronoun" @29
+	effect: " to " @46
+	string: "\"you\"" @50
+553| else:
+	keyword: "else" @20
+554| set {_everyonepronoun} to "you all"
+	effect: "set " @24
+	variable: "_everyonepronoun" @29
+	effect: " to " @46
+	string: "\"you all\"" @50
+555| #chuckle say "are you all enjoying? :D" in network true
+	comment: "#chuckle say \"are you all enjoying? :D\" in network true" @24
+557| chance of 40%:
+	condition: "chance of" @20
+	expression: "40%" @30
+558| chuckle say "are %{_everyonepronoun}% enjoying? :D" in network true
+	string: "\"are %" @36
+	variable: "_everyonepronoun" @43
+	string: "% enjoying? :D\"" @60
+	!hint 24-91 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+559| else:
+	keyword: "else" @20
+560| chuckle say "did %{_everyonepronoun}% vote yet?" in network true
+	string: "\"did %" @36
+	variable: "_everyonepronoun" @43
+	string: "% vote yet?\"" @60
+	!hint 24-88 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+561| exit
+	effect: "exit" @20
+562| set {_rnd} to a random integer between 1 and 10
+	effect: "set " @12
+	variable: "_rnd" @17
+	effect: " to" @22
+	expression: "a random integer between" @26
+	expression: "1" @51
+	expression: "and" @53
+	expression: "10" @57
+563| if {_rnd} is between 1 and 3:
+	keyword: "if " @12
+	variable: "_rnd" @16
+	condition: " is between" @21
+	expression: "1" @33
+	condition: "and" @35
+	expression: "3" @39
+564| chuckle say (random element of {-dadjokes::*}) in network true
+	expression: "random element of " @29
+	variable: "-dadjokes::*" @48
+	!hint 16-78 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+565| chuckle say (random element of ("hehe", "LOL", "haha", ":smirk:")) in network true
+	expression: "random element of " @29
+	string: "\"hehe\"" @48
+	string: "\"LOL\"" @56
+	string: "\"haha\"" @63
+	string: "\":smirk:\"" @71
+	!hint 16-98 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+566| else:
+	keyword: "else" @12
+567| chuckle say (random element of ("and i-oop", "*intense humming*", "i feel like someone is watching us...")) in network true
+	expression: "random element of " @29
+	string: "\"and i-oop\"" @48
+	string: "\"*intense humming*\"" @61
+	string: "\"i feel like someone is watching us...\"" @82
+	!hint 16-139 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+570| on chat:
+	event: "on chat" @0
+571| set {_lowercasemessage} to message in lower case
+	effect: "set " @4
+	variable: "_lowercasemessage" @9
+	effect: " to" @27
+	expression: "message" @31
+	expression: "in lower case" @39
+573| set {_filteredmessage} to message
+	effect: "set " @4
+	variable: "_filteredmessage" @9
+	effect: " to" @26
+	type: "message" @30
+574| set {_allowedemojis::*} to ":D", ":O", ";D", "XD", "o.O", "O.o", "O/", "\O"
+	effect: "set " @4
+	variable: "_allowedemojis::*" @9
+	effect: " to " @27
+	string: "\":D\"" @31
+	effect: ", " @35
+	string: "\":O\"" @37
+	effect: ", " @41
+	string: "\";D\"" @43
+	effect: ", " @47
+	string: "\"XD\"" @49
+	effect: ", " @53
+	string: "\"o.O\"" @55
+	effect: ", " @60
+	string: "\"O.o\"" @62
+	effect: ", " @67
+	string: "\"O/\"" @69
+	effect: ", " @73
+	string: "\"\\O\"" @75
+575| replace all {_allowedemojis::*} with "" in {_filteredmessage}
+	effect: "replace all " @4
+	variable: "_allowedemojis::*" @17
+	effect: " with " @35
+	string: "\"\"" @41
+	effect: " in " @43
+	variable: "_filteredmessage" @48
+577| set {_capcount} to size of groups 1 of {_filteredmessage} matched to "([A-Z])"
+	effect: "set " @4
+	variable: "_capcount" @9
+	effect: " to" @19
+	expression: "size of" @23
+	expression: "groups" @31
+	expression: "1" @38
+	expression: "of " @40
+	variable: "_filteredmessage" @44
+	expression: " matched to " @61
+	string: "\"([A-Z])\"" @73
+578| set {_smalllettercount} to size of groups 1 of {_filteredmessage} matched to "([a-z])"
+	effect: "set " @4
+	variable: "_smalllettercount" @9
+	effect: " to" @27
+	expression: "size of" @31
+	expression: "groups" @39
+	expression: "1" @46
+	expression: "of " @48
+	variable: "_filteredmessage" @52
+	expression: " matched to " @69
+	string: "\"([a-z])\"" @81
+580| if player has permission "group.muted":
+	keyword: "if " @4
+	type: "player" @7
+	condition: "has permission " @14
+	string: "\"group.muted\"" @29
+581| if {-servername} isn't "anarchy":
+	keyword: "if " @8
+	variable: "-servername" @12
+	condition: " isn't " @24
+	string: "\"anarchy\"" @31
+582| set {_allowedmessages} to "(|ok(ay|i|)|np|no problem|wait|help|give|sure|what's( up| the matter|)|oof|h((i){1,3}|e{1,3}y)|w(elcome( back|)|b|)|oh|back|gtg|hm(\?|)|me|ye((s){1,3}|ah)|n(o){1,3}|yay|how are|hr(u|y))( |)(no|man|me|mister|y(ou|all)|again|)( |)(|pl(s|ease))( |)(|h(a|i|e)h(a|i|e)|:\)|:d|l(ol){1,3}|;-;)(\.|!{0,3}|\?)"
+	effect: "set " @12
+	variable: "_allowedmessages" @17
+	effect: " to " @34
+	string: "\"(|ok(ay|i|)|np|no problem|wait|help|give|sure|what's( up| the matter|)|oof|h((i){1,3}|e{1,3}y)|w(elcome( back|)|b|)|oh|back|gtg|hm(\\?|)|me|ye((s){1,3}|ah)|n(o){1,3}|yay|how are|hr(u|y))( |)(no|man|me|mister|y(ou|all)|again|)( |)(|pl(s|ease))( |)(|h(a|i|e)h(a|i|e)|:\\)|:d|l(ol){1,3}|;-;)(\\.|!{0,3}|\\?)\"" @38
+583| if {_lowercasemessage} doesn't match {_allowedmessages}:
+	keyword: "if " @12
+	variable: "_lowercasemessage" @16
+	condition: " doesn't match " @34
+	variable: "_allowedmessages" @50
+584| if {_allowedemojis::*} doesn't contain {_lowercasemessage}:
+	keyword: "if " @16
+	variable: "_allowedemojis::*" @20
+	condition: " doesn't contain " @38
+	variable: "_lowercasemessage" @56
+585| set {_shouldblock} to true
+	effect: "set " @20
+	variable: "_shouldblock" @25
+	effect: " to" @38
+	expression: "true" @42
+586| else if ({_capcount} * 2) - 1 > {_smalllettercount}:
+	keyword: "else if " @4
+	variable: "_capcount" @14
+	expression: "*" @25
+	expression: "2" @27
+	expression: "-" @30
+	expression: "1" @32
+	expression: "> " @34
+	variable: "_smalllettercount" @37
+587| set {_shouldblock} to true
+	effect: "set " @8
+	variable: "_shouldblock" @13
+	effect: " to" @26
+	expression: "true" @30
+588| else if {_lowercasemessage} matches "br(.h|o)|(e(z|asy))|l(o{1,}ser|s|)|f|n(oob|erd)|a(ss|)hole|f(uc|)(k{1,})|\:i|-(_{1,})-|_(-{1,})_|shit|f.ck|\.(_|\-){1,}\.|.*(ip is|aternos|minehut|hypixel|pvp legacy).*":
+	keyword: "else if " @4
+	variable: "_lowercasemessage" @13
+	condition: " matches " @31
+	string: "\"br(.h|o)|(e(z|asy))|l(o{1,}ser|s|)|f|n(oob|erd)|a(ss|)hole|f(uc|)(k{1,})|\\:i|-(_{1,})-|_(-{1,})_|shit|f.ck|\\.(_|\\-){1,}\\.|.*(ip is|aternos|minehut|hypixel|pvp legacy).*\"" @40
+589| set {_shouldblock} to true
+	effect: "set " @8
+	variable: "_shouldblock" @13
+	effect: " to" @26
+	expression: "true" @30
+592| if {_shouldblock} is set:
+	keyword: "if " @4
+	variable: "_shouldblock" @8
+	condition: " is set" @21
+596| cancel event
+	effect: "cancel event" @8
+597| #send ("boop" as essentialscolors)
+	comment: "#send (\"boop\" as essentialscolors)" @8
+598| play chat notification to player
+	!hint 8-40 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+599| #execute console command "/essentials:broadcastworld %world of player% %prefix of player%%displayname of player%%suffix of player%: %message%"
+	comment: "#execute console command \"/essentials:broadcastworld %world of player% %prefix of player%%displayname of player%%suffix of player%: %message%\"" @8
+600| #set {_suffix} to player.getCachedData().getMetaData().getSuffix()
+	comment: "#set {_suffix} to player.getCachedData().getMetaData().getSuffix()" @8
+601| set {_suffix} to placeholder replaced "%%vault_suffix%%" for player
+	variable: "_suffix" @13
+	string: "\"%%vault_suffix%%\"" @46
+	!hint 8-75 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+602| set {_colorcoded} to "%prefix of player%%displayname of player%%{_suffix}%: %message%"
+	effect: "set " @8
+	variable: "_colorcoded" @13
+	effect: " to " @25
+	string: "\"%" @29
+	expression: "prefix of" @31
+	type: "player" @41
+	string: "%%" @47
+	expression: "displayname of" @49
+	type: "player" @64
+	string: "%%" @70
+	variable: "_suffix" @73
+	string: "%: %" @81
+	expression: "message" @85
+	string: "%\"" @92
+603| set {_colorcoded} to {_colorcoded} as essentialscolors
+	variable: "_colorcoded" @13
+	variable: "_colorcoded" @30
+	!hint 8-62 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+604| make chuckle note "%player% just said ""%message%"" but they were muted"
+	string: "\"%" @26
+	expression: "player" @28
+	string: "% just said \"\"%" @34
+	expression: "message" @49
+	string: "%\"\" but they were muted\"" @56
+	!hint 8-80 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+605| #send bungee message {_colorcoded} to bungee player named "%player%"
+	comment: "#send bungee message {_colorcoded} to bungee player named \"%player%\"" @8
+606| send colored {_colorcoded}
+	effect: "send" @8
+	expression: "colored " @13
+	variable: "_colorcoded" @22
+607| exit
+	effect: "exit" @8
+608| if player has permission "group.staff":
+	keyword: "if " @4
+	type: "player" @7
+	condition: "has permission " @14
+	string: "\"group.staff\"" @29
+609| set network wide variable "playerdata::%uuid of player%::lastmessage" to now
+	string: "\"playerdata::%" @34
+	expression: "uuid of" @48
+	type: "player" @56
+	string: "%::lastmessage\"" @62
+	!hint 8-84 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+610| loop all players:
+	keyword: "loop " @4
+	expression: "all players" @9
+611| if network wide variable "ignorar::%uuid of loop-player%::*" contains player:
+	keyword: "if " @8
+	string: "\"ignorar::%" @33
+	expression: "uuid of" @44
+	expression: "loop-player" @52
+	string: "%::*\"" @63
+	!hint 11-84 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+612| remove loop-player from chat recipients
+	effect: "remove" @12
+	expression: "loop-player" @19
+	effect: "from" @31
+	expression: "chat recipients" @36
+614| #send "you are muted. apply in discord for an unmute: https://pex.li/discord" to player
+	comment: "#send \"you are muted. apply in discord for an unmute: https://pex.li/discord\" to player" @12
+615| if chat channel of player is "network":
+	keyword: "if " @4
+	string: "\"network\"" @33
+	!hint 7-42 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+616| set {_network} to true
+	effect: "set " @8
+	variable: "_network" @13
+	effect: " to" @22
+	expression: "true" @26
+617| else:
+	keyword: "else" @4
+618| set {_network} to false
+	effect: "set " @8
+	variable: "_network" @13
+	effect: " to" @22
+	expression: "false" @26
+619| #if player has permission "group.banned":
+	comment: "#if player has permission \"group.banned\":" @8
+620| #    set {_network} to false
+	comment: "#    set {_network} to false" @8
+621| #else:
+	comment: "#else:" @8
+622| #    set {_network} to true
+	comment: "#    set {_network} to true" @8
+623| #    make console execute command "/lp user %player% parent add notbanned"
+	comment: "#    make console execute command \"/lp user %player% parent add notbanned\"" @8
+624| #    make chuckle message "i saw you were having trouble with chatting because you had no rank somehow. i fixed it for you!" to player
+	comment: "#    make chuckle message \"i saw you were having trouble with chatting because you had no rank somehow. i fixed it for you!\" to player" @8
+625| chuckle read message from player in network {_network}
+	effect: "chuckle read" @4
+	expression: "message" @17
+	effect: "from" @25
+	type: "player" @30
+	effect: "in network " @37
+	variable: "_network" @49
+627| on network leave:
+	!hint 0-16 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 0-16 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+628| loop all players:
+	keyword: "loop " @4
+	expression: "all players" @9
+629| if (loop-value) has permission "group.staff":
+	keyword: "if " @8
+	expression: "loop-value" @12
+	condition: " has permission " @23
+	string: "\"group.staff\"" @39
+630| send "&c➜ %offline player's full axo name%&d has &dl&ce&6f&et" to loop-value
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_c: "&c➜ %" @18
+	string.bukkit_c: "%" @53
+	string.bukkit_d: "&d has " @54
+	string.bukkit_d: "&dl" @61
+	string.bukkit_c: "&ce" @64
+	string.bukkit_6: "&6f" @67
+	string.bukkit_e: "&et\"" @70
+	effect: " to" @74
+	expression: "loop-value" @78
+631| #send "&c- %{_player}%" to loop-player
+	comment: "#send \"&c- %{_player}%\" to loop-player" @12
+632| #play sound "entity.enderman.teleport" in block category with volume 1 with pitch (-12 + (loop-number * 2)) notes higher to all players
+	comment: "#play sound \"entity.enderman.teleport\" in block category with volume 1 with pitch (-12 + (loop-number * 2)) notes higher to all players" @12
+633| if offline player doesn't have permission "group.muted":
+	keyword: "if " @12
+	type: "offline player" @15
+	condition: "doesn't have permission " @30
+	string: "\"group.muted\"" @54
+634| play notification "entity.enderman.teleport" with pitch 1 to (loop-value)
+	string: "\"entity.enderman.teleport\"" @34
+	expression: "loop-value" @78
+	!hint 16-89 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+636| on network join:
+	!hint 0-15 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 0-15 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+639| #CAUTION! joining takes time! the player might not have loaded yet!
+	comment: "#CAUTION! joining takes time! the player might not have loaded yet!" @4
+640| #-------------------------------------------------------------
+	comment: "#-------------------------------------------------------------" @4
+642| #set {_serverplayer} to event-bungeeplayer parsed as player
+	comment: "#set {_serverplayer} to event-bungeeplayer parsed as player" @4
+644| #chuckle say "%{_player}%" in network true
+	comment: "#chuckle say \"%{_player}%\" in network true" @4
+646| #set {_joinedplayeruuid} to event-bungeeplayer's bungee uuid
+	comment: "#set {_joinedplayeruuid} to event-bungeeplayer's bungee uuid" @4
+649| #chuckle say "%{_joinedplayeruuid}%" in network true
+	comment: "#chuckle say \"%{_joinedplayeruuid}%\" in network true" @4
+651| #https://forums.skunity.com/threads/get-player-through-their-uuid.7553/
+	comment: "#https://forums.skunity.com/threads/get-player-through-their-uuid.7553/" @4
+653| set {_player} to offline player
+	effect: "set " @4
+	variable: "_player" @9
+	effect: " to" @17
+	type: "offline player" @21
+655| #wait 10 ticks
+	comment: "#wait 10 ticks" @4
+657| #set offline player to "%{_joinedplayeruuid}%" parsed as offline player
+	comment: "#set offline player to \"%{_joinedplayeruuid}%\" parsed as offline player" @4
+658| send "&a➜ %{_player}'s full axo name%&d has &c&lj&6&lo&e&lin&a&le&b&ld" to all players
+	effect: "send " @4
+	string: "\"" @9
+	string.bukkit_a: "&a➜ %" @10
+	variable: "_player" @16
+	string.bukkit_a: "%" @40
+	string.bukkit_d: "&d has " @41
+	string.bukkit_c: "&c" @48
+	string.bukkit_c.bukkit_l: "&lj" @50
+	string.bukkit_6: "&6" @53
+	string.bukkit_6.bukkit_l: "&lo" @55
+	string.bukkit_e: "&e" @58
+	string.bukkit_e.bukkit_l: "&lin" @60
+	string.bukkit_a: "&a" @64
+	string.bukkit_a.bukkit_l: "&le" @66
+	string.bukkit_b: "&b" @69
+	string.bukkit_b.bukkit_l: "&ld\"" @71
+	effect: " to" @75
+	expression: "all players" @79
+660| if {_player} doesn't have offline permission "group.muted":
+	keyword: "if " @4
+	variable: "_player" @8
+	string: "\"group.muted\"" @49
+	!hint 7-62 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+661| play sound "entity.player.levelup" in block category with volume 1 with pitch 0 notes higher to all players
+	string: "\"entity.player.levelup\"" @19
+	!hint 8-115 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+663| if {_player} is on this server:#the player joined this server
+	keyword: "if " @4
+	variable: "_player" @8
+	comment: "#the player joined this server" @35
+	!hint 7-34 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+664| #send "joined here" to player named "JohnHeikens"
+	comment: "#send \"joined here\" to player named \"JohnHeikens\"" @8
+665| if network wide variable "botattack" is true:
+	keyword: "if " @8
+	string: "\"botattack\"" @33
+	!hint 11-52 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+666| if {_player} doesn't have permission "group.banned":
+	keyword: "if " @12
+	variable: "_player" @16
+	condition: " doesn't have permission " @24
+	string: "\"group.banned\"" @49
+667| set {_axp} to axp of {_player}
+	variable: "_axp" @21
+	variable: "_player" @38
+	!hint 16-46 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+668| #make chuckle say "ban %{_axp}%" in network true
+	comment: "#make chuckle say \"ban %{_axp}%\" in network true" @16
+669| if {_axp} is not set:
+	keyword: "if " @16
+	variable: "_axp" @20
+	condition: " is not set" @25
+670| make console execute command "/softban %{_player}% botattack"
+	effect: "make" @20
+	expression: "console" @25
+	effect: "execute command " @33
+	string: "\"/softban %" @49
+	variable: "_player" @61
+	string: "% botattack\"" @69
+673| #chuckle say "%{_player}%" in network true
+	comment: "#chuckle say \"%{_player}%\" in network true" @8
+675| #if "%server of {_player}%" is "%{-servername}%":
+	comment: "#if \"%server of {_player}%\" is \"%{-servername}%\":" @8
+677| #server can only be retrieved after 2 ticks
+	comment: "#server can only be retrieved after 2 ticks " @8
+679| #chuckle say "%{-globalchannelid}%" in network false
+	comment: "#chuckle say \"%{-globalchannelid}%\" in network false" @8
+680| #set {_server} to "%the server%"
+	comment: "#set {_server} to \"%the server%\"" @8
+681| #set {_server} to "%server of event-bungeeplayer%"
+	comment: "#set {_server} to \"%server of event-bungeeplayer%\"" @8
+682| #event-bungeeplayer's server
+	comment: "#event-bungeeplayer's server" @8
+683| #shuckle say "server: %server of {_player}%" in network true
+	comment: "#shuckle say \"server: %server of {_player}%\" in network true" @8
+684| #chuckle say "hi" in network true
+	comment: "#chuckle say \"hi\" in network true" @8
+685| #chuckle say "server: %{-servername}%" in network true
+	comment: "#chuckle say \"server: %{-servername}%\" in network true" @8
+686| #chuckle say {-servername} in network true
+	comment: "#chuckle say {-servername} in network true" @8
+688| #if "%{_server}%" is {-servername}:
+	comment: "#if \"%{_server}%\" is {-servername}:" @8
+689| #chuckle say "has perms" in network true
+	comment: "#chuckle say \"has perms\" in network true" @12
+691| #broadcast "John has permission ! :o" if bungee player named "JohnHeikens" has permission "venturechat.networkchannel"
+	comment: "#broadcast \"John has permission ! :o\" if bungee player named \"JohnHeikens\" has permission \"venturechat.networkchannel\"" @12
+694| set {_network} to false
+	effect: "set " @8
+	variable: "_network" @13
+	effect: " to" @22
+	expression: "false" @26
+695| if {_player} has permission "venturechat.networkchannel":
+	keyword: "if " @8
+	variable: "_player" @12
+	condition: " has permission " @20
+	string: "\"venturechat.networkchannel\"" @36
+696| set {_network} to true
+	effect: "set " @12
+	variable: "_network" @17
+	effect: " to" @26
+	expression: "true" @30
+697| #    chuckle say "has perms" in network true
+	comment: "#    chuckle say \"has perms\" in network true" @8
+698| # else:
+	comment: "# else:" @8
+699| #    set {_network} to false
+	comment: "#    set {_network} to false" @8
+700| #    chuckle say "%{_player}% does not have perms" in network true
+	comment: "#    chuckle say \"%{_player}% does not have perms\" in network true" @8
+702| if "%{_player}%" is "vacuumtube": #matches "^(vacuumtube|JohnHeikens)$":
+	keyword: "if " @8
+	string: "\"%" @11
+	variable: "_player" @14
+	string: "%\"" @22
+	condition: " is " @24
+	string: "\"vacuumtube\"" @28
+	comment: "#matches \"^(vacuumtube|JohnHeikens)$\":" @42
+703| chuckle say "LORD &d&lPAUL &f&lHAS ARRIVED!" in network true
+	string: "\"LORD " @24
+	string.bukkit_d: "&d" @30
+	string.bukkit_d.bukkit_l: "&lPAUL " @32
+	string.bukkit_f: "&f" @39
+	string.bukkit_f.bukkit_l: "&lHAS ARRIVED!\"" @41
+	!hint 12-72 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+704| else:
+	keyword: "else" @8
+705| #send "here" to {_player}
+	comment: "#send \"here\" to {_player}" @12
+706| if axp of {_player} > 0:
+	keyword: "if " @12
+	variable: "_player" @23
+	!hint 15-35 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+707| if a random integer between 1 and 2 is 1:
+	keyword: "if " @16
+	expression: "a random integer between" @19
+	expression: "1" @44
+	expression: "and" @46
+	expression: "2" @50
+	condition: "is" @52
+	expression: "1" @55
+708| chuckle say (random element of ("wb :D", "welcome back!", "welcome back ^^", "yay! welcome back :blush:", "wb :)", "wb! :)")) in network {_network}
+	expression: "random element of " @33
+	string: "\"wb :D\"" @52
+	string: "\"welcome back!\"" @61
+	string: "\"welcome back ^^\"" @78
+	string: "\"yay! welcome back :blush:\"" @97
+	string: "\"wb :)\"" @126
+	string: "\"wb! :)\"" @135
+	variable: "_network" @158
+	!hint 20-167 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+709| else:
+	keyword: "else" @16
+710| chuckle greet {_player} in network {_network}
+	effect: "chuckle greet " @20
+	variable: "_player" @35
+	effect: " in network " @43
+	variable: "_network" @56
+711| else:
+	keyword: "else" @12
+712| chuckle say (random element of ("welcome! ^-^", "welcome to our humble server ^^")) in network {_network}
+	expression: "random element of " @29
+	string: "\"welcome! ^-^\"" @48
+	string: "\"welcome to our humble server ^^\"" @64
+	variable: "_network" @112
+	!hint 16-121 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+714| if axoserver of {_player} is {-servername}:
+	keyword: "if " @8
+	variable: "_player" @25
+	variable: "-servername" @38
+	!hint 11-50 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+715| if axp of {_player} is more than 0:
+	keyword: "if " @12
+	variable: "_player" @23
+	!hint 15-46 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+716| send title "&d&lW&c&lE&6&lL&e&lC&a&lO&b&lM&lE &d&lB&c&lA&6&lC&e&lK" with subtitle network wide variable "networkname" to {_player} for 3 seconds with fade-in 10 ticks and fade-out 2 seconds
+	string: "\"" @27
+	string.bukkit_d: "&d" @28
+	string.bukkit_d.bukkit_l: "&lW" @30
+	string.bukkit_c: "&c" @33
+	string.bukkit_c.bukkit_l: "&lE" @35
+	string.bukkit_6: "&6" @38
+	string.bukkit_6.bukkit_l: "&lL" @40
+	string.bukkit_e: "&e" @43
+	string.bukkit_e.bukkit_l: "&lC" @45
+	string.bukkit_a: "&a" @48
+	string.bukkit_a.bukkit_l: "&lO" @50
+	string.bukkit_b: "&b" @53
+	string.bukkit_b.bukkit_l: "&lM" @55
+	string.bukkit_b.bukkit_l: "&lE " @58
+	string.bukkit_d: "&d" @62
+	string.bukkit_d.bukkit_l: "&lB" @64
+	string.bukkit_c: "&c" @67
+	string.bukkit_c.bukkit_l: "&lA" @69
+	string.bukkit_6: "&6" @72
+	string.bukkit_6.bukkit_l: "&lC" @74
+	string.bukkit_e: "&e" @77
+	string.bukkit_e.bukkit_l: "&lK\"" @79
+	string: "\"networkname\"" @120
+	variable: "_player" @138
+	!hint 16-205 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+717| play sound "entity.player.levelup" in block category with volume 1 with pitch 0 notes higher to {_player}
+	string: "\"entity.player.levelup\"" @27
+	variable: "_player" @113
+	!hint 16-121 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+719| #chuckle say {-servername} in network false
+	comment: "#chuckle say {-servername} in network false" @4
+720| #chuckle say "%{_player}%" in network false
+	comment: "#chuckle say \"%{_player}%\" in network false" @4
+721| if "%{_player}%" matches "vacuumtube":
+	keyword: "if " @4
+	string: "\"%" @7
+	variable: "_player" @10
+	string: "%\"" @18
+	condition: " matches " @20
+	string: "\"vacuumtube\"" @29
+722| #chuckle say "%{_player}%" in network false
+	comment: "#chuckle say \"%{_player}%\" in network false" @8
+723| loop 3 times:
+	keyword: "loop " @8
+	expression: "3" @13
+	expression: "times" @15
+724| play sound "entity.experience_orb.pickup" in block category with volume 1 with pitch ((-12 + (loop-number * 2)) notes higher) to all players
+	effect: "play sound " @12
+	string: "\"entity.experience_orb.pickup\"" @23
+	effect: " in" @53
+	expression: "block category" @57
+	effect: "with volume" @72
+	expression: "1" @84
+	effect: "with pitch " @86
+	expression: "-12" @99
+	expression: "+ " @103
+	expression: "loop-number" @106
+	expression: "*" @118
+	expression: "2" @120
+	effect: " to" @137
+	expression: "all players" @141
+725| wait 3 ticks
+	effect: "wait" @12
+	expression: "3" @17
+	expression: "ticks" @19
+726| play sound "entity.experience_orb.pickup" in block category with volume 1 with pitch ((-8 + (loop-number * 2)) notes higher) to all players
+	effect: "play sound " @12
+	string: "\"entity.experience_orb.pickup\"" @23
+	effect: " in" @53
+	expression: "block category" @57
+	effect: "with volume" @72
+	expression: "1" @84
+	effect: "with pitch " @86
+	expression: "-8" @99
+	expression: "+ " @102
+	expression: "loop-number" @105
+	expression: "*" @117
+	expression: "2" @119
+	effect: " to" @136
+	expression: "all players" @140
+727| wait 3 ticks
+	effect: "wait" @12
+	expression: "3" @17
+	expression: "ticks" @19
+728| play sound "entity.experience_orb.pickup" in block category with volume 1 with pitch ((-5 + (loop-number * 2)) notes higher) to all players
+	effect: "play sound " @12
+	string: "\"entity.experience_orb.pickup\"" @23
+	effect: " in" @53
+	expression: "block category" @57
+	effect: "with volume" @72
+	expression: "1" @84
+	effect: "with pitch " @86
+	expression: "-5" @99
+	expression: "+ " @102
+	expression: "loop-number" @105
+	expression: "*" @117
+	expression: "2" @119
+	effect: " to" @136
+	expression: "all players" @140
+729| wait 3 ticks
+	effect: "wait" @12
+	expression: "3" @17
+	expression: "ticks" @19
+730| play sound "entity.experience_orb.pickup" in block category with volume 1 with pitch ((0 + (loop-number * 2)) notes higher) to all players
+	effect: "play sound " @12
+	string: "\"entity.experience_orb.pickup\"" @23
+	effect: " in" @53
+	expression: "block category" @57
+	effect: "with volume" @72
+	expression: "1" @84
+	effect: "with pitch " @86
+	expression: "0" @99
+	expression: "+ " @101
+	expression: "loop-number" @104
+	expression: "*" @116
+	expression: "2" @118
+	effect: " to" @135
+	expression: "all players" @139
+731| wait 5 ticks
+	effect: "wait" @12
+	expression: "5" @17
+	expression: "ticks" @19
+733| afk change:
+	event: "afk change" @0
+734| #https://forums.skunity.com/resources/wolvsk-1-8-1-16-1.66/
+	comment: "#https://forums.skunity.com/resources/wolvsk-1-8-1-16-1.66/" @0
+735| wait 1 tick #wait for the afk status to update
+	effect: "wait" @4
+	expression: "1" @9
+	expression: "tick" @11
+	comment: "#wait for the afk status to update" @16
+736| if player isn't afk:
+	keyword: "if " @4
+	type: "player" @7
+	condition: "isn't afk" @14
+737| chuckle greet player in network false
+	effect: "chuckle greet" @8
+	type: "player" @22
+	effect: "in network" @29
+	expression: "false" @40
+739| #bungee join
+	comment: "#bungee join" @0
+741| on message receive:
+	event: "on message receive" @0
+743| #chuckle say "%{_servername}%" in network false
+	comment: "#chuckle say \"%{_servername}%\" in network false" @4
+746| set {_msg} to event-message
+	effect: "set " @4
+	variable: "_msg" @9
+	effect: " to" @14
+	expression: "event-message" @18
+747| set {_channel::*} to channel of {_msg}
+	effect: "set " @4
+	variable: "_channel::*" @9
+	effect: " to" @21
+	expression: "channel of " @25
+	variable: "_msg" @37
+748| set {_gld} to guild of {_msg}
+	effect: "set " @4
+	variable: "_gld" @9
+	effect: " to" @14
+	expression: "guild of " @18
+	variable: "_msg" @28
+750| set {_name} to name of {_channel}
+	effect: "set " @4
+	variable: "_name" @9
+	effect: " to" @15
+	expression: "name of " @19
+	variable: "_channel" @28
+752| set {_id} to discord id of {_msg}
+	effect: "set " @4
+	variable: "_id" @9
+	effect: " to" @13
+	expression: "discord id of " @17
+	variable: "_msg" @32
+754| set {_id2} to discord id of {_channel}
+	effect: "set " @4
+	variable: "_id2" @9
+	effect: " to" @14
+	expression: "discord id of " @18
+	variable: "_channel" @33
+755| set {_userid} to discord id of event-user
+	effect: "set " @4
+	variable: "_userid" @9
+	effect: " to" @17
+	expression: "discord id of" @21
+	expression: "event-user" @35
+757| set {_userid} to discord id of event-user
+	effect: "set " @4
+	variable: "_userid" @9
+	effect: " to" @17
+	expression: "discord id of" @21
+	expression: "event-user" @35
+759| set {_sender} to event-user
+	effect: "set " @4
+	variable: "_sender" @9
+	effect: " to" @17
+	expression: "event-user" @21
+762| if event-user is set:#it's not a bot
+	keyword: "if " @4
+	expression: "event-user" @7
+	condition: "is" @18
+	expression: "set" @21
+	comment: "#it's not a bot" @25
+763| if event-user isn't a bot:
+	keyword: "if " @8
+	!hint 11-33 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+764| if "%event-user%" isn't "John Heikens Bot##5334":
+	keyword: "if " @12
+	string: "\"%" @15
+	expression: "event-user" @17
+	string: "%\"" @27
+	condition: " isn't " @29
+	string: "\"John Heikens Bot##5334\"" @36
+	!warning 53-55 [IntelliSkript->Nest->Double Hashtags] double #s don't get replaced to single #s anymore
+765| if author of event-message is set:
+	keyword: "if " @16
+	expression: "author of" @19
+	expression: "event-message" @29
+	condition: "is" @43
+	expression: "set" @46
+766| if discriminator of event-user isn't "0000":
+	keyword: "if " @20
+	expression: "discriminator of" @23
+	expression: "event-user" @40
+	condition: "isn't " @51
+	string: "\"0000\"" @57
+767| set {_player} to getminecraftaccount(event-user)
+	effect: "set " @24
+	variable: "_player" @29
+	effect: " to " @37
+	expression: "event-user" @61
+	!hint 41-60 [IntelliSkript->Function->Not Found] can't find a function named 'getminecraftaccount'
+768| senddebug "player: %{_player}%"
+	string: "\"player: %" @34
+	variable: "_player" @45
+	string: "%\"" @53
+	!hint 24-55 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+770| event-user isn't a user:
+	!hint 24-47 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+	!hint 24-47 [IntelliSkript->Section->Not Recognised] can't recognise this section. (pattern detection is a work in progress. please report on discord)
+771| send "no user" to the console
+	effect: "send " @28
+	string: "\"no user\"" @33
+	effect: " to" @42
+	expression: "the console" @46
+773| #send "%{_player}% <- from direct calculation" to the console
+	comment: "#send \"%{_player}% <- from direct calculation\" to the console" @24
+775| if event-channel is channel with id {-globalchannelid}:
+	keyword: "if " @24
+	expression: "event-channel" @27
+	condition: "is" @41
+	expression: "channel with id " @44
+	variable: "-globalchannelid" @61
+776| #chuckle say "global" in network false
+	comment: "#chuckle say \"global\" in network false" @28
+777| chuckle read "%event-message%" from {_player} in network false
+	effect: "chuckle read " @28
+	string: "\"%" @41
+	expression: "event-message" @43
+	string: "%\"" @56
+	effect: " from " @58
+	variable: "_player" @65
+	effect: " in network" @73
+	expression: "false" @85
+780| else if {-servername} is "survival":
+	keyword: "else if " @24
+	variable: "-servername" @33
+	condition: " is " @45
+	string: "\"survival\"" @49
+781| if event-channel is channel with id {-networkchannelid}:
+	keyword: "if " @28
+	expression: "event-channel" @31
+	condition: "is" @45
+	expression: "channel with id " @48
+	variable: "-networkchannelid" @65
+782| chuckle read "%event-message%" from {_player} in network true
+	effect: "chuckle read " @32
+	string: "\"%" @45
+	expression: "event-message" @47
+	string: "%\"" @60
+	effect: " from " @62
+	variable: "_player" @69
+	effect: " in network" @77
+	expression: "true" @89
+783| on member join:
+	event: "on member join" @0
+784| if {-servername} is "hub":
+	keyword: "if " @4
+	variable: "-servername" @8
+	condition: " is " @20
+	string: "\"hub\"" @24
+785| post "welcome!" in channel with id "1021289627488878613"
+	effect: "post " @8
+	string: "\"welcome!\"" @13
+	effect: " in" @23
+	expression: "channel with id " @27
+	string: "\"1021289627488878613\"" @43

@@ -1,0 +1,1142 @@
+1| options:
+	keyword: "options" @0
+2| allowedplugins: "CoreProtect", "FastAsyncWorldEdit", "GSit", "OpenInv", "armorstandeditor", "VeinMiner", "EssentialsXSpawn", "lifesteal", "MicroBlocks", "ntdLuckyBlock"
+	variable.definition.readonly.static: "allowedplugins" @4
+4| command /showitemdata:
+	keyword: "command" @0
+	pattern: "/showitemdata" @8
+5| permission: johnsserver.showitemdata
+	keyword: "permission" @4
+6| trigger:
+	keyword: "trigger" @4
+7| send "skript name:%player's tool%"
+	effect: "send " @8
+	string: "\"skript name:%" @13
+	expression: "player" @27
+	expression: "'s tool" @33
+	string: "%\"" @40
+8| set {_n} to nbt compound of player's tool
+	effect: "set " @8
+	variable: "_n" @13
+	effect: " to" @16
+	expression: "nbt compound of" @20
+	expression: "player" @36
+	expression: "'s tool" @42
+9| send "nbt:%nbt compound of player's tool%"
+	effect: "send " @8
+	string: "\"nbt:%" @13
+	expression: "nbt compound of" @19
+	expression: "player" @35
+	expression: "'s tool" @41
+	string: "%\"" @48
+11| command /giveaxp <offline player> <number>:
+	keyword: "command" @0
+	pattern: "/giveaxp <" @8
+	type: "offline player" @18
+	pattern: "> <" @32
+	type: "number" @35
+	pattern: ">" @41
+12| permission: johnsserver.axp.give
+	keyword: "permission" @4
+13| trigger:
+	keyword: "trigger" @4
+14| give arg 2 axp to arg-1 with sound and chat
+	!hint 8-51 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+16| command /respawn <player>:
+	keyword: "command" @0
+	pattern: "/respawn <" @8
+	type: "player" @18
+	pattern: ">" @24
+17| permission: johnsserver.forcerespawn
+	keyword: "permission" @4
+18| trigger:
+	keyword: "trigger" @4
+19| force arg-1 to respawn
+	effect: "force" @8
+	expression: "arg-1" @14
+	effect: "to respawn" @20
+21| command /removeplugin <text>:
+	keyword: "command" @0
+	pattern: "/removeplugin <" @8
+	type: "text" @23
+	pattern: ">" @27
+22| permission: johnsserver.removeplugin
+	keyword: "permission" @4
+23| trigger:
+	keyword: "trigger" @4
+24| set {_fileloc} to "plugins/%arg-1%.jar"
+	effect: "set " @8
+	variable: "_fileloc" @13
+	effect: " to " @22
+	string: "\"plugins/%" @26
+	expression: "arg-1" @36
+	string: "%.jar\"" @41
+26| #this is not working properly
+	comment: "#this is not working properly" @8
+27| #if file {_fileloc} exists:
+	comment: "#if file {_fileloc} exists:" @8
+28| run bash lines "rm ""%{_fileloc}%"""
+	string: "\"rm \"\"%" @23
+	variable: "_fileloc" @31
+	string: "%\"\"\"" @40
+	!hint 8-44 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+29| #else:
+	comment: "#else:" @8
+30| #    send "&cplugin &f%arg-1%&c is not installed on this server"
+	comment: "#    send \"&cplugin &f%arg-1%&c is not installed on this server\"" @8
+32| command /removedefaultplugin <text>:
+	keyword: "command" @0
+	pattern: "/removedefaultplugin <" @8
+	type: "text" @30
+	pattern: ">" @34
+33| permission: johnsserver.removeplugin.default
+	keyword: "permission" @4
+34| trigger:
+	keyword: "trigger" @4
+35| make all servers execute command "/removeplugin %arg-1%"
+	string: "\"/removeplugin %" @41
+	expression: "arg-1" @57
+	string: "%\"" @62
+	!hint 8-64 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+36| run bash lines "rm ""/home/shared files/paper/links/server/plugins/%arg-1%.jar""" as root
+	string: "\"rm \"\"/home/shared files/paper/links/server/plugins/%" @23
+	expression: "arg-1" @76
+	string: "%.jar\"\"\"" @81
+	!hint 8-97 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+37| send "&dremoved &b&l%arg-1%.jar&d from the default plugins. keep in mind that servers not online at this moment will keep it"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_d: "&dremoved " @14
+	string.bukkit_b: "&b" @24
+	string.bukkit_b.bukkit_l: "&l%" @26
+	expression: "arg-1" @29
+	string.bukkit_b.bukkit_l: "%.jar" @34
+	string.bukkit_d: "&d from the default plugins. keep in mind that servers not online at this moment will keep it\"" @39
+39| command /adddefaultplugin <text>:
+	keyword: "command" @0
+	pattern: "/adddefaultplugin <" @8
+	type: "text" @27
+	pattern: ">" @31
+40| permission: johnsserver.addplugin.default
+	keyword: "permission" @4
+41| trigger:
+	keyword: "trigger" @4
+42| set {_fileloc} to "/home/shared files/paper/targets/server/plugins/%arg-1%.jar"
+	effect: "set " @8
+	variable: "_fileloc" @13
+	effect: " to " @22
+	string: "\"/home/shared files/paper/targets/server/plugins/%" @26
+	expression: "arg-1" @76
+	string: "%.jar\"" @81
+43| make all servers execute command "/importplugin %arg-1%"
+	string: "\"/importplugin %" @41
+	expression: "arg-1" @57
+	string: "%\"" @62
+	!hint 8-64 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+44| run bash lines "ln -s ""%{_fileloc}%"" ""/home/shared files/paper/links/server/plugins""" as root
+	string: "\"ln -s \"\"%" @23
+	variable: "_fileloc" @34
+	string: "%\"\" \"\"/home/shared files/paper/links/server/plugins\"\"\"" @43
+	!hint 8-105 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+45| send "&dadded &b&l%arg-1%.jar&d to the default plugins"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_d: "&dadded " @14
+	string.bukkit_b: "&b" @22
+	string.bukkit_b.bukkit_l: "&l%" @24
+	expression: "arg-1" @27
+	string.bukkit_b.bukkit_l: "%.jar" @32
+	string.bukkit_d: "&d to the default plugins\"" @37
+48| command /importplugin [<text>]:
+	keyword: "command" @0
+	pattern: "/importplugin [<" @8
+	type: "text" @24
+	pattern: ">]" @28
+49| permission: johnsserver.import.plugin
+	keyword: "permission" @4
+50| trigger:
+	keyword: "trigger" @4
+51| arg-1 isn't set:
+	expression: "arg-1" @8
+	condition: "isn't set" @14
+52| send "&dyou can import plugins using this command. allowed plugins: &b&l%{@allowedplugins}%"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_d: "&dyou can import plugins using this command. allowed plugins: " @18
+	string.bukkit_b: "&b" @80
+	string.bukkit_b.bukkit_l: "&l%" @82
+	variable: "@allowedplugins" @86
+	string.bukkit_b.bukkit_l: "%\"" @102
+53| exit
+	effect: "exit" @12
+54| executor doesn't have permission "johnsserver.import.plugin.all":
+	type: "executor" @8
+	condition: "doesn't have permission " @17
+	string: "\"johnsserver.import.plugin.all\"" @41
+55| {@allowedplugins} doesn't contain arg-1
+	variable: "@allowedplugins" @13
+	condition: " doesn't contain" @29
+	expression: "arg-1" @46
+56| send "&b&l%arg-1%&c is not on the list of allowed plugins. did you misspell it? (wrong caps?) allowed plugins: &b&l%{@allowedplugins}%"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_b: "&b" @18
+	string.bukkit_b.bukkit_l: "&l%" @20
+	expression: "arg-1" @23
+	string.bukkit_b.bukkit_l: "%" @28
+	string.bukkit_c: "&c is not on the list of allowed plugins. did you misspell it? (wrong caps?) allowed plugins: " @29
+	string.bukkit_b: "&b" @123
+	string.bukkit_b.bukkit_l: "&l%" @125
+	variable: "@allowedplugins" @129
+	string.bukkit_b.bukkit_l: "%\"" @145
+58| set {_fileloc} to "/home/shared files/paper/targets/server/plugins/%arg-1%.jar"
+	effect: "set " @8
+	variable: "_fileloc" @13
+	effect: " to " @22
+	string: "\"/home/shared files/paper/targets/server/plugins/%" @26
+	expression: "arg-1" @76
+	string: "%.jar\"" @81
+59| #if file {_fileloc} exists:
+	comment: "#if file {_fileloc} exists:" @8
+60| run bash lines "ln -s ""%{_fileloc}%"" plugins"
+	string: "\"ln -s \"\"%" @23
+	variable: "_fileloc" @34
+	string: "%\"\" plugins\"" @43
+	!hint 8-55 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+61| send "&aplugin &f%arg-1%&a has been imported successfully"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_a: "&aplugin " @14
+	string.bukkit_f: "&f%" @23
+	expression: "arg-1" @26
+	string.bukkit_f: "%" @31
+	string.bukkit_a: "&a has been imported successfully\"" @32
+62| # else:
+	comment: "# else:" @8
+63| #    send "&cplugin &f%arg-1%&c is not found in our database"
+	comment: "#    send \"&cplugin &f%arg-1%&c is not found in our database\"" @8
+65| command /importdatapack [<text>]:
+	keyword: "command" @0
+	pattern: "/importdatapack [<" @8
+	type: "text" @26
+	pattern: ">]" @30
+66| permission: johnsserver.import.datapack
+	keyword: "permission" @4
+67| trigger:
+	keyword: "trigger" @4
+68| arg-1 isn't set:
+	expression: "arg-1" @8
+	condition: "isn't set" @14
+69| send "&dyou can import datapacks using this command. make sure to spell the name of the datapack exactly"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_d: "&dyou can import datapacks using this command. make sure to spell the name of the datapack exactly\"" @18
+70| exit
+	effect: "exit" @12
+72| set {_fileloc} to "/home/shared files/paper/targets/server/world/datapacks/%arg-1%.zip"
+	effect: "set " @8
+	variable: "_fileloc" @13
+	effect: " to " @22
+	string: "\"/home/shared files/paper/targets/server/world/datapacks/%" @26
+	expression: "arg-1" @84
+	string: "%.zip\"" @89
+73| run bash lines "ln -s ""%{_fileloc}%"" world/datapacks"
+	string: "\"ln -s \"\"%" @23
+	variable: "_fileloc" @34
+	string: "%\"\" world/datapacks\"" @43
+	!hint 8-63 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+74| send "&dimported &b&l%arg-1%"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_d: "&dimported " @14
+	string.bukkit_b: "&b" @25
+	string.bukkit_b.bukkit_l: "&l%" @27
+	expression: "arg-1" @30
+	string.bukkit_b.bukkit_l: "%\"" @35
+77| command /importschematic <text> <text>:
+	keyword: "command" @0
+	pattern: "/importschematic <" @8
+	type: "text" @26
+	pattern: "> <" @30
+	type: "text" @33
+	pattern: ">" @37
+78| permission: johnsserver.importschematic
+	keyword: "permission" @4
+79| trigger:
+	keyword: "trigger" @4
+80| if network wide variable "servers::%arg 2%" is set:
+	keyword: "if " @8
+	string: "\"servers::%" @33
+	expression: "arg 2" @44
+	string: "%\"" @49
+	!hint 11-58 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+81| set {_fileloc} to "/home/server%arg 2%/server/plugins/FastAsyncWorldEdit/schematics/%arg-1%.schem"
+	effect: "set " @12
+	variable: "_fileloc" @17
+	effect: " to " @26
+	string: "\"/home/server%" @30
+	expression: "arg 2" @44
+	string: "%/server/plugins/FastAsyncWorldEdit/schematics/%" @49
+	expression: "arg-1" @97
+	string: "%.schem\"" @102
+82| run bash lines "cp ""%{_fileloc}%"" plugins/FastAsyncWorldEdit/schematics"
+	string: "\"cp \"\"%" @27
+	variable: "_fileloc" @35
+	string: "%\"\" plugins/FastAsyncWorldEdit/schematics\"" @44
+	!hint 12-86 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+83| send "&aschematic &b%arg-1%&a has been imported successfully from server &b%arg 2%"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_a: "&aschematic " @18
+	string.bukkit_b: "&b%" @30
+	expression: "arg-1" @33
+	string.bukkit_b: "%" @38
+	string.bukkit_a: "&a has been imported successfully from server " @39
+	string.bukkit_b: "&b%" @85
+	expression: "arg 2" @88
+	string.bukkit_b: "%\"" @93
+84| else:
+	keyword: "else" @8
+85| send "&cthere is no server on our network with the name &b%arg 2%"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_c: "&cthere is no server on our network with the name " @18
+	string.bukkit_b: "&b%" @68
+	expression: "arg 2" @71
+	string.bukkit_b: "%\"" @76
+87| command /set port to <number>:
+	keyword: "command" @0
+	pattern: "/set port to <" @8
+	type: "number" @22
+	pattern: ">" @28
+88| permission: johnsserver.setport
+	keyword: "permission" @4
+89| trigger:
+	keyword: "trigger" @4
+90| set line 26 in file "server.properties" to "server-port=%arg-1%"
+	effect: "set" @8
+	expression: "line" @12
+	expression: "26" @17
+	expression: "in file " @20
+	string: "\"server.properties\"" @28
+	effect: "to " @48
+	string: "\"server-port=%" @51
+	expression: "arg-1" @65
+	string: "%\"" @70
+92| command /sudoallservers <text>:
+	keyword: "command" @0
+	pattern: "/sudoallservers <" @8
+	type: "text" @25
+	pattern: ">" @29
+93| permission: johnsserver.sudoallservers
+	keyword: "permission" @4
+94| trigger:
+	keyword: "trigger" @4
+95| make all servers execute console command arg-1
+	effect: "make all servers execute console command" @8
+	expression: "arg-1" @49
+96| #make console execute command "/ge execute all %arg-1%"
+	comment: "#make console execute command \"/ge execute all %arg-1%\"" @8
+99| command /sudoserver <text> <text>:
+	keyword: "command" @0
+	pattern: "/sudoserver <" @8
+	type: "text" @21
+	pattern: "> <" @25
+	type: "text" @28
+	pattern: ">" @32
+100| permission: johnsserver.sudoallservers
+	keyword: "permission" @4
+101| trigger:
+	keyword: "trigger" @4
+103| if arg-1 is "proxy":
+	keyword: "if " @8
+	expression: "arg-1" @11
+	condition: "is " @17
+	string: "\"proxy\"" @20
+104| make bungee execute console command arg 2
+	effect: "make bungee execute console command" @12
+	expression: "arg 2" @48
+105| else:
+	keyword: "else" @8
+106| make server named arg-1 execute console command arg 2
+	!hint 12-65 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+107| if executor is player:
+	keyword: "if " @12
+	type: "executor" @15
+	condition: "is" @24
+	type: "player" @27
+108| send "%arg-1% -> /%arg 2%"
+	effect: "send " @16
+	string: "\"%" @21
+	expression: "arg-1" @23
+	string: "% -> /%" @28
+	expression: "arg 2" @35
+	string: "%\"" @40
+110| command /enchant <enchantment type> illegally:
+	keyword: "command" @0
+	pattern: "/enchant <" @8
+	type: "enchantment type" @18
+	pattern: "> illegally" @34
+111| permission: johnsserver.enchant.illegal
+	keyword: "permission" @4
+112| trigger:
+	keyword: "trigger" @4
+113| enchant the player's tool with arg-1
+	effect: "enchant" @8
+	expression: "the player" @16
+	expression: "'s tool" @26
+	effect: "with" @34
+	expression: "arg-1" @39
+115| command /botattack:
+	keyword: "command" @0
+	pattern: "/botattack" @8
+116| permission: johnsserver.botattack
+	keyword: "permission" @4
+117| trigger:
+	keyword: "trigger" @4
+118| if network wide variable "botattack" is true:
+	keyword: "if " @8
+	string: "\"botattack\"" @33
+	!hint 11-52 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+119| set network wide variable "botattack" to false
+	string: "\"botattack\"" @38
+	!hint 12-58 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+120| make all servers execute console command "execute at @a run playsound ui.toast.challenge_complete block @p ~ ~ ~ 1000 1 1"
+	effect: "make all servers execute console command " @12
+	string: "\"execute at @a run playsound ui.toast.challenge_complete block @p ~ ~ ~ 1000 1 1\"" @53
+121| else:
+	keyword: "else" @8
+122| set network wide variable "botattack" to true
+	string: "\"botattack\"" @38
+	!hint 12-57 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+123| make all servers execute console command "execute at @a run playsound event.raid.horn block @p ~ ~ ~ 1000 1 1"
+	effect: "make all servers execute console command " @12
+	string: "\"execute at @a run playsound event.raid.horn block @p ~ ~ ~ 1000 1 1\"" @53
+124| chuckle say "set bot attack status to %{db1_botattack}%" in network true
+	string: "\"set bot attack status to %" @20
+	variable: "db1_botattack" @48
+	string: "%\"" @62
+	!hint 8-80 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+128| command /runbash <text>:
+	keyword: "command" @0
+	pattern: "/runbash <" @8
+	type: "text" @18
+	pattern: ">" @22
+129| permission: johnsserver.bash.run
+	keyword: "permission" @4
+130| trigger:
+	keyword: "trigger" @4
+131| send arg-1 to player
+	effect: "send" @8
+	expression: "arg-1" @13
+	effect: "to" @19
+	type: "player" @22
+132| #send "ln -s ""/home/shared files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar"" plugins" to player
+	comment: "#send \"ln -s \"\"/home/shared files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar\"\" plugins\" to player" @8
+133| run bash lines arg-1
+	!hint 8-28 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+134| #run bash command arg-1
+	comment: "#run bash command arg-1 " @8
+135| #run bash command "ln -s ""/home/shared files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar"" plugins"
+	comment: "#run bash command \"ln -s \"\"/home/shared files/paper/targets/server/plugins/NewAmazingLuckyBlocks.jar\"\" plugins\"" @8
+137| command /runasroot <text>:
+	keyword: "command" @0
+	pattern: "/runasroot <" @8
+	type: "text" @20
+	pattern: ">" @24
+138| permission: johnsserver.bash.run.root
+	keyword: "permission" @4
+139| trigger:
+	keyword: "trigger" @4
+140| send arg-1 to player
+	effect: "send" @8
+	expression: "arg-1" @13
+	effect: "to" @19
+	type: "player" @22
+141| run bash lines arg-1 as root
+	!hint 8-36 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+143| #command /promote donator <text> to <text>:
+	comment: "#command /promote donator <text> to <text>:" @0
+144| #    permission: johnsserver.giverank
+	comment: "#    permission: johnsserver.giverank" @0
+145| #    trigger:
+	comment: "#    trigger:" @0
+146| #        celebrate rankup of arg-1 parsed as player
+	comment: "#        celebrate rankup of arg-1 parsed as player" @0
+147| #        make console execute "/lp user %arg-1% parent addtemp %arg 2% 1mo"
+	comment: "#        make console execute \"/lp user %arg-1% parent addtemp %arg 2% 1mo\"" @0
+148| #        make console execute "/lp user %arg-1% parent add donator"
+	comment: "#        make console execute \"/lp user %arg-1% parent add donator\"" @0
+149| #        make chuckle say "thank you so much %arg-1% for donating %arg 2%!" in network true
+	comment: "#        make chuckle say \"thank you so much %arg-1% for donating %arg 2%!\" in network true" @0
+150| #
+	comment: "#" @0
+151| #
+	comment: "#" @0
+152| #command /rank up <text> from <text> to <text>:
+	comment: "#command /rank up <text> from <text> to <text>:" @0
+153| #    permission: johnsserver.giverank
+	comment: "#    permission: johnsserver.giverank" @0
+154| #    trigger:
+	comment: "#    trigger:" @0
+155| #        celebrate rankup of arg-1 parsed as player
+	comment: "#        celebrate rankup of arg-1 parsed as player" @0
+156| #        make console execute "/lp user %arg-1% parent remove %arg 2%"
+	comment: "#        make console execute \"/lp user %arg-1% parent remove %arg 2%\"" @0
+157| #        make console execute "/lp user %arg-1% parent add %arg 3%"
+	comment: "#        make console execute \"/lp user %arg-1% parent add %arg 3%\"" @0
+158| #        make chuckle say "%arg-1% ranked up to %arg 3%! woot woot!" in network true
+	comment: "#        make chuckle say \"%arg-1% ranked up to %arg 3%! woot woot!\" in network true" @0
+160| #causes over 1 second of skript reload lag
+	comment: "#causes over 1 second of skript reload lag" @0
+161| command /playglobalchatnotification [<string>] [<number>]:
+	keyword: "command" @0
+	pattern: "/playglobalchatnotification [<" @8
+	type: "string" @38
+	pattern: ">] [<" @44
+	type: "number" @49
+	pattern: ">]" @55
+162| permission: johnsserver.playglobalchatnotification
+	keyword: "permission" @4
+163| trigger:
+	keyword: "trigger" @4
+164| if arg-1 is set:
+	keyword: "if " @8
+	expression: "arg-1" @11
+	condition: "is" @17
+	expression: "set" @20
+165| if arg 2 is set:
+	keyword: "if " @12
+	expression: "arg 2" @15
+	condition: "is" @21
+	expression: "set" @24
+166| play notification arg-1 with pitch arg 2
+	!hint 16-56 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+167| else:
+	keyword: "else" @12
+168| play notification arg-1 with pitch ((random integer between -3 and 3) notes higher)
+	expression: "random integer between" @53
+	expression: "-3" @76
+	expression: "and" @79
+	expression: "3" @83
+	!hint 16-99 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+169| else:
+	keyword: "else" @8
+170| play chat notification
+	!hint 12-34 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+172| command /playchatnotification <offline player>:
+	keyword: "command" @0
+	pattern: "/playchatnotification <" @8
+	type: "offline player" @31
+	pattern: ">" @45
+173| permission: johnsserver.notifications.play
+	keyword: "permission" @4
+174| trigger:
+	keyword: "trigger" @4
+175| play chat notification to arg-1
+	!hint 8-39 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+177| command /addsshkey <string>:
+	keyword: "command" @0
+	pattern: "/addsshkey <" @8
+	type: "string" @20
+	pattern: ">" @26
+178| permission: johnsserver.ssh.key.add
+	keyword: "permission" @4
+179| trigger:
+	keyword: "trigger" @4
+180| set {_filename} to "../.ssh/authorized_keys"
+	effect: "set " @8
+	variable: "_filename" @13
+	effect: " to " @23
+	string: "\"../.ssh/authorized_keys\"" @27
+181| if file {_filename} doesn't exist:
+	keyword: "if " @8
+	condition: "file " @11
+	variable: "_filename" @17
+	condition: " doesn't exist" @27
+182| create file {_filename}
+	effect: "create file " @12
+	variable: "_filename" @25
+184| set {_linecount} to line count of file {_filename}
+	effect: "set " @8
+	variable: "_linecount" @13
+	effect: " to" @24
+	expression: "line count of file " @28
+	variable: "_filename" @48
+185| write arg-1 at line ({_linecount} + 1) to file {_filename}
+	effect: "write" @8
+	expression: "arg-1" @14
+	effect: "at line " @20
+	variable: "_linecount" @30
+	expression: "+" @42
+	expression: "1" @44
+	effect: " to file " @46
+	variable: "_filename" @56
+186| send "%{_linecount} + 1%"
+	effect: "send " @8
+	string: "\"%" @13
+	variable: "_linecount" @16
+	expression: "+" @28
+	expression: "1" @30
+	string: "%\"" @31
+188| command /removesshkey <string>:
+	keyword: "command" @0
+	pattern: "/removesshkey <" @8
+	type: "string" @23
+	pattern: ">" @29
+189| permission: johnsserver.ssh.key.remove
+	keyword: "permission" @4
+190| trigger:
+	keyword: "trigger" @4
+191| set {_filename} to "../.ssh/authorized_keys"
+	effect: "set " @8
+	variable: "_filename" @13
+	effect: " to " @23
+	string: "\"../.ssh/authorized_keys\"" @27
+193| set {_contents::*} to file contents of {_filename}
+	effect: "set " @8
+	variable: "_contents::*" @13
+	effect: " to" @26
+	expression: "file contents of " @30
+	variable: "_filename" @48
+194| delete file {_filename}
+	effect: "delete file " @8
+	variable: "_filename" @21
+195| create file {_filename}
+	effect: "create file " @8
+	variable: "_filename" @21
+196| loop {_contents::*}:
+	keyword: "loop " @8
+	variable: "_contents::*" @14
+197| set {_parsed::*} to loop-value parsed as "%string%==%string%"
+	effect: "set " @12
+	variable: "_parsed::*" @17
+	effect: " to" @28
+	expression: "loop-value" @32
+	expression: "parsed as " @43
+	string: "\"%" @53
+	expression: "string" @55
+	string: "%==%" @61
+	expression: "string" @65
+	string: "%\"" @71
+198| if {_parsed::2} contains arg-1:
+	keyword: "if " @12
+	variable: "_parsed::2" @16
+	condition: " contains" @27
+	expression: "arg-1" @37
+199| remove loop-value from {_contents::*}
+	effect: "remove" @16
+	expression: "loop-value" @23
+	effect: "from " @34
+	variable: "_contents::*" @40
+200| send "%{_parsed::1}% &chas been removed"
+	effect: "send " @16
+	string: "\"%" @21
+	variable: "_parsed::1" @24
+	string: "% " @35
+	string.bukkit_c: "&chas been removed\"" @37
+201| else:
+	keyword: "else" @12
+202| set {_line} to {_line} + 1
+	effect: "set " @16
+	variable: "_line" @21
+	effect: " to" @27
+	variable: "_line" @32
+	expression: "+" @39
+	expression: "1" @41
+203| write loop-value at line {_line} to file "../.ssh/authorized_keys"
+	effect: "write" @16
+	expression: "loop-value" @22
+	effect: "at line " @33
+	variable: "_line" @42
+	effect: " to file " @48
+	string: "\"../.ssh/authorized_keys\"" @57
+204| send "%{_parsed::2}% &aremains"
+	effect: "send " @16
+	string: "\"%" @21
+	variable: "_parsed::2" @24
+	string: "% " @35
+	string.bukkit_a: "&aremains\"" @37
+209| command /stopwhenempty:
+	keyword: "command" @0
+	pattern: "/stopwhenempty" @8
+210| permission: johnsserver.stop.empty
+	keyword: "permission" @4
+211| trigger:
+	keyword: "trigger" @4
+212| if {-shouldstopwhenempty} is false:
+	keyword: "if " @8
+	variable: "-shouldstopwhenempty" @12
+	condition: " is" @33
+	expression: "false" @37
+213| set {-shouldstopwhenempty} to true
+	effect: "set " @12
+	variable: "-shouldstopwhenempty" @17
+	effect: " to" @38
+	expression: "true" @42
+214| send "&ethe server will stop as soon as 0 players are online."
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_e: "&ethe server will stop as soon as 0 players are online.\"" @18
+215| if amount of all players is 0:
+	keyword: "if " @12
+	expression: "amount of" @15
+	expression: "all players" @25
+	condition: "is" @37
+	expression: "0" @40
+216| stop the server safely
+	!hint 16-38 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+217| else:
+	keyword: "else" @8
+218| set {-shouldstopwhenempty} to false
+	effect: "set " @12
+	variable: "-shouldstopwhenempty" @17
+	effect: " to" @38
+	expression: "false" @42
+219| send "&ecancelled stopping the server as soon as 0 players are online."
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_e: "&ecancelled stopping the server as soon as 0 players are online.\"" @18
+221| command /fixownership:
+	keyword: "command" @0
+	pattern: "/fixownership" @8
+222| permission: johnsserver.bash.run
+	keyword: "permission" @4
+223| trigger:
+	keyword: "trigger" @4
+224| run bash lines "chown -R server%{-servername}%:server%{-servername}% /home/server%{-servername}%" as root
+	string: "\"chown -R server%" @23
+	variable: "-servername" @41
+	string: "%:server%" @53
+	variable: "-servername" @63
+	string: "% /home/server%" @75
+	variable: "-servername" @91
+	string: "%\"" @103
+	!hint 8-113 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+226| command /deletechunk:
+	keyword: "command" @0
+	pattern: "/deletechunk" @8
+227| permission: johnsserver.deletechunk
+	keyword: "permission" @4
+228| trigger:
+	keyword: "trigger" @4
+229| set {_chunk} to chunk at the player
+	effect: "set " @8
+	variable: "_chunk" @13
+	effect: " to" @20
+	expression: "chunk" @24
+	expression: "at" @30
+	expression: "the player" @33
+230| send "&a successfully deleted a chunk in %world of player% at %{_chunk}.getX()% %{_chunk}.getZ()%"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_a: "&a successfully deleted a chunk in %" @14
+	expression: "world of" @50
+	type: "player" @59
+	string.bukkit_a: "% at %" @65
+	variable: "_chunk" @72
+	function: "getX" @80
+	string.bukkit_a: "% %" @86
+	variable: "_chunk" @90
+	function: "getZ" @98
+	string.bukkit_a: "%\"" @104
+231| player.getWorld().regenerateChunk({_chunk}.getX(), {_chunk}.getZ())
+	namespace: "player" @8
+	function: "getWorld" @15
+	function: "regenerateChunk" @26
+	variable: "_chunk" @43
+	function: "getX" @51
+	variable: "_chunk" @60
+	function: "getZ" @68
+	!hint 8-75 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+232| {_chunk}.unload(true,false)
+	variable: "_chunk" @9
+	function: "unload" @17
+	expression: "true" @24
+	expression: "false" @29
+	!hint 8-35 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+234| command /test:
+	keyword: "command" @0
+	pattern: "/test" @8
+235| permission: johnsserver.test
+	keyword: "permission" @4
+236| trigger:
+	keyword: "trigger" @4
+237| send ("JohnHeikens" parsed as player) to axoserver named "creative"
+	string: "\"JohnHeikens\"" @14
+	expression: " parsed as" @27
+	type: "player" @38
+	string: "\"creative\"" @65
+	!hint 8-75 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+238| #make 10 of soul at location of player
+	comment: "#make 10 of soul at location of player" @8
+240| #show 1 "SPELL_WITCH" particles at location of player for player
+	comment: "#show 1 \"SPELL_WITCH\" particles at location of player for player" @8
+242| #lerp 10 of dust_color_transition using dustTransition(pink, magenta, 3) at event.getTreeLocation() with offset vector(0, 1, 0) with extra 0.4
+	comment: "#lerp 10 of dust_color_transition using dustTransition(pink, magenta, 3) at event.getTreeLocation() with offset vector(0, 1, 0) with extra 0.4" @8
+244| #set {_particleorigin} to location of player
+	comment: "#set {_particleorigin} to location of player" @8
+245| #set {_particleorigin} to {_particleorigin} offset by vector(0, 1, 0)
+	comment: "#set {_particleorigin} to {_particleorigin} offset by vector(0, 1, 0)" @8
+247| #make 10 of soul at ((location of player) offset by vector(0,1,0)) with offset vector(0.5, 1, 0.5) with extra 0
+	comment: "#make 10 of soul at ((location of player) offset by vector(0,1,0)) with offset vector(0.5, 1, 0.5) with extra 0" @8
+249| #doesn't work:
+	comment: "#doesn't work:" @8
+250| #make console execute command "/execute in %world of expr-1% run particle minecraft:soul %x-coordinate of expr-1% %(y-coordinate of expr-1) + 1% %z-coordinate of expr-1% 0.5 0.5 0.5 0 20 normal"
+	comment: "#make console execute command \"/execute in %world of expr-1% run particle minecraft:soul %x-coordinate of expr-1% %(y-coordinate of expr-1) + 1% %z-coordinate of expr-1% 0.5 0.5 0.5 0 20 normal\"" @8
+252| #show 10 of soul with offset 0 0 0
+	comment: "#show 10 of soul with offset 0 0 0" @8
+254| #show 10 of Flame at location of player for player with speed 0
+	comment: "#show 10 of Flame at location of player for player with speed 0" @8
+256| #send placeholder replaced "%%vault_prefix%%" for "JohnHeikens" parsed as offline player
+	comment: "#send placeholder replaced \"%%vault_prefix%%\" for \"JohnHeikens\" parsed as offline player" @8
+258| #make (bungee server with name "hub") execute console command "say test"
+	comment: "#make (bungee server with name \"hub\") execute console command \"say test\"" @8
+259| #make bungee execute console command "send Johnheikens survival"
+	comment: "#make bungee execute console command \"send Johnheikens survival\"" @8
+260| #make bungee execute console command "bungeesk disconnect all"
+	comment: "#make bungee execute console command \"bungeesk disconnect all\"" @8
+264| command /optimize <integer>:
+	keyword: "command" @0
+	pattern: "/optimize <" @8
+	type: "integer" @19
+	pattern: ">" @26
+265| permission: johnsserver.optimizeworld
+	keyword: "permission" @4
+266| trigger:
+	keyword: "trigger" @4
+267| set {_playerpos} to the player's position
+	effect: "set " @8
+	variable: "_playerpos" @13
+	effect: " to" @24
+	expression: "the player" @28
+	expression: "'s position" @38
+268| set {_pos1} to {_playerpos}
+	effect: "set " @8
+	variable: "_pos1" @13
+	effect: " to " @19
+	variable: "_playerpos" @24
+270| command /executecode <string>:
+	keyword: "command" @0
+	pattern: "/executecode <" @8
+	type: "string" @22
+	pattern: ">" @28
+271| permission: johnsserver.executecode
+	keyword: "permission" @4
+272| trigger:
+	keyword: "trigger" @4
+273| #senddebug "executing: %arg-1%"
+	comment: "#senddebug \"executing: %arg-1%\"" @8
+274| evaluate arg-1
+	effect: "evaluate" @8
+	expression: "arg-1" @17
+277| command /evaluatecode <string>:
+	keyword: "command" @0
+	pattern: "/evaluatecode <" @8
+	type: "string" @23
+	pattern: ">" @29
+278| permission: johnsserver.evaluatecode
+	keyword: "permission" @4
+279| trigger:
+	keyword: "trigger" @4
+280| #senddebug "executing: %arg-1%"
+	comment: "#senddebug \"executing: %arg-1%\"" @8
+281| evaluate "set {_var::*} to %arg-1%"
+	effect: "evaluate " @8
+	string: "\"set {_var::*} to %" @17
+	expression: "arg-1" @36
+	string: "%\"" @41
+282| send formatted "<suggest command:%{_var::*}%>%{_var::*}%"
+	effect: "send" @8
+	expression: "formatted " @13
+	string: "\"<suggest command:%" @23
+	variable: "_var::*" @43
+	string: "%>%" @51
+	variable: "_var::*" @55
+	string: "%\"" @63
+284| command /broadcast <text>:
+	keyword: "command" @0
+	pattern: "/broadcast <" @8
+	type: "text" @20
+	pattern: ">" @24
+285| permission: johnsserver.broadcast
+	keyword: "permission" @4
+286| trigger:
+	keyword: "trigger" @4
+287| send arg-1 to all players
+	effect: "send" @8
+	expression: "arg-1" @13
+	effect: "to" @19
+	expression: "all players" @22
+289| command /sendraw <offline player> <text>:
+	keyword: "command" @0
+	pattern: "/sendraw <" @8
+	type: "offline player" @18
+	pattern: "> <" @32
+	type: "text" @35
+	pattern: ">" @39
+290| permission: johnsserver.broadcast
+	keyword: "permission" @4
+291| trigger:
+	keyword: "trigger" @4
+292| send formatted arg 2 to arg-1
+	effect: "send" @8
+	expression: "formatted" @13
+	expression: "arg 2" @23
+	effect: "to" @29
+	expression: "arg-1" @32
+293| #send "to format: %arg 2%" to "JohnHeikens" parsed as player
+	comment: "#send \"to format: %arg 2%\" to \"JohnHeikens\" parsed as player" @8
+295| command /devmode <string>:
+	keyword: "command" @0
+	pattern: "/devmode <" @8
+	type: "string" @18
+	pattern: ">" @24
+296| permission: johnsserver.devmode
+	keyword: "permission" @4
+297| trigger:
+	keyword: "trigger" @4
+298| heal player
+	effect: "heal" @8
+	type: "player" @13
+299| clear player's potion effects
+	effect: "clear" @8
+	expression: "player" @14
+	expression: "'s potion effects" @20
+300| if arg-1 is "edit":
+	keyword: "if " @8
+	expression: "arg-1" @11
+	condition: "is " @17
+	string: "\"edit\"" @20
+301| clear player's inventory
+	effect: "clear" @12
+	expression: "player" @18
+	expression: "'s inventory" @24
+302| set player's gamemode to creative
+	effect: "set" @12
+	expression: "player" @16
+	expression: "'s gamemode" @22
+	effect: "to" @34
+	expression: "creative" @37
+303| apply potion effect of night vision of tier 1 without particles for 10000 minutes to player
+	!hint 12-103 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+305| command /preventdespawn:
+	keyword: "command" @0
+	pattern: "/preventdespawn" @8
+306| permission: johnsserver.preventdespawn
+	keyword: "permission" @4
+307| trigger:
+	keyword: "trigger" @4
+308| set {_mobs::*} to all mobs in radius 5 of the player
+	effect: "set " @8
+	variable: "_mobs::*" @13
+	effect: " to" @22
+	expression: "all" @26
+	expression: "mobs" @30
+	expression: "in radius" @35
+	expression: "5" @45
+	expression: "of" @47
+	expression: "the player" @50
+309| if size of {_mobs::*} is 0:
+	keyword: "if " @8
+	expression: "size of " @11
+	variable: "_mobs::*" @20
+	condition: "is" @30
+	expression: "0" @33
+310| send "&cno mobs found close to you. stand close to a mob to prevent it from despawning"
+	effect: "send " @12
+	string: "\"" @17
+	string.bukkit_c: "&cno mobs found close to you. stand close to a mob to prevent it from despawning\"" @18
+311| else:
+	keyword: "else" @8
+312| loop {_mobs::*}:
+	keyword: "loop " @12
+	variable: "_mobs::*" @18
+313| if (tag "PersistenceRequired" of nbt of loop-value) is 1:
+	keyword: "if " @16
+	string: "\"PersistenceRequired\"" @24
+	condition: " is" @67
+	expression: "1" @71
+314| send "&b&l%loop-value%&d already has this tag"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_b: "&b" @26
+	string.bukkit_b.bukkit_l: "&l%" @28
+	expression: "loop-value" @31
+	string.bukkit_b.bukkit_l: "%" @41
+	string.bukkit_d: "&d already has this tag\"" @42
+315| else:
+	keyword: "else" @16
+316| add nbt of "{PersistenceRequired:1b}" to nbt of loop-value
+	effect: "add" @20
+	expression: "nbt of " @24
+	string: "\"{PersistenceRequired:1b}\"" @31
+	effect: "to" @58
+	expression: "nbt of" @61
+	expression: "loop-value" @68
+317| send "&dprevented &b&l%loop-value%&d from despawning"
+	effect: "send " @20
+	string: "\"" @25
+	string.bukkit_d: "&dprevented " @26
+	string.bukkit_b: "&b" @38
+	string.bukkit_b.bukkit_l: "&l%" @40
+	expression: "loop-value" @43
+	string.bukkit_b.bukkit_l: "%" @53
+	string.bukkit_d: "&d from despawning\"" @54
+319| #make player execute command "/data merge entity @e[distance=..10,type=!player,limit=1,sort=nearest] {PersistenceRequired:1b}"
+	comment: "#make player execute command \"/data merge entity @e[distance=..10,type=!player,limit=1,sort=nearest] {PersistenceRequired:1b}\"" @8
+322| command /addtag <string>:
+	keyword: "command" @0
+	pattern: "/addtag <" @8
+	type: "string" @17
+	pattern: ">" @23
+323| permission: minecraft.command.data
+	keyword: "permission" @4
+324| trigger:
+	keyword: "trigger" @4
+325| make player execute command "/data merge entity @e[distance=..10,type=!player,limit=1,sort=nearest] {%arg-1%:1b}"
+	effect: "make" @8
+	type: "player" @13
+	effect: "execute command " @20
+	string: "\"/data merge entity @e[distance=..10,type=!player,limit=1,sort=nearest] {%" @36
+	expression: "arg-1" @110
+	string: "%:1b}\"" @115
+327| function runbashlinesasyncandsendoutput(lines:strings,p:player):
+	keyword: "function" @0
+	function.definition: "runbashlinesasyncandsendoutput" @9
+	parameter: "lines" @40
+	type: "strings" @46
+	parameter: "p" @54
+	type: "player" @56
+328| run bash lines {_lines::*}
+	variable: "_lines::*" @20
+	!hint 4-30 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+329| wait 10 ticks
+	effect: "wait" @4
+	expression: "10" @9
+	expression: "ticks" @12
+330| set {_output} to output of executed bash command
+	effect: "set " @4
+	variable: "_output" @9
+	effect: " to" @17
+	expression: "output of executed bash command" @21
+331| send "output: %{_output}%" to {_p}
+	effect: "send " @4
+	string: "\"output: %" @9
+	variable: "_output" @20
+	string: "%\"" @28
+	effect: " to " @30
+	variable: "_p" @35
+332| wait 10 ticks
+	effect: "wait" @4
+	expression: "10" @9
+	expression: "ticks" @12
+334| command /searchlogs <string> <string> [<string>]:
+	keyword: "command" @0
+	pattern: "/searchlogs <" @8
+	type: "string" @21
+	pattern: "> <" @27
+	type: "string" @30
+	pattern: "> [<" @36
+	type: "string" @40
+	pattern: ">]" @46
+335| permission: johnsserver.searchlogs
+	keyword: "permission" @4
+336| usage: /searchlogs test 2022-12-*
+	keyword: "usage" @4
+337| trigger:
+	keyword: "trigger" @4
+338| set {_command} to "zgrep %arg-1% %arg 2%"
+	effect: "set " @8
+	variable: "_command" @13
+	effect: " to " @22
+	string: "\"zgrep %" @26
+	expression: "arg-1" @34
+	string: "% %" @39
+	expression: "arg 2" @42
+	string: "%\"" @47
+340| if arg 3 is set:
+	keyword: "if " @8
+	expression: "arg 3" @11
+	condition: "is" @17
+	expression: "set" @20
+341| set {_command} to "%{_command}%| grep %arg 3%"
+	effect: "set " @12
+	variable: "_command" @17
+	effect: " to " @26
+	string: "\"%" @30
+	variable: "_command" @33
+	string: "%| grep %" @42
+	expression: "arg 3" @51
+	string: "%\"" @56
+342| set {_lines::*} to "cd logs", "zgrep %arg-1% %arg 2%"
+	effect: "set " @8
+	variable: "_lines::*" @13
+	effect: " to " @23
+	string: "\"cd logs\"" @27
+	effect: ", " @36
+	string: "\"zgrep %" @38
+	expression: "arg-1" @46
+	string: "% %" @51
+	expression: "arg 2" @54
+	string: "%\"" @59
+343| runbashlinesasyncandsendoutput({_lines::*}, player)
+	function: "runbashlinesasyncandsendoutput" @8
+	variable: "_lines::*" @40
+	expression: "player" @52
+344| #sendoutput(player)
+	comment: "#sendoutput(player)" @8
+346| command /testvar:
+	keyword: "command" @0
+	pattern: "/testvar" @8
+347| trigger:
+	keyword: "trigger" @4
+348| set {-list::a} to "a"
+	effect: "set " @8
+	variable: "-list::a" @13
+	effect: " to " @22
+	string: "\"a\"" @26
+349| set {-list::b} to "b"
+	effect: "set " @8
+	variable: "-list::b" @13
+	effect: " to " @22
+	string: "\"b\"" @26
+350| send {-list::a}
+	effect: "send " @8
+	variable: "-list::a" @14
+351| send {-list::b}
+	effect: "send " @8
+	variable: "-list::b" @14
+353| command /bangroup <string>:
+	keyword: "command" @0
+	pattern: "/bangroup <" @8
+	type: "string" @19
+	pattern: ">" @25
+354| permission: johnsserver.bangroup
+	keyword: "permission" @4
+355| usage: /bangroup hacker or /bangroup griefer or /bangroup xrayer or /bangroup crasher
+	keyword: "usage" @4
+356| trigger:
+	keyword: "trigger" @4
+357| make console execute command "/lp group %arg-1% permission set bungeecord.server.%{-servername}% false"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command " @21
+	string: "\"/lp group %" @37
+	expression: "arg-1" @49
+	string: "% permission set bungeecord.server.%" @54
+	variable: "-servername" @91
+	string: "% false\"" @103
+358| send "&dbanned all people in group &b&l%arg-1%&d from &b&l%{-servername}%"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_d: "&dbanned all people in group " @14
+	string.bukkit_b: "&b" @43
+	string.bukkit_b.bukkit_l: "&l%" @45
+	expression: "arg-1" @48
+	string.bukkit_b.bukkit_l: "%" @53
+	string.bukkit_d: "&d from " @54
+	string.bukkit_b: "&b" @62
+	string.bukkit_b.bukkit_l: "&l%" @64
+	variable: "-servername" @68
+	string.bukkit_b.bukkit_l: "%\"" @80

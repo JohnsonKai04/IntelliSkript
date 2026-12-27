@@ -14,6 +14,8 @@ export class PatternData {
 	returnType: SkriptTypeState;
 	argumentPositions: Location[] = [];
 	patternType: PatternType = PatternType.effect;
+	/**wether this is an event value, like 'player', at a place where no event provides it. using it is an error */
+	isMissingEventValue = false;
 	/**
 	 *
 	 * @param skriptPatternString

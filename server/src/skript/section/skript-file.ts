@@ -30,7 +30,7 @@ import { SkriptCommandSection } from './skript-command-section';
 import { SkriptEventListenerSection } from './skript-eventlistener-section';
 import { SkriptFunction } from './skript-function-section';
 import { SkriptOptionsSection } from './skript-options-section';
-import { SkriptSection } from "./skript-section/skript-section";
+import { missingEventValueCode, SkriptSection } from "./skript-section/skript-section";
 import { SkriptVariablesSection } from './skript-variables-section';
 import { SemanticTokenLine, UnOrderedSemanticTokensBuilder } from './unordered-semantic-tokens-builder';
 
@@ -412,7 +412,8 @@ export class SkriptFile extends SkriptSection {
 							console.error(errorMessage);
 							return false;
 						}
-						const parsedCorrectly = validatedContext.parseResult.diagnostics.length == 0;
+						//a missing event value doesn't have anything to do with the indentation
+						const parsedCorrectly = validatedContext.parseResult.diagnostics.every(diagnostic => diagnostic.code == missingEventValueCode);
 						//first we check the expected section, so the most validcontext will be undefined at this point
 						if (!mostValidContext
 							//when this indentation results in correct parsing, we make this the most valid context
@@ -481,7 +482,12 @@ export class SkriptFile extends SkriptSection {
 						//expectedIndentationCount = currentinden
 						if (indentData.hasColon) {
 							//when the no section was able to be created, create a new skriptsection
-							const newSection = mostValidContext.parseResult.newSection ?? new SkriptSection(mostValidContext.currentSection, mostValidContext);
+							let newSection = mostValidContext.parseResult.newSection;
+							if (!newSection) {
+								newSection = new SkriptSection(mostValidContext.currentSection, mostValidContext);
+								//it could be a section of an unknown addon, which provides its own player
+								newSection.canHaveOwnEvent = true;
+							}
 							context.currentSection?.children.push(newSection);
 							context.currentSection = newSection;
 						}

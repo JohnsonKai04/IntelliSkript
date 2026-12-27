@@ -1,0 +1,194 @@
+1| options:
+	keyword: "options" @0
+2| redisprefix: "&credis&f:"
+	variable.definition.readonly.static: "redisprefix" @4
+4| on redis message:
+	event: "on redis message" @0
+5| if (redis message) starts with "cmd":
+	keyword: "if " @4
+	expression: "redis message" @8
+	condition: " starts with " @22
+	string: "\"cmd\"" @35
+6| set {_commands::*} to redis message parsed as "cmd %string%"
+	effect: "set " @8
+	variable: "_commands::*" @13
+	effect: " to" @26
+	expression: "redis message" @30
+	expression: "parsed as " @44
+	string: "\"cmd %" @54
+	expression: "string" @60
+	string: "%\"" @66
+8| set {_values::string} to {_commands::1}
+	effect: "set " @8
+	variable: "_values::string" @13
+	effect: " to " @29
+	variable: "_commands::1" @34
+9| call custom event "rediscommand" with event-values {_values::*}
+	string: "\"rediscommand\"" @26
+	variable: "_values::*" @60
+	!hint 8-71 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+11| make console execute command "%{_commands::1}%"
+	effect: "make" @8
+	expression: "console" @13
+	effect: "execute command " @21
+	string: "\"%" @37
+	variable: "_commands::1" @40
+	string: "%\"" @53
+13| if (redis message) starts with  "code":
+	keyword: "if " @4
+	expression: "redis message" @8
+	string: "\"code\"" @36
+	!warning 34-36 [IntelliSkript->Pattern->WhiteSpace] Expected a single space here
+	!hint 7-42 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+14| set {_commands::*} to redis message parsed as "code %string%"
+	effect: "set " @8
+	variable: "_commands::*" @13
+	effect: " to" @26
+	expression: "redis message" @30
+	expression: "parsed as " @44
+	string: "\"code %" @54
+	expression: "string" @61
+	string: "%\"" @67
+15| evaluate "%{_commands::1}%"
+	effect: "evaluate " @8
+	string: "\"%" @17
+	variable: "_commands::1" @20
+	string: "%\"" @33
+17| if (redis message) starts with  "join":
+	keyword: "if " @4
+	expression: "redis message" @8
+	string: "\"join\"" @36
+	!warning 34-36 [IntelliSkript->Pattern->WhiteSpace] Expected a single space here
+	!hint 7-42 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+18| set {_commands::*} to redis message parsed as "join %string%"
+	effect: "set " @8
+	variable: "_commands::*" @13
+	effect: " to" @26
+	expression: "redis message" @30
+	expression: "parsed as " @44
+	string: "\"join %" @54
+	expression: "string" @61
+	string: "%\"" @67
+19| set {_values::offline player} to {_commands::1} parsed as offline player
+	effect: "set " @8
+	variable: "_values::offline player" @13
+	effect: " to" @37
+	variable: "_commands::1" @42
+	expression: "parsed as" @56
+	type: "offline player" @66
+20| call custom event "networkjoin" with event-values {_values::*}
+	string: "\"networkjoin\"" @26
+	variable: "_values::*" @59
+	!hint 8-70 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+21| #senddebug "&b&l%redis channel%&d -> &b&l%redis message%"
+	comment: "#senddebug \"&b&l%redis channel%&d -> &b&l%redis message%\"" @8
+22| #senddebug "values: %{_values::*}%"
+	comment: "#senddebug \"values: %{_values::*}%\"" @8
+24| if (redis message) starts with "leave":
+	keyword: "if " @4
+	expression: "redis message" @8
+	condition: " starts with " @22
+	string: "\"leave\"" @35
+25| set {_commands::*} to redis message parsed as "leave %string%"
+	effect: "set " @8
+	variable: "_commands::*" @13
+	effect: " to" @26
+	expression: "redis message" @30
+	expression: "parsed as " @44
+	string: "\"leave %" @54
+	expression: "string" @62
+	string: "%\"" @68
+26| set {_values::offline player} to {_commands::1} parsed as offline player
+	effect: "set " @8
+	variable: "_values::offline player" @13
+	effect: " to" @37
+	variable: "_commands::1" @42
+	expression: "parsed as" @56
+	type: "offline player" @66
+27| call custom event "networkleave" with event-values {_values::*}
+	string: "\"networkleave\"" @26
+	variable: "_values::*" @60
+	!hint 8-71 [IntelliSkript->Pattern] can't understand this line (pattern detection is a work in progress. please report on discord)
+29| if (redis message) starts with "sound":
+	keyword: "if " @4
+	expression: "redis message" @8
+	condition: " starts with " @22
+	string: "\"sound\"" @35
+30| set {_args::*} to redis message parsed as "sound %string% %number% %number% %offline player%"
+	effect: "set " @8
+	variable: "_args::*" @13
+	effect: " to" @22
+	expression: "redis message" @26
+	expression: "parsed as " @40
+	string: "\"sound %" @50
+	expression: "string" @58
+	string: "% %" @64
+	string: "% %" @73
+	string: "% %" @82
+	string: "%\"" @99
+31| play sound {_args::1} with volume {_args::2} with pitch {_args::3} to {_args::4}
+	effect: "play sound " @8
+	variable: "_args::1" @20
+	effect: " with volume " @29
+	variable: "_args::2" @43
+	effect: " with pitch " @52
+	variable: "_args::3" @65
+	effect: " to " @74
+	variable: "_args::4" @79
+32| #set {_values::offline player} to {_commands::1} parsed as offline player
+	comment: "#set {_values::offline player} to {_commands::1} parsed as offline player" @8
+33| #call custom event "networkleave" with event-values {_values::*}
+	comment: "#call custom event \"networkleave\" with event-values {_values::*}        " @8
+35| #if redis channel is "global":
+	comment: "#if redis channel is \"global\":" @4
+36| #    send "%redis message% %redis channel% %redis message date%" to "JohnHeikens" parsed as player
+	comment: "#    send \"%redis message% %redis channel% %redis message date%\" to \"JohnHeikens\" parsed as player" @4
+38| set {_color} to a random element of "&c", "&a", "&d", "&b"
+	effect: "set " @4
+	variable: "_color" @9
+	effect: " to" @16
+	expression: "a random element of " @20
+	string: "\"" @40
+	string.bukkit_c: "&c\"" @41
+	expression: ", " @44
+	string: "\"" @46
+	string.bukkit_a: "&a\"" @47
+	expression: ", " @50
+	string: "\"" @52
+	string.bukkit_d: "&d\"" @53
+	expression: ", " @56
+	string: "\"" @58
+	string.bukkit_b: "&b\"" @59
+40| #if check [(redis channel isn't {-servername})] or check [(redis message doesn't start with {@redisprefix})]:
+	comment: "#if check [(redis channel isn't {-servername})] or check [(redis message doesn't start with {@redisprefix})]:" @4
+41| #    senddebug "%{@redisprefix}% '%{_color}%%redis message%&r' %redis channel% %redis message date%"
+	comment: "#    senddebug \"%{@redisprefix}% '%{_color}%%redis message%&r' %redis channel% %redis message date%\"" @4
+43| command /sendredis <text> <text>:
+	keyword: "command" @0
+	pattern: "/sendredis <" @8
+	type: "text" @20
+	pattern: "> <" @24
+	type: "text" @27
+	pattern: ">" @31
+44| usage: /sendredis <channel> <message>
+	keyword: "usage" @4
+45| trigger:
+	keyword: "trigger" @4
+46| send "&dmessage sent to channel '&b%arg 1%&d' :&b%arg 2%"
+	effect: "send " @8
+	string: "\"" @13
+	string.bukkit_d: "&dmessage sent to channel '" @14
+	string.bukkit_b: "&b%" @41
+	expression: "arg 1" @44
+	string.bukkit_b: "%" @49
+	string.bukkit_d: "&d' :" @50
+	string.bukkit_b: "&b%" @55
+	expression: "arg 2" @58
+	string.bukkit_b: "%\"" @63
+47| send redis message arg 2 to channel arg 1
+	effect: "send redis message" @8
+	expression: "arg 2" @27
+	effect: "to channel" @33
+	expression: "arg 1" @44
+48| #send redis message "hello world!" to channel "global"
+	comment: "#send redis message \"hello world!\" to channel \"global\"" @8
